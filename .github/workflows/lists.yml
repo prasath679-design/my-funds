@@ -1,0 +1,13 @@
+name: Company lists
+on:
+  push: {paths: [index.html, .github/workflows/lists.yml]}
+  schedule: [{cron: '23 2 12,20 * *'}]
+  workflow_dispatch:
+permissions: {contents: write}
+concurrency: lists
+jobs:
+  lists:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sed -n '/id="monthly"/,/^<\/script>/p' index.html | sed '1d;$d' > /tmp/m.py && python3 /tmp/m.py
