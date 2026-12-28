@@ -47,7 +47,7 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .read{position:relative;margin-top:18px}.read .huge{font-size:clamp(56px,16.8vw,74px);margin:4px 0 12px -2px}
 #who{color:var(--soft)}#more{color:var(--soft);min-height:70px}.two{display:grid;grid-template-columns:auto 1fr;gap:4px 30px;margin-bottom:5px}.two p:last-child{font-size:14px;white-space:nowrap}.two b{font-size:17px;font-weight:450;margin-inline-end:4px}#more a{display:inline-block;color:var(--ink);text-underline-offset:4px;padding:11px 14px 11px 0;margin:-11px 0}
 #more button{color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:11px 8px;margin:-11px -4px}
-main{overflow-x:clip}
+@media (max-width:600px){main{overflow-x:clip}}
 .orb{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;font-weight:400;letter-spacing:.01em;color:light-dark(#1A1C22,#F4F2EE);text-align:center;line-height:1.2;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .3s;will-change:transform}
 .orb span{pointer-events:none}.orb span{white-space:nowrap}.orb small{display:block;line-height:1.15;color:inherit;text-shadow:0 1px 6px light-dark(#0000,#0008)}.orb small.wait{opacity:.66}.orb small.up{color:light-dark(#17593F,#C3F6DA)}.orb small.down{color:light-dark(#93302A,#FFCABF)}.orb .tall{font-family:var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums}
 .orb.out span{position:absolute;top:calc(50% + var(--r) + 3px);color:var(--soft)}.orb.out small{text-shadow:none;color:var(--ink)}.orb.out small.up{color:var(--up)}.orb.out small.down{color:var(--down)}
