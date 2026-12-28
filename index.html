@@ -47,10 +47,11 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .read{position:relative;margin-top:18px}.read .huge{font-size:clamp(56px,16.8vw,74px);margin:4px 0 12px -2px}
 #who{color:var(--soft)}#more{color:var(--soft);min-height:70px}.two{display:grid;grid-template-columns:auto 1fr;gap:4px 30px;margin-bottom:5px}.two p:last-child{font-size:14px;white-space:nowrap}.two b{font-size:17px;font-weight:450;margin-inline-end:4px}#more a{display:inline-block;color:var(--ink);text-underline-offset:4px;padding:11px 14px 11px 0;margin:-11px 0}
 #more button{color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:11px 8px;margin:-11px -4px}
-.orb{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;font-weight:400;letter-spacing:.01em;color:#F4F2EE;text-align:center;line-height:1.2;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .3s;will-change:transform}
-.orb span{pointer-events:none}.orb span{white-space:nowrap}.orb small{display:block;line-height:1.15;color:#F4F2EE;text-shadow:0 1px 5px #0009}.orb small.wait{opacity:.66}.orb small.up{color:#C3F6DA}.orb small.down{color:#FFCABF}.orb .tall{font-family:var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums}
+main{overflow-x:clip}
+.orb{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;font-weight:400;letter-spacing:.01em;color:light-dark(#1A1C22,#F4F2EE);text-align:center;line-height:1.2;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .3s;will-change:transform}
+.orb span{pointer-events:none}.orb span{white-space:nowrap}.orb small{display:block;line-height:1.15;color:inherit;text-shadow:0 1px 6px light-dark(#0000,#0008)}.orb small.wait{opacity:.66}.orb small.up{color:light-dark(#17593F,#C3F6DA)}.orb small.down{color:light-dark(#93302A,#FFCABF)}.orb .tall{font-family:var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums}
 .orb.out span{position:absolute;top:calc(50% + var(--r) + 3px);color:var(--soft)}.orb.out small{text-shadow:none;color:var(--ink)}.orb.out small.up{color:var(--up)}.orb.out small.down{color:var(--down)}
-.nogl .orb::before{content:"";position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;z-index:-1;background:radial-gradient(circle at 32% 26%,#fff9,transparent 26%),radial-gradient(circle at 68% 78%,var(--c),transparent 60%),color-mix(in oklab,var(--c),#0a1040 60%)}
+.nogl .orb::before{content:"";position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;z-index:-1;background:radial-gradient(circle at 34% 24%,#ffffff47,transparent 32%),radial-gradient(circle at 68% 80%,color-mix(in oklab,var(--c),transparent 40%),transparent 64%),color-mix(in oklab,var(--c),light-dark(#fff,#0b0e22) 74%)}
 #strip{position:relative}
 .line .goal{position:relative;height:3px;background:var(--edge);margin-top:10px;grid-column:1/-1;grid-row:2}.goal i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) 92px 82px;gap:8px;width:100%;text-align:start;padding:15px 0;border-top:1px solid var(--edge);align-items:center;text-decoration:none}
@@ -82,7 +83,7 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .tint::before{-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
 .back{height:44px;display:inline-flex;align-items:center;gap:10px;color:var(--soft);padding-inline-end:24px}.back::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 1.300px 1.300px;transform:rotate(45deg);margin-inline-start:3px}
 .page .name{margin-top:14px;padding:0;font-size:30px;overflow-wrap:anywhere}
-.top{min-height:88px;padding-inline-end:104px}.gem{position:absolute;z-index:2;top:74px;right:16px;width:88px;height:88px;pointer-events:none}.gem canvas,.gem.flat{display:block;width:88px;height:88px;border-radius:50%}.gem canvas{animation:sway 7s ease-in-out infinite;box-shadow:0 20px 34px -10px color-mix(in oklab,var(--c) 60%,transparent)}.gem.flat{background:radial-gradient(circle at 32% 26%,#fff9,transparent 26%),radial-gradient(circle at 68% 78%,var(--c),transparent 60%),color-mix(in oklab,var(--c),#0a1040 60%)}@keyframes sway{50%{transform:translateY(6px)}}
+.top{min-height:88px;padding-inline-end:104px}.gem{position:absolute;z-index:2;top:74px;right:16px;width:88px;height:88px;pointer-events:none}.gem canvas,.gem.flat{display:block;width:88px;height:88px;border-radius:50%}.gem canvas{animation:sway 7s ease-in-out infinite;box-shadow:0 20px 34px -10px color-mix(in oklab,var(--c) 60%,transparent)}.gem.flat{background:radial-gradient(circle at 34% 24%,#ffffff47,transparent 32%),radial-gradient(circle at 68% 80%,color-mix(in oklab,var(--c),transparent 40%),transparent 64%),color-mix(in oklab,var(--c),light-dark(#fff,#0b0e22) 74%)}@keyframes sway{50%{transform:translateY(6px)}}
 .seg+div>.lead{margin-top:30px}.lead{margin:22px 0 20px}.lead .huge{font-size:clamp(58px,17.4vw,80px);margin:0 0 10px -2px}.lead .soft{text-wrap:balance}.note,.page>.soft,.line small{text-wrap:pretty}.lead .huge.long{font-size:clamp(44px,13.4vw,62px)}
 .seg{display:flex;border-bottom:1px solid var(--edge)}
 .segs{display:flex;justify-content:space-between;border-bottom:1px solid var(--edge)}.segs .seg{border:0}
@@ -2138,6 +2139,7 @@ if __name__ == '__main__':
 precision highp float;
 uniform vec2 uSize; uniform float uDpr, uTime, uDay; uniform vec4 uOrb[COUNT]; uniform vec3 uTint[COUNT]; uniform vec3 uTop, uBase, uGlow;
 float noise(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float bell(float x, float w){ x /= w; return exp(-x * x); }
 vec3 ground(vec2 p){
   float y = p.y / uSize.y;
   vec3 c = mix(uTop, uBase, smoothstep(0.0, 0.95, y));
@@ -2146,47 +2148,43 @@ vec3 ground(vec2 p){
   c += uGlow * exp(-dot(g, g) * 1.4) + (1.0 - uDay) * vec3(0.015, 0.045, 0.13) * exp(-dot(h, h) * 1.4);
   return mix(c, uBase, smoothstep(0.84, 1.0, y));
 }
-float panel(vec2 r, vec2 at, vec2 size, float soft){ vec2 d = size - abs(r - at); return smoothstep(0.0, soft, d.x) * smoothstep(0.0, soft, d.y); }
 void main(){
   vec2 p = vec2(gl_FragCoord.x, uSize.y * uDpr - gl_FragCoord.y) / uDpr;
   vec3 col = ground(p); vec2 c = vec2(0.0); float r = 0.0, lit = 1.0; vec3 tint = vec3(0.0);
   float fade = 1.0 - smoothstep(0.90, 1.0, p.y / uSize.y);
+  // each ball leaves a wide, soft shadow below it, with a breath of its own colour
   for (int i = 0; i < COUNT; i++) {
     vec4 o = uOrb[i]; if (o.w <= 0.0) continue;
-    vec2 d = p - o.xy; float l = length(d) / o.z, on = min(o.w, 1.0) * fade;
-    vec2 s = (d - vec2(0.20, 0.46) * o.z) / o.z; float sh = length(s);
-    float shade = exp(-max(sh - 0.55, 0.0) * 3.4);
-    col *= mix(vec3(1.0), mix(uTint[i], vec3(0.62), 0.50) + 0.10, shade * on * (0.30 + 0.42 * uDay));
-    col += uTint[i] * exp(-dot(s, s) * 2.6) * on * mix(0.13, 0.10, uDay);
-    if (l < 1.0) { c = o.xy; r = o.z; tint = uTint[i]; lit = o.w; }
+    vec2 d = p - o.xy, s = (d - vec2(0.18, 0.44) * o.z) / o.z; float on = min(o.w, 1.0) * fade;
+    col *= mix(vec3(1.0), mix(uTint[i], vec3(0.60), 0.60) + 0.08, exp(-max(length(s) - 0.62, 0.0) * 3.0) * on * 0.45);
+    col += uTint[i] * exp(-dot(s, s) * 2.2) * on * 0.06;
+    if (length(d) < o.z) { c = o.xy; r = o.z; tint = uTint[i]; lit = o.w; }
   }
   if (r > 0.0) {
-    vec2 q = (p - c) / r; float rr = dot(q, q), len = sqrt(rr), z = sqrt(max(0.0, 1.0 - rr)); vec3 n = vec3(q, z);
-    float sky = 0.5 - 0.5 * q.y;
-    vec3 near = vec3(0.0);
-    for (int j = 0; j < COUNT; j++) {
-      if (uOrb[j].w <= 0.0) continue;
-      vec2 d = uOrb[j].xy - c; float dist = length(d);
-      if (dist > 1.0) near += uTint[j] * pow(max(dot(q, d / dist), 0.0), 7.0) * uOrb[j].z / dist * rr;
+    vec2 q = (p - c) / r, sun = vec2(-0.50, -0.866), e = q - vec2(0.33, 0.60);   // a large soft light at the top left
+    float rr = dot(q, q), len = sqrt(rr), far = -dot(q, sun), turn = acos(clamp(-far / max(len, 0.001), -1.0, 1.0)), back = 3.1416 - turn;
+    float side = smoothstep(-0.85, 1.05, far + 0.10 * rr);   // 0 where the light comes in, 1 where it leaves
+    float pool = exp(-dot(e, e) * 3.2);   // the light gathers softly on the far side
+    float arc = bell(len - 0.81, len < 0.81 ? 0.15 : 0.065) * bell(turn, 0.56), echo = bell(len - 0.915, 0.045) * bell(back, 0.50), line = smoothstep(0.945, 0.990, len);
+    float bead = 1.0 - smoothstep(24.0, 58.0, r);   // a small ball holds more colour, a large one stays clear behind its words
+    vec3 white = vec3(1.0, 0.988, 0.965), ink = mix(vec3(dot(tint, vec3(0.3, 0.55, 0.15))), tint, 0.86), body;
+    vec3 through = ground(c - q * r * (0.8 + 1.1 * rr));   // the page seen through the ball, turned over as real glass does
+    if (uDay < 0.5) {
+      body = through * mix(0.42, 0.30, smoothstep(0.35, 1.0, len)) + ink * ink * mix(0.18, 0.52 + 0.10 * bead, side * side);
+      body += ink * pow(len, 5.0) * mix(0.05, 0.42, side * side) + mix(ink, white, 0.26) * pool * (0.32 + 0.05 * bead);
+      body *= 1.0 - 0.30 * bell(len - 0.925, 0.06) * (1.0 - side);
+      body += white * arc * 0.32 + mix(ink, white, 0.78) * echo * (0.36 - 0.10 * bead);
+      body += mix(ink, white, 0.75) * line * (0.10 + 0.46 * bell(turn, 0.95) + 0.18 * bell(back, 0.8));
+    } else {
+      body = through * mix(vec3(1.0), mix(ink, white, 0.14), 0.18 + 0.25 * side + 0.32 * bead) * 1.02;
+      body = mix(body, ink * ink * 0.60 + 0.05, (0.74 + 0.08 * bead) * pow(len, 4.2 - 0.6 * bead) * (1.0 - 0.80 * side));
+      body = mix(body, ink * 1.02, (0.80 + 0.08 * bead) * pow(len, 3.8) * side);
+      body = mix(body, mix(ink, white, 0.66 - 0.18 * bead) + 0.04, pool * 0.55);
+      body = mix(body, white, arc * 0.72 + echo * 0.66);
+      body = mix(body, white, line * (0.12 + 0.48 * bell(turn, 0.95)));
     }
-    // light comes in at the top left and gathers at the bottom right; the thicker the glass, the deeper its colour
-    float gather = pow(max(dot(n, normalize(vec3(0.42, 0.72, 0.34))), 0.0), 2.4);
-    float crescent = smoothstep(0.55, 0.93, len) * max(0.0, dot(q, normalize(vec2(0.45, 0.85))));
-    vec3 light = mix(vec3(0.17, 0.18, 0.22), vec3(0.62), uDay) + ground(c - q * r * (0.7 + 0.8 * rr)) * mix(0.8, 0.10, uDay);
-    light += gather * mix(1.05, 0.80, uDay) + crescent * crescent * mix(0.60, 0.34, uDay);
-    vec3 body = light * exp(-(1.0 - tint) * (0.55 + 2.35 * z) * mix(1.0, 1.10, uDay)) * mix(0.92, 0.94, uDay);
-    body *= 1.0 - 0.34 * smoothstep(0.25, 0.95, sky) * z;
-    body += near * mix(0.22, 0.10, uDay);
-    float fres = pow(1.0 - z, 3.2);
-    body = mix(body, mix(tint, vec3(1.0), 0.62) * mix(0.42, 0.95, uDay), fres * (0.12 + 0.62 * sky));
-    float a = 0.46; vec2 f = 2.0 * z * q; f = vec2(f.x * cos(a) + f.y * sin(a), -f.x * sin(a) + f.y * cos(a));
-    float front = smoothstep(0.42, 0.60, z);
-    float win = panel(f, vec2(-0.78, -0.42), vec2(0.17, 0.42), 0.16);
-    body += vec3(1.0, 0.985, 0.95) * win * front * (0.16 + 0.26 * smoothstep(0.15, -0.8, f.y));
-    body += vec3(1.0, 0.98, 0.94) * panel(f, vec2(0.80, 0.42), vec2(0.10, 0.34), 0.16) * front * 0.06;
-    body += vec3(1.0) * smoothstep(0.955, 0.995, len) * (0.06 + 0.34 * sky * sky);
     float dim = clamp((lit - 0.35) / 0.65, 0.0, 1.0), grey = dot(body, vec3(0.3, 0.55, 0.15));
-    body = mix(mix(vec3(grey), body, 0.45) * mix(0.42, 0.95, uDay), body, dim) * (1.0 + max(0.0, lit - 1.0) * 0.45);
+    body = mix(mix(vec3(grey), body, 0.45) * mix(0.55, 0.97, uDay), body, dim) * (1.0 + max(0.0, lit - 1.0) * mix(0.45, 0.10, uDay));
     col = mix(col, body, smoothstep(0.0, 1.5 / r, 1.0 - len));
   }
   col += (noise(gl_FragCoord.xy + fract(uTime) * 7.0) - 0.5) / 80.0 * mix(1.0, 0.6, uDay);
@@ -2625,7 +2623,7 @@ const columns = (box, data, style, other, tell) => {
 const splitBar = parts_ => `<div class="split" aria-hidden="true">${parts_.filter(p => p.v > 0.05).map(p => `<i style="--k:${p.c};flex:${p.v.toFixed(2)} 1 0"></i>`).join('')}</div>`;
 
 // ---------- home: the glass, the readout, the strip and the list ----------
-const NMAX = 12, canvas = $('sky'), TOP = 276, SKY = 640, FLOOR = 572, LABEL = 35;
+const NMAX = 12, canvas = $('sky'), TOP = 280, SKY = 640, FLOOR = 562, LABEL = 35;
 const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
 let orbs = [], picked = null, seen = [], group = 'All', order = 'value', down = true, on = false, W = 0, offset = 0, U = null, built = 0, dpr = 1, shown = 0, tween = 0, before = null;
 const some = () => rows().filter(r => seen.includes(r.code));
@@ -2684,28 +2682,52 @@ $('dir').addEventListener('click', () => { down = !down; keep('dir', down ? 'dow
 const makeOrbs = () => {
   const list = [...rows()].sort((a, b) => b.value - a.value).slice(0, NMAX), old = new Map(orbs.map(o => [o.code, o])); if (U && list.length === orbs.length && list.every(r => old.has(r.code))) return;
   $('orbs').innerHTML = list.map(r => `<button type="button" class="orb" aria-pressed="false" aria-label="${esc(r.name)}" style="${r.style};opacity:0"><span></span></button>`).join('');
-  orbs = list.map((r, i) => ({ x: innerWidth / 2 + Math.cos(i * 2.1) * (i ? 150 : 30), y: (TOP + FLOOR) / 2 + Math.sin(i * 2.1) * (i ? 110 : 0), vx: 0, vy: 0, r: 0, lit: 1, ...old.get(r.code), a: i * 2.4, w: 0.86 + (i % 5) * 0.11, low: 0, side: 0, pad: 5, code: r.code, g: r.g, el: $('orbs').children[i] }));
+  orbs = list.map((r, i) => ({ x: innerWidth / 2 + (i ? Math.cos(i * 2.1) * 150 : 90), y: (TOP + FLOOR) / 2 + Math.sin(i * 2.1) * (i ? 110 : 0), vx: 0, vy: 0, r: 0, lit: 1, ...old.get(r.code), a: i * 2.4, w: 0.86 + (i % 5) * 0.11, goal: 0, words: 0, code: r.code, g: r.g, el: $('orbs').children[i] }));
   orbs.forEach(hold); wake(0.35); if (gl && (!U || built !== orbs.length)) start(); else if (U && orbs.length) gl.uniform3fv(U.uTint, new Float32Array(orbs.flatMap(o => o.g)));
 };
-// Every orb has a name and a number. They stand inside when they fit in the round shape, and below it when they don't.
+// Every orb has a name and a number. They stand inside a large one, and below a small one. Which it is depends only on the size, so nothing jumps when the numbers change.
 let telling = keep('orb') || 'day'; const pen = document.createElement('canvas').getContext('2d'), wide_ = (text, px, serif) => { pen.font = `${px}px ${serif ? 'Newsreader, Georgia, serif' : '"Inter Tight", system-ui, sans-serif'}`; return pen.measureText(text).width; };
 const onOrb = (r, all) => !r ? ['', 'flat'] : telling === 'share' ? [`${(100 * r.value / all).toFixed(1)}%`, 'flat'] : telling === 'gain' ? [`${signed(r.gain, 2)}%`, tone(round(r.gain, 2))] : late(r) ? ['not yet', 'wait'] : r.day ? [`${signed(r.d, 2)}%`, tone(round(r.d, 2))] : ['', 'flat'];   // "not yet": the others already have a newer NAV
 const fitIn = (r, name, num) => {
   const n = clamp(r * 0.17, 12, 15);
   for (const m of [clamp(r * 0.3, 12, 27), 12]) for (const lines of [[name.replace('<br>', ' ')], name.split('<br>')]) {
-    const high = lines.length * n * 1.2 + (num ? m * 1.15 : 0), edge = Math.sqrt(Math.max(0, r * r - high * high / 4)) - 3; if (lines.every(l => wide_(l, n) / 2 <= edge) && wide_(num, m, m >= 16) / 2 <= edge) return { n, m, lines }; }
+    const high = lines.length * n * 1.2 + (num ? m * 1.15 : 0), edge = Math.sqrt(Math.max(0, r * r - high * high / 4)) - 7; if (lines.every(l => wide_(l, n) / 2 <= edge) && wide_(num, m, m >= 15) / 2 <= edge) return { n, m, lines }; }
   return null;
 };
+// How much room is missing between 2 orbs, counting the words below them, and which way to move. The words count as 2 small circles side by side.
+let miss = 0, ux = 1, uy = 0;
+const clash = (a, ax, ay, ra, b, bx, by, rb) => {
+  miss = -1e9;
+  for (let i = 0; i < (a.words ? 3 : 1); i++) for (let j = 0; j < (b.words ? 3 : 1); j++) {
+    const x = bx - ax + (j ? (2 * j - 3) * (b.words - 16) : 0) - (i ? (2 * i - 3) * (a.words - 16) : 0), y = by - ay + (j ? b.goal + 19 : 0) - (i ? a.goal + 19 : 0), d = Math.hypot(x, y) || 1, m = (i ? 16 : ra) + (j ? 16 : rb) - d;
+    if (m > miss) { miss = m; ux = x / d; uy = y / d; } }
+  return miss;
+};
+// Every orb has a place of its own, so together they fill the width: the biggest stands at the right edge, the next at the left edge, and the small ones drift down the middle.
+const SPOTS = [[1, 0.02], [0, 0.44], [0.35, 0.05], [0.94, 1], [0.13, 1], [0.47, 0.59], [0.56, 0.98], [0, 0], [0.62, 0], [0.4, 0.3], [0.34, 1], [1, 0.75]], FEW = [[[0.5, 0.5]], [[0.86, 0.36], [0.14, 0.64]], [[1, 0.15], [0, 0.4], [0.4, 1]]];
+const spread = L => {
+  const n = L.length, half = Math.min(W, 560) / 2 - 8, cx = W / 2, spots = FEW[n - 1] || SPOTS, flip = (n === 2 || n === 3) && L[0].x < L[1].x;   // 2 or 3 of them keep the side they are on
+  L.forEach((o, i) => { const side = Math.max(o.words, o.goal), [w, v] = spots[i], u = flip ? 1 - w : w, [x0, x1, y0, y1] = o.box = [cx - half + side, cx + half - side, TOP + o.goal, FLOOR - o.goal - (o.words ? LABEL : 0)]; o.hx = o.ax = x0 + (x1 - x0) * u; o.hy = o.ay = y0 + (y1 - y0) * v; });
+  for (let k = 0; k < 320; k++) {   // where two would come close, both make room
+    if (k < 240) for (const o of L) { o.hx += (o.ax - o.hx) * 0.03; o.hy += (o.ay - o.hy) * 0.03; }
+    for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const a = L[i], b = L[j], need = clash(a, a.hx, a.hy, a.goal, b, b.hx, b.hy, b.goal) + 17; if (need <= 0) continue; const s = b.goal * b.goal / (a.goal * a.goal + b.goal * b.goal) * need; a.hx -= ux * s; a.hy -= uy * s; b.hx += ux * (need - s); b.hy += uy * (need - s); }
+    for (const o of L) { const [x0, x1, y0, y1] = o.box; o.hx = clamp(o.hx, x0, x1); o.hy = clamp(o.hy, y0, y1); } }
+  let gap = 99; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) gap = Math.min(gap, -clash(L[i], L[i].hx, L[i].hy, L[i].goal, L[j], L[j].hx, L[j].hy, L[j].goal));
+  return gap;
+};
 const size = () => {
-  W = innerWidth; const box = $('hero').getBoundingClientRect(), room = Math.min(W, 560) - 24, zone = FLOOR - TOP, V = new Map(rows().map(r => [r.code, r.value])), all = sum([...V.values()]) || 1; offset = box.left;
-  const live_ = orbs.filter(o => seen.includes(o.code)).map(o => V.get(o.code) || 0), total = sum(live_) || 1, most = Math.sqrt(Math.max(1, ...live_)), n = live_.length;
-  const k = Math.min(Math.sqrt(0.47 * room * zone / Math.PI / total), (zone / 2 - (n > 1 ? 30 : 18)) / most, room / 2 * (n > 2 ? 0.52 : n > 1 ? 0.48 : 0.8) / most);
+  W = innerWidth; const box = $('hero').getBoundingClientRect(), room = Math.min(W, 560) - 24, zone = FLOOR - TOP, V = new Map(rows().map(r => [r.code, r.value])), all = sum([...V.values()]) || 1, worth = o => V.get(o.code) || 0; offset = box.left;
+  const L = orbs.filter(o => o.live = seen.includes(o.code)).sort((a, b) => worth(b) - worth(a)), n = L.length, total = sum(L.map(worth)) || 1, most = Math.sqrt(Math.max(1, ...L.map(worth)));
+  let k = 0.9 * Math.min(Math.sqrt(0.47 * room * zone / Math.PI / total), (zone / 2 - (n > 1 ? 30 : 18)) / most, room / 2 * (n > 2 ? 0.52 : n > 1 ? 0.48 : 0.8) / most);
+  for (let tries = 0; tries < 10; tries++, k *= 0.96) {   // the area is the value; all of them shrink together until nothing is closer than 13
+    for (const o of L) { const r = rowOf(o.code), name = r.orb || ''; o.goal = Math.max(9, k * Math.sqrt(worth(o))); o.tell = onOrb(r, all); o.fit = o.goal >= 40 && fitIn(o.goal, name, o.tell[0]); o.words = o.fit ? 0 : Math.max(24, wide_(name.replace('<br>', ' '), 13) / 2); }
+    if (spread(L) >= 13) break;
+  }
   for (const o of orbs) {
-    const e = o.el, r = rowOf(o.code), name = r?.orb || ''; o.live = seen.includes(o.code); o.goal = o.live ? Math.max(11, k * Math.sqrt(V.get(o.code) || 0)) : 0;
-    const [num, mood] = o.live ? onOrb(r, all) : ['', 'flat'], fit = o.live && fitIn(o.goal, name, num), out = o.live && !fit, s = Math.max(46, o.goal * 2), flat = name.replace('<br>', ' ');
-    o.half = s / 2; e.disabled = !o.live; e.style.width = e.style.height = s + 'px'; e.style.setProperty('--r', o.goal + 'px'); e.style.fontSize = (fit ? fit.n : 13) + 'px'; e.classList.toggle('out', out); e.setAttribute('aria-label', `${r?.name || ''}${num ? `, ${num}` : ''}`);
-    e.firstElementChild.innerHTML = `${fit ? fit.lines.join('<br>') : flat}${num ? `<small class="${mood}${fit && fit.m >= 16 ? ' tall' : ''}" style="font-size:${fit ? fit.m : 12.5}px">${num}</small>` : ''}`;
-    o.pad = out ? LABEL / 2 : 5; o.low = out ? LABEL / 2 : 0; o.side = out ? Math.max(o.goal, wide_(flat, 13) / 2, wide_(num, 12.5) / 2) : 0;   // the label below counts as part of the orb, so nothing covers it
+    if (!o.live) { o.goal = 0; o.words = 0; o.tell = ['', 'flat']; o.fit = null; }
+    const e = o.el, r = rowOf(o.code), name = r?.orb || '', { fit, tell: [num, mood] } = o, s = Math.max(46, o.goal * 2);
+    o.half = s / 2; e.disabled = !o.live; e.style.width = e.style.height = s + 'px'; e.style.setProperty('--r', o.goal + 'px'); e.style.fontSize = (fit ? fit.n : 13) + 'px'; e.classList.toggle('out', !!o.words); e.setAttribute('aria-label', `${r?.name || ''}${num ? `, ${num}` : ''}`);
+    e.firstElementChild.innerHTML = `${fit ? fit.lines.join('<br>') : name.replace('<br>', ' ')}${num ? `<small class="${mood}${fit && fit.m >= 15 ? ' tall' : ''}" style="font-size:${fit ? fit.m : 12.5}px">${num}</small>` : ''}`;
   }
   if (gl) { dpr = Math.min(2, devicePixelRatio || 1); const w = Math.round(W * dpr), h = Math.round(SKY * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, canvas.width, canvas.height); }
 };
@@ -2715,24 +2737,27 @@ document.fonts?.ready.then(() => { if (orbs.length) { size(); if (!on) draw(0); 
 // They float up when the app opens and come to rest after about 3 seconds. A touch wakes them for a moment.
 const REST = 0.08; let stir = REST; const wake = v => { stir = Math.max(stir, v); };
 const held = { o: null, x: 0, y: 0, moved: false };
+const home_ = o => clamp((60 - Math.hypot(o.hx - o.x, o.hy - o.y)) / 35, 0, 1);   // 1 at its place, 0 when far from it
 const physics = t => {
-  const cx = W / 2, cy = (TOP + FLOOR) / 2, half = Math.min(W, 560) / 2 - 10; stir += (REST - stir) * 0.014;
+  stir += (REST - stir) * 0.014;
   for (const o of orbs) {
+    if (!(Math.abs(o.x + o.y + o.vx + o.vy) < 1e5)) { o.x = o.hx || W / 2; o.y = o.hy || TOP; o.vx = o.vy = 0; }   // never let one bad number blank the whole picture
     if (!(o.born > t)) o.r += (o.goal - o.r) * 0.1;
     if (held.o === o && held.moved) { o.vx = (held.x - o.x) * 0.25; o.vy = (held.y - o.y) * 0.25; }
-    else { const f = (0.021 + 0.42 / Math.max(14, o.r)) * stir; o.vx += (cx - o.x) * 0.0011 + Math.sin(t * 0.00062 * o.w + o.a) * f; o.vy += (cy - o.y - o.low) * 0.0021 + Math.cos(t * 0.00074 * o.w + o.a * 1.7) * f; o.vx *= 0.93; o.vy *= 0.93; }   // the small ones float further
+    else { const f = (0.021 + 0.42 / Math.max(14, o.r)) * stir; o.vx += ((o.hx ?? o.x) - o.x) * 0.0022 + Math.sin(t * 0.00062 * o.w + o.a) * f; o.vy += ((o.hy ?? o.y) - o.y) * 0.0026 + Math.cos(t * 0.00074 * o.w + o.a * 1.7) * f; o.vx *= 0.93; o.vy *= 0.93; }   // the small ones float further
     o.x += o.vx; o.y += o.vy;
   }
   for (let n = 0; n < 4; n++) for (let i = 0; i < orbs.length; i++) {
     const a = orbs[i];
-    for (let j = i + 1; j < orbs.length; j++) { const b = orbs[j]; if (!a.live || !b.live) continue; const dx = b.x - a.x, dy = b.y + b.low - a.y - a.low, d = Math.hypot(dx, dy) || 1, need = a.r + b.r + a.pad + b.pad - d;
-      if (need > 0) { const ma = a.r * a.r, mb = b.r * b.r, u = dx / d, v = dy / d, sa = mb / (ma + mb) * need, sb = ma / (ma + mb) * need;
+    for (let j = i + 1; j < orbs.length; j++) { const b = orbs[j]; if (!a.live || !b.live) continue; clash(a, a.x, a.y, a.r, b, b.x, b.y, b.r);
+      const need = (miss + 5) * (held.o === a || held.o === b ? 1 : Math.min(home_(a), home_(b)));   // on the way to their places they glide past each other
+      if (need > 0) { const ma = a.goal * a.goal + 1, mb = b.goal * b.goal + 1, u = ux, v = uy, sa = mb / (ma + mb) * need, sb = ma / (ma + mb) * need;
         a.x -= u * sa; a.y -= v * sa; b.x += u * sb; b.y += v * sb; a.vx -= u * sa * 0.12; a.vy -= v * sa * 0.12; b.vx += u * sb * 0.12; b.vy += v * sb * 0.12; } }
-    const side = a.side ? a.side + 2 : a.r; a.x = clamp(a.x, cx - half + side, cx + half - side); const top_ = TOP + a.r; if (a.soft > t && a.y < top_) a.y += (top_ - a.y) * 0.03; else a.y = clamp(a.y, top_, FLOOR - a.r - 2 * a.low);
+    if (!a.box || !a.live) continue; const [x0, x1, y0, y1] = a.box; if (a.soft > t) { a.y += (clamp(a.y, y0, y1) - a.y) * 0.03; a.x += (clamp(a.x, x0, x1) - a.x) * 0.03; } else { a.x = clamp(a.x, x0, x1); a.y = clamp(a.y, y0, y1); }
   }
   for (const o of orbs) { const goal = !o.live ? 0 : !picked ? 1 : picked === o.code ? 1.35 : 0.35; o.lit += (goal - o.lit) * 0.1; }
 };
-const settle = () => { for (let k = 0; k < 500; k++) physics(k * 16); };
+const settle = () => { for (const o of orbs) { o.x = o.hx ?? o.x; o.y = o.hy ?? o.y; o.vx = o.vy = 0; o.r = o.goal; o.lit = !o.live ? 0 : !picked ? 1 : picked === o.code ? 1.35 : 0.35; } };
 const bloom = () => { const t = performance.now(); [...orbs].sort((a, b) => b.goal - a.goal).forEach((o, i) => { o.r = 0; o.y += 30; o.vy = 0; o.born = t + 120 + i * 85; }); stir = 1; };   // when the app opens they grow in place, the biggest first
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const isDark = () => getComputedStyle(document.body).backgroundColor === 'rgb(7, 8, 13)';
