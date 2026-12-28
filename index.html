@@ -224,7 +224,7 @@ const FUNDS = [
   { code: 148457, name: 'Nippon Multi', tiny: 'Nippon', orb: 'Nippon', c: '#D8B663', l: '#8F6E1E', g: [0.82,0.68,0.38], kind: 'Multi asset', isin: 'INF204KB19V4' },
 ];
 // The holdings are not in this file: they are typed in once on the phone and stay there. SIPs on the 4th from January 2027 are added by themselves.
-const parseCode = text => { const out = {}; for (const line of text.trim().split(/[\n;]+/)) { if (!line.trim()) continue; const [code, units, invested, sip] = line.split(',').map(x => Number(x.trim())); if (!FUNDS.some(f => f.code === code) || ![units, invested, sip].every(x => x >= 0)) throw line; out[code] = { units, invested, sip }; } if (!Object.keys(out).length) throw ''; return out; };
+const parseCode = text => { const out = {}; for (const line of text.trim().split(/[\n;]+/)) { if (!line.trim()) continue; const part = line.split(',').map(x => x.trim()), [code, units, invested, sip] = part.map(Number), at = part[4] ? Date.parse(part[4] + 'T00:00:00Z') / 86400000 : 0; if (!FUNDS.some(f => f.code === code) || ![units, invested, sip, at].every(x => x >= 0)) throw line; out[code] = { units, invested, sip, at }; } if (!Object.keys(out).length) throw ''; return out; };
 const HOLD = {}; try { Object.assign(HOLD, parseCode(localStorage.getItem('mf-code') || '')); } catch {}
 const SIP_DAY = 4, SIP_FROM = [2027, 1], AFTER_DUTY = 0.99995;
 const PAIRS = [
@@ -265,11 +265,12 @@ const work = () => { rows = FUNDS.map(f => {
   for (let k = 0; h.sip; k++) {
     const due = dayAt(SIP_FROM[0], SIP_FROM[1] + k, SIP_DAY);
     if (due > day) break;
+    if (due <= (h.at || 0)) continue;
     const hit = s.filter(e => e.day >= due).pop();
     units += h.sip * AFTER_DUTY / hit.nav; invested += h.sip * AFTER_DUTY;
   }
   const value = units * nav;
-  return { ...f, day, nav, d: round(pct(nav, s[1].nav), 2), invested, value, gain: invested ? round(pct(value, invested), 2) : 0, rs: Math.round(value - invested), old: [6, 12, 36, 60].map(m => navOn(s, back(day, m))) };
+  return { ...f, day, nav, units, sip: h.sip, d: round(pct(nav, s[1].nav), 2), invested, value, gain: invested ? round(pct(value, invested), 2) : 0, rs: Math.round(value - invested), old: [6, 12, 36, 60].map(m => navOn(s, back(day, m))) };
 }); };
 work();
 const arrow = d => d > 0 ? '▴' : d < 0 ? '▾' : '';
@@ -459,7 +460,7 @@ const live = async () => {
   refresh();
 };
 live(); document.addEventListener('visibilitychange', () => { if (!document.hidden) live(); }); addEventListener('online', live);
-const ask = () => { $('code').value = keep('code') || ''; $('bad').textContent = ''; $('later').hidden = !keep('code'); $('setup').showModal(); };
+const ask = () => { $('code').value = keep('code') ? rows.map(r => [r.code, +r.units.toFixed(3), +r.invested.toFixed(2), r.sip, new Date(r.day * DAY).toISOString().slice(0, 10)].join(',')).join('\n') : ''; $('bad').textContent = ''; $('later').hidden = !keep('code'); $('setup').showModal(); };
 $('own').hidden = false; $('own').addEventListener('click', ask); $('later').addEventListener('click', () => $('setup').close());
 $('save').addEventListener('click', () => { try { const got = parseCode($('code').value); for (const k in HOLD) delete HOLD[k]; Object.assign(HOLD, got); keep('code', $('code').value.trim()); $('setup').close(); refresh(); } catch (e) { $('bad').textContent = e ? `This line isn't right: ${e}` : 'Paste your setup code first.'; } });
 if (!keep('code')) ask();
