@@ -78,7 +78,7 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .links{margin-top:18px}.links .line:last-child{border-bottom:1px solid var(--edge)}
 
 /* every other screen */
-.page{padding-top:18px}.page::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:560px;transform:translateX(-50%);background:radial-gradient(70% 60% at 92% 34%,var(--glow),transparent),linear-gradient(var(--hi),var(--bg))}
+.page{padding-top:18px}.page::before,#home.glide::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;height:560px;transform:translateX(-50%);background:radial-gradient(70% 60% at 92% 34%,var(--glow),transparent),linear-gradient(var(--hi),var(--bg))}
 .tint::before{background:radial-gradient(75% 60% at 88% 30%,color-mix(in oklab,var(--c) 30%,transparent),transparent),linear-gradient(var(--hi),var(--bg))}
 .tint::before{-webkit-mask:linear-gradient(#000 60%,transparent);mask:linear-gradient(#000 60%,transparent)}
 .back{height:44px;display:inline-flex;align-items:center;gap:10px;color:var(--soft);padding-inline-end:24px}.back::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 1.300px 1.300px;transform:rotate(45deg);margin-inline-start:3px}
@@ -180,6 +180,8 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;
 /* A business opens to show its companies */
 [data-biz] .bar p{position:relative;padding-inline-end:21px}[data-biz] p::after{content:"";align-self:center;justify-self:end;margin:-3px 3px 0 0;width:6px;height:6px;border:solid var(--soft);border-width:0 1.300px 1.300px 0;transform:rotate(45deg);transition:transform .25s}[data-biz] .bar p::after{position:absolute;inset-inline-end:0;top:calc(50% - 4.5px);margin-top:0}[data-biz][open] p::after{transform:translateY(3px) rotate(225deg)}
 .cos{padding-bottom:12px}.co{display:grid;grid-template-columns:minmax(0,1fr) auto 50px;gap:0 12px;align-items:baseline;padding:5px 21px 5px 14px;font-size:14px;color:var(--soft)}.biz .co{grid-template-columns:minmax(0,1fr) 50px}.co b{font-weight:400;color:var(--ink);text-align:end}.co i{font-style:normal;text-align:end}.cos .plain{padding-inline-start:14px;font-size:14px}
+/* The page that is leaving when the tab changes */
+.leave[hidden]{display:block!important;position:absolute;left:16px;right:16px;overflow-y:clip;pointer-events:none}.leave::before{display:none}
 </style>
 <script>try{const m=localStorage.getItem("mf-look");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;if(localStorage.getItem("mf-hide")==="1")document.documentElement.classList.add("veil")}catch{}</script>
 </head>
@@ -3201,30 +3203,55 @@ const OLD = { funds: 'home', returns: 'review', index: 'review' };   // the name
 let quietly = false;   // true while a page is only refreshed, so that nothing plays again
 const page = h => { const [name, arg] = h.split('-'), box = $('sub'); box.className = 'page'; box.style.cssText = ''; box.innerHTML = ''; try { PAGES[name](box, arg); } catch (e) { box.innerHTML = `${backBar()}<h1 class="name">This screen has a problem</h1><p class="soft" style="margin-top:12px">Your numbers are safe. Send me this line: ${esc(name)}, ${esc(e?.message || e)}</p>`; console.error(e); } };
 const paintTab = t => { try { DRAW[t]?.(); } catch (e) { console.error(e); $(t).lastElementChild.innerHTML = `<p class="soft" style="padding:24px 0">This screen has a problem. Your numbers are safe. Send me this line: ${esc(t)}, ${esc(e?.message || e)}</p>`; } };
+// From tab to tab the old page fades away softly while the new one glides in from the side you move towards. The glow behind them stays where it is.
+let leaving = null;
+const gone = () => { if (!leaving) return; const e = leaving; leaving = null; e.classList.remove('leave', 'glide'); e.style.removeProperty('top'); e.style.removeProperty('height'); for (const k of e.children) k.getAnimations().forEach(a => a.id === 'glide' && a.cancel()); };
+const glide = (old, box, side, y) => {
+  const id = 'glide', glow = clamp(1 - y / 560, 0, 1), half = old.classList.contains('glide'), now = [...old.children].map(k => { const c = half && getComputedStyle(k); return [k, half ? c.opacity : 1, half ? c.translate : '0px 0']; });   // a page may leave before it has fully arrived
+  leaving = old; old.style.top = `${-y}px`; old.style.height = `${y + innerHeight}px`; old.classList.add('leave');   // drawn exactly where it was, although the page is already at its top
+  for (const [k, opacity, translate] of now) { if (half) k.getAnimations().forEach(a => a.id === id && a.cancel()); k.animate([{ opacity, translate }, { opacity: 0, translate: `${-14 * side}px 0` }], { id, duration: 100, easing: 'ease-out', fill: 'forwards' }).onfinish = () => { if (leaving === old) gone(); }; }
+  box.classList.add('glide'); if (glow < 1) box.animate([{ opacity: glow }, { opacity: 1 }], { id, duration: 260, easing: 'ease-out', fill: 'backwards', pseudoElement: '::before' });
+  for (const k of box.children) { k.animate([{ opacity: 0 }, { opacity: 1 }], { id, duration: 200, delay: 40, easing: 'ease-out', fill: 'backwards' }); k.animate([{ translate: `${28 * side}px 0` }, { translate: '0px 0' }], { id, duration: 320, easing: EASE, fill: 'backwards' }).onfinish = () => box.classList.remove('glide'); }
+};
 const show = () => {
   let h = location.hash.slice(1) || 'home'; h = OLD[h] || h; if (!TABS.includes(h) && !PAGES[h.split('-')[0]]) h = 'home'; const tab = TABS.includes(h), was = route; if (was) spots.set(was, scrollY); route = h; const code = +(h.split('-')[1] || 0), left = was && was.startsWith('fund-') && h === 'home' ? document.querySelector('#sub .gem')?.getBoundingClientRect() : null, from_ = was === 'home' && h.startsWith('fund-') ? takeOff(code) : null;
   const going = trail[trail.length - 1] === h ? 0 : trail[trail.length - 2] === h ? -1 : 1; if (going < 0) trail.pop(); else if (going) { if (tab) trail = [h]; else trail.push(h); }
-  for (const t of TABS) $(t).hidden = t !== h; $('sub').hidden = tab; document.querySelector('nav').classList.toggle('away', !tab); $('tools').firstElementChild.style.visibility = h.startsWith('find') || h.startsWith('pick') ? 'hidden' : '';
+  gone(); for (const t of TABS) $(t).hidden = t !== h; $('sub').hidden = tab; document.querySelector('nav').classList.toggle('away', !tab); $('tools').firstElementChild.style.visibility = h.startsWith('find') || h.startsWith('pick') ? 'hidden' : '';
   $('stick').classList.remove('on'); if (h === 'home' && was && was !== 'home') picked = null;   // Home always opens on the total
   if (tab) { const n = TABS.indexOf(h), bar = document.querySelector('nav'); if (!calm && was && TABS.includes(was) && was !== h) bar.firstElementChild.animate([{ scale: '1 1' }, { scale: '1.16 .9', offset: 0.35 }, { scale: '1 1' }], { duration: 240, easing: 'ease-out' }); bar.style.setProperty('--at', n); bar.querySelectorAll('a').forEach(a => a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); if (h === 'home') home(); else paintTab(h); } else page(h);
   scrollTo(0, going < 0 || (tab && was && !TABS.includes(was)) ? spots.get(h) || 0 : 0); lastY = scrollY; document.querySelector('nav').classList.remove('tuck'); run(h === 'home' && !calm);
   if (left && left.bottom > 0) giveBack(+was.split('-')[1], { x: left.left + GEM / 2, y: left.top + GEM / 2 });
   if (h.startsWith('fund-') && land(from_)) return;
-  if (!calm && was && was !== h) { const box = tab ? $(h) : $('sub'); if (h !== 'home') box.animate([{ opacity: 0, transform: `translateX(${tab ? 0 : going < 0 ? -18 : 18}px)` }, { opacity: 1, transform: 'none' }], { duration: tab && TABS.includes(was) ? 130 : 260, easing: EASE }); }
+  if (!calm && was && was !== h) { if (tab && TABS.includes(was)) return glide($(was), $(h), Math.sign(TABS.indexOf(h) - TABS.indexOf(was)), Math.max(0, spots.get(was) || 0)); const box = tab ? $(h) : $('sub'); if (h !== 'home') box.animate([{ opacity: 0, transform: `translateX(${tab ? 0 : going < 0 ? -18 : 18}px)` }, { opacity: 1, transform: 'none' }], { duration: 260, easing: EASE }); }
 };
 const redraw = force => { const name = route.split('-')[0]; if (FORMS.includes(name) && !force) return; if (!force && document.activeElement?.matches('#sub textarea, #sub input')) return; const y = scrollY; if (route === 'home') home(); else if (TABS.includes(route)) paintTab(route); else { quietly = true; page(route); quietly = false; } if (scrollY !== y) scrollTo(0, y); };
 document.addEventListener('click', e => { if (e.target.closest('[data-back]')) leave(); const a = e.target.closest('nav a'); if (a && a.hash === '#' + route) { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } });
 // On a long page, Back and the name stay at the top once its title has scrolled away
 const stick = () => { const e = $('stick'), on_ = !$('sub').hidden && scrollY > 118; if (e.classList.contains('on') === on_) return; if (on_) { const t = document.querySelector('#sub .name'), r = route.startsWith('fund-') ? rowOf(+route.slice(5)) : null; e.lastElementChild.innerHTML = `<span class="cut">${esc(t?.textContent || '')}</span>${r?.value ? `<b class="num">${mine(money(r.value))}</b>` : ''}`; } e.classList.toggle('on', on_); };
 // The menu answers the moment a finger touches it, and opens the page itself when the finger lifts. It does not wait for the phone to call the touch a tap:
-// a phone drops the tap when the finger slides a little, or lands while the page is still moving. A finger that slides away from its tab opens nothing.
-{ const bar = document.querySelector('nav'), tabs = [...bar.querySelectorAll('a')]; let wait_ = 0, own = -1e4; const off = () => { bar.classList.remove('press'); tabs.forEach(a => a.classList.remove('on')); bar.style.setProperty('--at', Math.max(0, TABS.indexOf(route))); };
-  const over = (r, e) => { const k = 24; return e.clientX > r.left - k && e.clientX < r.right + k && e.clientY > r.top - k && e.clientY < r.bottom + k; };
-  tabs.forEach((a, i) => { let down = null; const lit = () => { clearTimeout(wait_); tabs.forEach(x => x.classList.toggle('on', x === a)); bar.classList.add('press'); bar.style.setProperty('--at', i); };
-    a.addEventListener('pointerdown', e => { if (e.button) return; down = a.getBoundingClientRect(); lit(); });
-    a.addEventListener('pointermove', e => { if (!down || e.pointerType === 'mouse') return; if (!over(down, e)) off(); else if (!a.classList.contains('on')) lit(); });
-    a.addEventListener('pointerup', e => { clearTimeout(wait_); wait_ = setTimeout(off, 200); if (down && e.pointerType !== 'mouse' && over(down, e)) { own = performance.now(); a.click(); } down = null; });
-    a.addEventListener('pointercancel', () => { down = null; off(); }); });
+// a phone drops the tap when the finger slides a little, or lands while the page is still moving.
+// A finger can also slide along the menu. The bubble follows it, and the tab it ends on opens. Lifted away from the menu, or back on the tab that is already open, it opens nothing.
+{ const bar = document.querySelector('nav'), tabs = [...bar.querySelectorAll('a')], last = tabs.length - 1; let wait_ = 0, own = -1e4, held = null;
+  // While sliding, the bubble is placed under the finger the moment it moves, with no animation in between. What it is still behind when the slide starts is made up in 0.13 seconds.
+  // The orbs hold still meanwhile, so that the phone has only this to draw. Letting go hands the bubble back to the menu's own animation.
+  const bub = bar.firstElementChild; let to = 0, gap = 0, since = 0, due = 0;
+  const paint = now => { due = 0; if (!since) return; const k = clamp((now - since) / 130, 0, 1); bub.style.transform = `translate3d(${(to + gap * (1 - k) ** 3).toFixed(2)}px,0,0)`; if (k < 1) due = requestAnimationFrame(paint); };
+  const stick_ = x => { to = x; if (!since) { gap = new DOMMatrixReadOnly(getComputedStyle(bub).transform).m41 - x; since = performance.now(); bub.style.transition = 'none'; bub.style.willChange = 'transform'; run(false); } cancelAnimationFrame(due); paint(performance.now()); };
+  const free = () => { if (!since) return; since = 0; cancelAnimationFrame(due); due = 0; bub.style.transition = bub.style.transform = bub.style.willChange = ''; requestAnimationFrame(() => requestAnimationFrame(() => { if (!since) run(route === 'home' && !calm); })); };
+  const off = () => { free(); bar.classList.remove('press'); tabs.forEach(a => a.classList.remove('on')); bar.style.setProperty('--at', Math.max(0, TABS.indexOf(route))); };
+  const lit = i => { clearTimeout(wait_); if (bar.classList.contains('press') && tabs[i].classList.contains('on')) return; tabs.forEach((a, n) => a.classList.toggle('on', n === i)); bar.classList.add('press'); bar.style.setProperty('--at', i); };
+  const near_ = (r, e) => { const k = 32; return e.clientX > r.left - k && e.clientX < r.right + k && e.clientY > r.top - k && e.clientY < r.bottom + k; };
+  const follow = (h, e) => {   // false once the finger has left the menu, which may itself still be sliding in
+    if (!near_(h.r, e) && !near_(bar.getBoundingClientRect(), e)) return false;
+    const p = (e.clientX - h.r.left - 4) / h.w, n = clamp(Math.floor(p), 0, last); if (Math.abs(e.clientX - h.x) > 12) h.slid = true;   // p is the finger's place, counted in tabs
+    if (n !== h.i && (p < h.i - 0.1 || p > h.i + 1.1)) { h.i = n; h.far = true; }   // a little past the border, so that a careless tap stays on its own tab
+    lit(h.i); if (h.slid) stick_(clamp(p - 0.5, 0, last) * h.w); return true; };
+  bar.addEventListener('pointerdown', e => { if (e.button) return; const r = bar.getBoundingClientRect(), w = (r.width - 8) / tabs.length; held = { id: e.pointerId, r, w, x: e.clientX, i: clamp(Math.floor((e.clientX - r.left - 4) / w), 0, last) }; lit(held.i); });
+  bar.addEventListener('pointermove', e => { if (held?.id === e.pointerId && e.pointerType !== 'mouse' && !follow(held, e)) off(); });
+  bar.addEventListener('pointerup', e => { const h = held; if (h?.id !== e.pointerId) return; held = null; const mouse = e.pointerType === 'mouse'; if (!mouse && !follow(h, e)) return off();
+    lit(h.i); const slid = !!since; free(); wait_ = setTimeout(off, slid ? 320 : 200); if (mouse) return; own = performance.now(); if (h.far && tabs[h.i].hash === '#' + route) return;
+    if (slid) requestAnimationFrame(() => requestAnimationFrame(() => tabs[h.i].click())); else tabs[h.i].click(); });   // after a slide the bubble starts to settle first, then the page opens
+  bar.addEventListener('pointercancel', e => { if (held?.id !== e.pointerId) return; held = null; off(); });
   bar.addEventListener('click', e => { if (e.isTrusted && performance.now() - own < 700) { e.preventDefault(); e.stopPropagation(); } }, true);   // the phone's own tap, after the page has already opened
   bar.addEventListener('contextmenu', e => e.preventDefault()); }
 // The tabs slide away while reading down, and come back on the way up, at the top and at the end of a page
