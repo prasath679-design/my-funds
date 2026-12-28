@@ -161,6 +161,13 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .firm summary{list-style:none;cursor:pointer}.firm summary::-webkit-details-marker{display:none}.firm[open] summary{padding-bottom:8px}.via{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:5px 0 5px 14px;color:var(--soft);font-size:14px}.firm .via:last-child{padding-bottom:14px}.via.last{display:block;font-size:13px}.sizes .key span:last-child{min-width:calc(var(--n,7)*1ch)}.sizes .key{border-top:1px solid var(--edge);grid-template-columns:auto minmax(0,1fr) auto auto 7px}.sizes details:first-child .key{border-top:0}
 .firm>summary.line{grid-template-columns:minmax(0,1fr) auto 7px}.firm>summary.line::after,.sizes .key::after{content:"";align-self:center;justify-self:end;margin-inline-end:3px;width:6px;height:6px;margin-top:-3px;border:solid var(--soft);border-width:0 1.300px 1.300px 0;transform:rotate(45deg);transition:transform .25s}.firm[open]>summary.line::after,.sizes [open] .key::after{transform:translateY(3px) rotate(225deg)}
+
+/* 2 funds side by side */
+.tap{display:block;color:inherit;text-decoration:none}.tap .bar p>span:last-child::after{content:"";display:inline-block;width:6px;height:6px;margin:0 2px 2px 10px;border:solid var(--soft);border-width:1.300px 1.300px 0 0;transform:rotate(45deg)}
+.page .hush{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0 22px}.duo>div{min-width:0}.duo b{display:block;font:400 21px/1.2 var(--serif);margin-top:9px;overflow-wrap:anywhere}.duo small{display:block;font-size:13px;color:var(--soft);margin-top:4px}.duo .bead{display:inline-block;width:10px;height:10px}.duo>div+div{text-align:end}
+.pairs{padding:10px 0}.pairs p{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;gap:8px;align-items:baseline;text-align:center}.pairs b{font-weight:400;text-align:start}.pairs b:last-child{text-align:end}.pairs div{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:7px;height:3px}.pairs i{background:var(--c);height:3px;border-radius:2px}.pairs i:first-child{justify-self:end}
+.onlys{padding-top:0;border-top:0}
 </style>
 <script>try{const m=localStorage.getItem("mf-look");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;if(localStorage.getItem("mf-hide")==="1")document.documentElement.classList.add("veil")}catch{}</script>
 </head>
@@ -2848,7 +2855,7 @@ ${y.length > 1 ? `<div class="head2"><h3>Year by year</h3><p class="lab" id="yt"
     out.push(`<section class="part"><h2>What it holds</h2>${S.length > 1 ? `${splitBar(S)}<div class="legend">${S.map(p => `<p><i style="--k:${p.c}"></i><span>${SHORT[p.i]}${RANK[p.i] ? `<small>${RANK[p.i]}</small>` : ''}</span><b>${p.v.toFixed(1)}%</b></p>`).join('')}</div>${S[0].i < 3 ? `<p class="note">${RANK[0]} means the 100 biggest companies in India.</p>` : ''}` : `<p>All of it is in ${S[0] ? S[0].name.toLowerCase() + (RANK_LONG[S[0].i] ? `, ${RANK_LONG[S[0].i].replace(',', '')}` : '') : 'things the app does not know'}.</p>`}
 <div class="head2"><h3>Biggest companies</h3><p class="lab">${sayYear(listDay(code))}</p></div><div class="thin">${top.map(([i, p]) => railBar(esc(CO[i]), p.toFixed(1) + '%', 100 * p / all[0][1])).join('')}</div>${all.length > 8 ? `<button type="button" class="plain" id="allco">${wantMore.has(code) ? 'Show fewer' : `Show all ${all.length}`}</button>` : ''}${stale(listDay(code)) || sum(x.slice(0, 4)) - named > 3 ? `<p class="note">${stale(listDay(code))}${sum(x.slice(0, 4)) - named > 3 ? ` ${Math.round(sum(x.slice(0, 4)) - named)}% is in smaller companies that are not named here.` : ''}</p>` : ''}</section>`);
   }
-  if (others.length && w) { const real = others.filter(e => e.v >= 5), tiny = others.filter(e => e.v < 5).map(e => esc(e.o.name)); out.push(`<section class="part"><h2>Same companies as your other funds</h2>${real.map(e => railBar(esc(e.o.name), Math.round(e.v) + '%', e.v, e.o.style)).join('')}${tiny.length ? `<p class="note"${real.length ? '' : ' style="margin-top:0"'}>Less than 5% with ${tiny.length > 1 ? tiny.slice(0, -1).join(', ') + ' and ' : ''}${tiny[tiny.length - 1]}.</p>` : ''}</section>`); }
+  if (others.length && w) { const real = others.filter(e => e.v >= 5), tiny = others.filter(e => e.v < 5).map(e => esc(e.o.name)); out.push(`<section class="part"><h2>Same companies as your other funds</h2>${real.map(e => `<a class="tap" href="#same-${code}_${e.o.code}">${railBar(esc(e.o.name), Math.round(e.v) + '%', e.v, e.o.style)}</a>`).join('')}${tiny.length ? `<p class="note"${real.length ? '' : ' style="margin-top:0"'}>Less than 5% with ${tiny.length > 1 ? tiny.slice(0, -1).join(', ') + ' and ' : ''}${tiny[tiny.length - 1]}.</p>` : ''}<div style="margin-top:14px">${more(`#twin-${code}`, 'Search any other fund', '', `About ${Math.round(Object.keys(LK.f).length / 10) * 10} funds have a company list`)}</div></section>`); }
   if (fact) out.push(`<section class="part"><h2>Cost and people</h2>${facts([['Yearly cost', `${fact.e}%`, r && r.value ? `about ${mine(money(r.value * fact.e / 100))} a year, already out of the NAV` : `₹${(fact.e).toFixed(2)} a year on every ₹100`], ['Fund size', `₹${fact.a.toLocaleString('en-IN')}<small> crore</small>`, 'from everyone who holds it']])}<p class="lab" style="margin:18px 0 3px">Managers</p><p>${esc(people(fact.m).join(', '))}</p><p class="note">${LIVE ? 'The app' : 'The installed app'} checks this each time it opens, and tells you if a manager or the cost changes.</p></section>`);
   if (r) out.push(`<section class="part"><h2>My note</h2><textarea id="note" aria-label="My note on ${esc(f.name)}" placeholder="Why I hold it, and what would make me leave">${esc(book.notes[code] || '')}</textarea></section>`);
   out.push(`<div class="links">${more(GROWW, 'Open Groww')}</div>`); box.innerHTML = out.join(''); gem.put(box.querySelector('.gem'), f);
@@ -2891,6 +2898,39 @@ const findPage = (box, arg) => {
   draw_();
 };
 PAGES.find = box => findPage(box); PAGES.pick = findPage;
+
+
+// ---------- 2 funds side by side: which companies are in both ----------
+const sameOpen = new Set(), firmsOf = n => `${n} ${n === 1 ? 'company' : 'companies'}`;   // what is opened up on these pages, so a refresh keeps it
+PAGES.same = (box, arg) => {
+  const [a, b] = (arg || '').split('_').map(Number), A = fundOf(a), B = fundOf(b), x = A && holds(a), y = B && holds(b);
+  if (!x || !y) { box.innerHTML = `${backBar()}<h1 class="name">Can't compare these</h1><p class="soft" style="margin-top:12px">One of them has no company list.</p>`; return; }
+  const m = new Map(x), n = new Map(y), both = x.filter(([i]) => n.has(i)).map(([i, w]) => [i, w, n.get(i)]).sort((p, q) => Math.min(q[1], q[2]) - Math.min(p[1], p[2])), v = Math.round(overlap(a, b)), most = Math.max(...both.flatMap(e => [e[1], e[2]])), all = sameOpen.has(arg), days = [...new Set([listDay(a), listDay(b)])];
+  const head = (f, l) => `<div style="${f.style}"><i class="bead"></i><b>${esc(f.name)}</b><small>${firmsOf(l.length)}</small></div>`;
+  const only = (f, l, k) => l.length ? `<details class="firm" data-k="${arg}${k}"${sameOpen.has(arg + k) ? ' open' : ''}><summary class="line"><span>Only in ${esc(f.name)}</span><span>${l.length}</span></summary><div class="thin" style="${f.style};padding-bottom:12px">${l.map(([i, w]) => railBar(esc(CO[i]), w.toFixed(1) + '%', 100 * w / Math.max(...l.map(e => e[1])))).join('')}</div></details>` : '';
+  box.innerHTML = `${backBar()}<h1 class="name hush">${esc(A.name)} and ${esc(B.name)}</h1><div class="duo">${head(A, x)}${head(B, y)}</div><div class="lead"><p class="huge">${v}%</p><p class="soft">overlap. ${v ? `If you put ₹100 in each fund, about ₹${v} of each goes into the same companies.` : both.length ? 'Less than ₹1 of every ₹100 goes into the same companies.' : 'These 2 funds have no company in common.'}</p></div>
+${both.length ? `<section class="part"><h2>${firmsOf(both.length)} in both</h2>${both.slice(0, all ? both.length : 10).map(([i, p, q]) => `<div class="pairs"><p><b>${p.toFixed(1)}%</b><span class="cut">${esc(CO[i])}</span><b>${q.toFixed(1)}%</b></p><div><i style="${A.style};width:${100 * p / most}%"></i><i style="${B.style};width:${100 * q / most}%"></i></div></div>`).join('')}${both.length > 10 ? `<button type="button" class="plain" id="allboth">${all ? 'Show fewer' : `Show all ${both.length}`}</button>` : ''}</section>` : ''}
+<section class="part onlys">${only(A, x.filter(([i]) => !n.has(i)), 'a')}${only(B, y.filter(([i]) => !m.has(i)), 'b')}<p class="note">Company ${days.length > 1 ? 'lists' : 'list'} of ${days.map(sayYear).join(' and ')}.</p></section>`;
+  box.querySelectorAll('[data-k]').forEach(e => e.addEventListener('toggle', () => sameOpen[e.open ? 'add' : 'delete'](e.dataset.k)));
+  $('allboth')?.addEventListener('click', () => { all ? sameOpen.delete(arg) : sameOpen.add(arg); redraw(true); });
+};
+
+// The search for the second fund: only funds with a known company list. Nothing here is kept.
+let twinText = '', twinKind = '', twinMany = 40;
+PAGES.twin = (box, arg) => {
+  const a = +arg, A = fundOf(a); if (!A) { box.innerHTML = backBar() + '<h1 class="name">No such fund</h1>'; return; } if (!quietly) { twinText = twinKind = ''; twinMany = 40; }
+  const pool = allFunds().filter(f => f.code !== a && LK.f[f.code]);
+  const draw_ = () => {
+    const words = twinText.toLowerCase().split(/\s+/).filter(Boolean), hits = !words.length && !twinKind ? [] : pool.filter(f => (!twinKind || f.kind === twinKind) && words.every(w => f.low.includes(w) || f.kind.toLowerCase().includes(w))).sort((p, q) => (words.length ? q.low.startsWith(words[0]) - p.low.startsWith(words[0]) : 0) || p.name.localeCompare(q.name));
+    $('twins').innerHTML = !words.length && !twinKind ? KINDS.map(k => [k, pool.filter(f => f.kind === k).length]).filter(e => e[1]).map(([k, c]) => `<button type="button" class="line go" data-kind="${k}"><span>${k}</span><span class="soft">${c}</span></button>`).join('')
+      : `<p class="soft" style="padding:14px 0 10px">${many(hits.length, 'fund')}${twinKind ? ` in ${twinKind.toLowerCase()}. <button type="button" class="plain" style="min-height:0" data-kind="">All kinds</button>` : ''}</p>${hits.slice(0, twinMany).map(f => `<a class="line go one" href="#same-${a}_${f.code}"><span>${esc(f.name)}<small>${f.kind}${rowOf(f.code) ? ', you have it' : ''}</small></span></a>`).join('')}${hits.length > twinMany ? '<button type="button" class="plain" id="moretwins">Show more</button>' : ''}`;
+    $('moretwins')?.addEventListener('click', () => { twinMany += 60; draw_(); });
+  };
+  box.innerHTML = `${backBar()}<h1 class="name">Compare ${esc(A.name)} with</h1><div class="find" style="margin-top:14px;grid-template-columns:minmax(0,1fr)"><input type="search" id="wt" placeholder="Fund name, like Axis small" aria-label="Fund name" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" value="${esc(twinText)}"></div><div id="twins"></div>`;
+  $('wt').addEventListener('input', e => { twinText = e.target.value; twinMany = 40; draw_(); }); $('wt').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+  $('twins').addEventListener('click', e => { const k = e.target.closest('[data-kind]'), f = e.target.closest('a'); if (k) { twinKind = k.dataset.kind; twinMany = 40; draw_(); scrollTo(0, 0); } else if (f) { e.preventDefault(); trail.pop(); location.replace(f.hash); } });   // the search leaves no step behind, so Back goes straight to the fund
+  draw_();
+};
 
 // ---------- review ----------
 let part = 'report'; const R_ = {};
