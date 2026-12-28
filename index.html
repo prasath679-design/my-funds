@@ -42,13 +42,14 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 /* home */
 #sky{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);height:640px;display:block}
 .nogl #sky{background:linear-gradient(var(--hi),var(--bg))}
-.hero{position:relative;height:612px;padding-top:18px}
+.hero{position:relative;height:620px;padding-top:18px}#tell{position:absolute;inset:573px 0 auto;justify-content:center;border:0}
 .hero h1,.page>h1{min-height:44px;display:flex;align-items:center;padding-inline-end:136px}
 .read{position:relative;margin-top:18px}.read .huge{font-size:clamp(56px,16.8vw,74px);margin:4px 0 12px -2px}
 #who{color:var(--soft)}#more{color:var(--soft);min-height:70px}.two{display:grid;grid-template-columns:auto 1fr;gap:4px 30px;margin-bottom:5px}.two p:last-child{font-size:14px;white-space:nowrap}.two b{font-size:17px;font-weight:450;margin-inline-end:4px}#more a{display:inline-block;color:var(--ink);text-underline-offset:4px;padding:11px 14px 11px 0;margin:-11px 0}
 #more button{color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:11px 8px;margin:-11px -4px}
 .orb{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;font-weight:400;letter-spacing:.01em;color:#F4F2EE;text-align:center;line-height:1.2;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .3s;will-change:transform}
-.orb span{pointer-events:none}.orb small{display:block;font-size:max(11.500px,.78em);opacity:.78;margin-top:.15em}.orb small:empty{display:none}.orb.out span{position:absolute;top:calc(50% + var(--r) + 3px);font-size:13px;color:var(--soft);white-space:nowrap}
+.orb span{pointer-events:none}.orb span{white-space:nowrap}.orb small{display:block;line-height:1.15;color:#F4F2EE;text-shadow:0 1px 5px #0009}.orb small.wait{opacity:.66}.orb small.up{color:#C3F6DA}.orb small.down{color:#FFCABF}.orb .tall{font-family:var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums}
+.orb.out span{position:absolute;top:calc(50% + var(--r) + 3px);color:var(--soft)}.orb.out small{text-shadow:none;color:var(--ink)}.orb.out small.up{color:var(--up)}.orb.out small.down{color:var(--down)}
 .nogl .orb::before{content:"";position:absolute;width:calc(var(--r)*2);height:calc(var(--r)*2);border-radius:50%;z-index:-1;background:radial-gradient(circle at 32% 26%,#fff9,transparent 26%),radial-gradient(circle at 68% 78%,var(--c),transparent 60%),color-mix(in oklab,var(--c),#0a1040 60%)}
 #strip{position:relative}
 .line .goal{position:relative;height:3px;background:var(--edge);margin-top:10px;grid-column:1/-1;grid-row:2}.goal i{position:absolute;inset:0 auto 0 0;background:var(--ink)}
@@ -56,7 +57,7 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .row.head{border:0;padding:12px 0 10px;color:var(--soft);font-size:13px;line-height:1.2;align-items:end}
 .row b{display:block;font-weight:450;font-size:16px;white-space:nowrap}.row small{display:block;font-size:13px;margin-top:1px;color:var(--soft);white-space:nowrap}
 .row b,.row small,.cut{overflow:hidden;text-overflow:ellipsis}.cut{white-space:nowrap;display:block}
-.row small.up{color:var(--up)}.row small.down{color:var(--down)}
+.row .old{color:var(--ink)}.row small.up{color:var(--up)}.row small.down{color:var(--down)}
 .row .who{display:flex;gap:12px;align-items:center}.row>span:nth-child(n+2){text-align:end}
 .find{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;border-bottom:1px solid var(--edge)}
 .find input,.find select{appearance:none;-webkit-appearance:none;font-size:16px;color:var(--ink);background:none;border:0;border-radius:0;height:48px;margin:0;padding:0;outline-offset:-2px;width:100%}
@@ -144,14 +145,17 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;bor
 /* on a long page: Back and the name, once the title has scrolled away */
 #stick{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:center;background:light-dark(#f1f0eef7,#0a0d18f7);border-bottom:1px solid var(--edge);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);transform:translateY(-101%);visibility:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s .28s}#stick.on{transform:none;visibility:visible;transition:transform .28s cubic-bezier(.2,.8,.2,1)}
 #stick .back{height:50px;padding:0 6px 0 16px}#stick>div{display:flex;justify-content:space-between;align-items:baseline;align-self:center;gap:14px;width:100%;max-width:520px;padding-inline-end:16px;font-weight:500}#stick .num{font-size:18px;font-weight:400}
-/* the page fades out under the tabs */
-#fade{position:fixed;z-index:4;left:0;right:0;bottom:0;height:calc(112px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 62%);pointer-events:none;transition:opacity .3s}#fade:has(+.away){opacity:0}
-/* the 4 tabs */
-nav{position:fixed;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:30px;background:light-dark(#f4f4f5eb,#14161ceb);border:1px solid var(--edge);backdrop-filter:blur(24px) saturate(1.5);-webkit-backdrop-filter:blur(24px) saturate(1.5);box-shadow:0 10px 30px light-dark(#17191e1c,#0007);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
+/* the page thins out a little under the tabs */
+#fade{position:fixed;z-index:4;left:0;right:0;bottom:0;height:calc(62px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 82%);pointer-events:none;transition:opacity .3s}#fade:has(+.away){opacity:0}
+/* the 4 tabs: a bar of clear glass, with a glass bubble on the open one */
+nav{position:fixed;z-index:5;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(360px,calc(100vw - 32px));display:grid;grid-template-columns:repeat(4,1fr);padding:4px;border-radius:32px;background:linear-gradient(light-dark(#ffffff6b,#ffffff1a),light-dark(#ffffff38,#ffffff0a));backdrop-filter:blur(13px) saturate(1.9);-webkit-backdrop-filter:blur(13px) saturate(1.9);
+box-shadow:0 10px 30px light-dark(#17191e29,#000a),0 0 0 .5px light-dark(#17191e26,#000c),inset 0 0 16px light-dark(#ffffff8c,#ffffff12),inset 0 -10px 16px -12px light-dark(#fff,#ffffff59);transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s}
 nav.away{transform:translate(-50%,110px);opacity:0;visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .35s,visibility 0s .35s}
-nav::before{content:"";position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/4);border-radius:26px;background:var(--glass);transform:translateX(calc(var(--at,0)*100%));transition:transform .4s cubic-bezier(.2,.9,.25,1)}
-nav a{position:relative;display:grid;justify-items:center;gap:1px;padding:7px 0 6px;color:var(--soft);text-decoration:none;font-size:13px}nav a[aria-current]{color:var(--ink)}
-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round}
+nav::after,nav i{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(155deg,light-dark(#fff,#ffffffb3),light-dark(#ffffff66,#ffffff2b) 26%,light-dark(#ffffff40,#ffffff14) 60%,light-dark(#fff,#ffffff80));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+nav b{position:absolute;inset:4px auto 4px 4px;width:calc((100% - 8px)/4);border-radius:28px;background:linear-gradient(light-dark(#ffffffb8,#ffffff38),light-dark(#ffffff70,#ffffff14));box-shadow:0 3px 10px light-dark(#17191e1f,#0006),0 0 0 .5px light-dark(#17191e1a,#0006),inset 0 -6px 10px -7px light-dark(#fff,#ffffff66);transform:translateX(calc(var(--at,0)*100%));transition:transform .46s cubic-bezier(.3,1.25,.4,1)}
+nav a{position:relative;display:grid;justify-items:center;gap:1px;padding:8px 0 7px;color:light-dark(#43444b,#c6c9d2);text-decoration:none;font-size:13px}nav a[aria-current]{color:var(--ink)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-transparency:reduce){nav{background:light-dark(#f4f4f5,#14161c);backdrop-filter:none;-webkit-backdrop-filter:none}}
 #toast{position:fixed;z-index:6;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:calc(100vw - 48px);padding:11px 18px;border-radius:24px;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:350px){.btn{padding:0 6px;font-size:14px;white-space:nowrap}.row{grid-template-columns:minmax(0,1fr) 72px 58px;gap:6px}.row b{font-size:14px}.row small{font-size:12px}.row .who{gap:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -171,7 +175,7 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.2;st
 <canvas id="sky" aria-hidden="true"></canvas>
 <div class="hero" id="hero"><h1>My funds</h1>
 <div class="read"><p id="who"></p><p class="huge amt" id="big"></p><div id="more"></div></div>
-<div id="orbs"></div></div>
+<div id="orbs"></div><div class="seg" id="tell" role="group" aria-label="Number on the orbs"></div></div>
 <div id="strip"></div>
 <div id="list">
 <div class="find"><input type="search" id="q" placeholder="Search" aria-label="Search my funds" autocomplete="off" autocorrect="off" enterkeyhint="search"><select id="sort" aria-label="Sort by"><option value="value">By value</option><option value="gain">By profit %</option><option value="rs">By profit ₹</option><option value="d">By 1 day</option><option value="name">By name</option></select><button type="button" id="dir" aria-label="Reverse the order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14M4 12h10M4 17h6"/></svg></button></div>
@@ -186,7 +190,7 @@ nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.2;st
 </main>
 <div id="stick"><button type="button" class="back" data-back aria-label="Back"></button><div></div></div>
 <i id="fade"></i>
-<nav aria-label="Sections">
+<nav aria-label="Sections"><b aria-hidden="true"><i></i></b>
 <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="10" r="6"/><circle cx="18" cy="17" r="3.500"/><circle cx="18.500" cy="6" r="1.500"/></svg>Home</a>
 <a href="#review"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h11M4 18h6"/></svg>Review</a>
 <a href="#plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.500 19C10 19 16 14 19.500 5M15 6.500 19.500 5 21 9.500"/></svg>Plan</a>
@@ -2229,7 +2233,6 @@ const tone = v => v > 0 ? 'up' : v < 0 ? 'down' : 'flat';
 const signed = (v, n = 1) => v == null ? '—' : sign(round(v, n)) + Math.abs(v).toFixed(n);
 const mine = html => `<span class="amt">${html}</span>`;   // an amount of my own: "hide amounts" blurs it
 const big = (id, text) => { $(id).innerHTML = String(text).replace('₹', '<span class="rs">₹</span>'); };   // large numbers: a small, quiet rupee sign
-const arrow = d => d > 0 ? '▴' : d < 0 ? '▾' : '';
 const many = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 // What is kept on this phone
@@ -2247,13 +2250,13 @@ const segment = (box, options, start, then) => {
 // ---------- funds, NAV history, companies ----------
 const KINDS = ['Large cap', 'Flexi cap', 'Mid cap', 'Small cap', 'Large and mid', 'Multi cap', 'Focused', 'Value', 'Tax saver', 'Theme or sector', 'Index', 'Multi asset', 'Hybrid', 'Balanced', 'Equity savings', 'Goal based', 'Overseas', 'Gold and silver', 'Fund of funds', 'Arbitrage', 'Debt'];
 const KNOWN = {
-  120716: { name: 'UTI Nifty 50', tiny: 'UTI 50', orb: 'UTI<br>Nifty 50', c: '#7F9BDB', l: '#2F4FA3', g: [0.35, 0.47, 0.80], kind: 'Large cap' },
-  122639: { name: 'Parag Parikh', tiny: 'Parag', orb: 'Parag<br>Parikh', c: '#CF7D95', l: '#9B3B56', g: [0.75, 0.35, 0.45], kind: 'Flexi cap' },
-  118989: { name: 'HDFC Mid Cap', tiny: 'HDFC Mid', orb: 'HDFC<br>Mid', c: '#D69A66', l: '#A5612A', g: [0.82, 0.56, 0.35], kind: 'Mid cap' },
-  147622: { name: 'Motilal 150', tiny: 'Motilal', orb: 'Motilal', c: '#63B095', l: '#1F7358', g: [0.30, 0.60, 0.50], kind: 'Mid cap' },
-  147946: { name: 'Bandhan Small', tiny: 'Bandhan', orb: 'Bandhan', c: '#9D8AD6', l: '#5B46A0', g: [0.55, 0.46, 0.79], kind: 'Small cap' },
-  145137: { name: 'Invesco Small', tiny: 'Invesco', orb: 'Invesco', c: '#63AFC6', l: '#1F708A', g: [0.31, 0.59, 0.71], kind: 'Small cap' },
-  148457: { name: 'Nippon Multi', tiny: 'Nippon', orb: 'Nippon', c: '#D8B663', l: '#8F6E1E', g: [0.82, 0.68, 0.38], kind: 'Multi asset' },
+  120716: { name: 'UTI Nifty 50', tiny: 'UTI 50', orb: 'UTI<br>Nifty 50', c: '#8E9BEB', l: '#3B49B0', g: [0.36, 0.43, 0.84], kind: 'Large cap' },
+  122639: { name: 'Parag Parikh', tiny: 'Parag', orb: 'Parag<br>Parikh', c: '#B48FE8', l: '#6F41B0', g: [0.6, 0.42, 0.82], kind: 'Flexi cap' },
+  118989: { name: 'HDFC Mid Cap', tiny: 'HDFC Mid', orb: 'HDFC<br>Mid', c: '#E795C0', l: '#A63C77', g: [0.82, 0.46, 0.68], kind: 'Mid cap' },
+  147622: { name: 'Motilal 150', tiny: 'Motilal', orb: 'Motilal', c: '#F2B9A0', l: '#B0653F', g: [0.86, 0.58, 0.50], kind: 'Mid cap' },
+  147946: { name: 'Bandhan Small', tiny: 'Bandhan', orb: 'Bandhan', c: '#8FBDF2', l: '#2F6CA8', g: [0.42, 0.62, 0.88], kind: 'Small cap' },
+  145137: { name: 'Invesco Small', tiny: 'Invesco', orb: 'Invesco', c: '#D2BBF2', l: '#8463B4', g: [0.74, 0.62, 0.88], kind: 'Small cap' },
+  148457: { name: 'Nippon Multi', tiny: 'Nippon', orb: 'Nippon', c: '#F0D8A4', l: '#8F6A24', g: [0.95, 0.82, 0.62], kind: 'Multi asset' },
 };
 const EXTRA = [['#C98BC0', '#8A3F80', [0.70, 0.42, 0.66]], ['#93B874', '#4F7A28', [0.47, 0.63, 0.35]], ['#D98F7F', '#A3483A', [0.80, 0.46, 0.39]], ['#86B7C0', '#2F6C76', [0.41, 0.62, 0.66]], ['#B9A884', '#74622F', [0.66, 0.58, 0.42]]];
 // An index is measured through an index fund that follows it, because the index values themselves are not free to use.
@@ -2394,6 +2397,9 @@ const rows = () => memo(rowStore, 'rows', () => {
 const hasBook = () => Object.keys(book.checks).length + Object.keys(book.sips).length + book.tx.length > 0;
 const rowOf = code => rows().find(r => r.code === code);
 // The day's change counts only the funds that already have that day's NAV, because they do not all come at the same time
+// Fund houses publish at different times, so a fund can be a day behind the others for some hours
+const newest = () => memo(rowStore, 'newest', () => Math.max(0, ...rows().filter(r => r.day && r.units > 0).map(r => r.day))), late = r => !!r?.day && r.day < newest();
+const navDays = () => { const m = new Map(); for (const r of rows()) if (r.day && r.units > 0) m.set(r.day, (m.get(r.day) || 0) + 1); const d = [...m].sort((a, b) => b[0] - a[0]); return !d.length ? '' : d.length === 1 ? `Uses the NAV of ${near(d[0][0])} for every fund.` : `Uses the newest NAV of each fund: ${d.map(([day, n]) => `${near(day)} for ${n}`).join(', ')}.`; };
 const totals = (list = rows()) => { const own = list.filter(r => r.day && r.units > 0), day = Math.max(0, ...own.map(r => r.day)), now = own.filter(r => r.day === day); return { value: sum(list, r => r.value), invested: sum(list, r => r.invested), dRs: sum(now, r => r.dRs), day, now: now.length, of: own.length }; };
 
 // Next SIP: the first date that has not gone by, with every fund that is due on it
@@ -2620,7 +2626,7 @@ const columns = (box, data, style, other, tell) => {
 const splitBar = parts_ => `<div class="split" aria-hidden="true">${parts_.filter(p => p.v > 0.05).map(p => `<i style="--k:${p.c};flex:${p.v.toFixed(2)} 1 0"></i>`).join('')}</div>`;
 
 // ---------- home: the glass, the readout, the strip and the list ----------
-const NMAX = 12, canvas = $('sky'), TOP = 282, SKY = 640, FLOOR = 598;
+const NMAX = 12, canvas = $('sky'), TOP = 276, SKY = 640, FLOOR = 572, LABEL = 35;
 const gl = canvas.getContext('webgl', { alpha: false, antialias: false, powerPreference: 'low-power' });
 let orbs = [], picked = null, seen = [], group = 'All', order = 'value', down = true, on = false, W = 0, offset = 0, U = null, built = 0, dpr = 1, shown = 0, tween = 0, before = null;
 const some = () => rows().filter(r => seen.includes(r.code));
@@ -2632,14 +2638,14 @@ const dayPart = r => r.value - r.dRs > 0 ? 100 * r.dRs / (r.value - r.dRs) : 0;
 const readout = () => {
   const r = picked && rowOf(picked), list = some(), t = r ? { ...r } : totals(list), all = list.length === rows().length, goal = t.value, from_ = shown, t0 = performance.now(), profit = t.value - t.invested, p = t.invested > 0 ? 100 * profit / t.invested : 0;
   $('who').textContent = r ? r.name : all ? 'Total value' : `${$('q').value.trim() ? 'Search' : group}, ${many(list.length, 'fund')}`;
-  $('more').innerHTML = !hasBook() ? '<p>Nothing here yet. Paste your backup or setup code, or start with a fund.</p><p><a href="#backup">Paste a code</a><a href="#find">Find a fund</a></p>' : `<div class="two">${figure(`Profit on ${mine(money(t.invested))}`, profit, p, signed(p, 2))}${t.day ? figure(`On ${near(t.day)}${t.now < t.of ? `, ${t.now} of ${t.of} so far` : ''}`, t.dRs, dayPart(t), signed(dayPart(t), 2)) : ''}</div>${r ? `<p><a href="#fund-${r.code}">See ${esc(r.name)}</a><button type="button" id="full">Show total</button></p>` : '<p id="fresh"></p>'}`;
+  $('more').innerHTML = !hasBook() ? '<p>Nothing here yet. Paste your backup or setup code, or start with a fund.</p><p><a href="#backup">Paste a code</a><a href="#find">Find a fund</a></p>' : `<div class="two">${figure(`Profit on ${mine(money(t.invested))}`, profit, p, signed(p, 2))}${t.day ? figure(t.now < t.of ? `NAV ${near(t.day)}, ${t.now} of ${t.of} so far` : `1 day, NAV ${near(t.day)}`, t.dRs, dayPart(t), signed(dayPart(t), 2)) : ''}</div>${r ? `<p><a href="#fund-${r.code}">See ${esc(r.name)}</a><button type="button" id="full">Show total</button></p>` : '<p id="fresh"></p>'}`;
   freshness(); cancelAnimationFrame(tween);
   const step = now => { const k = calm || document.hidden ? 1 : clamp((now - t0) / 500, 0, 1), e = 1 - (1 - k) ** 3; shown = from_ + (goal - from_) * e; big('big', money(shown)); if (k < 1) tween = requestAnimationFrame(step); };
   if (from_) step(t0); else { shown = goal; big('big', money(goal)); }
 };
 const openFund = code => { location.hash = '#fund-' + code; };
 const mark = () => orbs.forEach(o => o.el.setAttribute('aria-pressed', o.code === picked));
-const pick = code => { if (code && code === picked) return openFund(code); picked = code; readout(); mark(); };   // tap once for its numbers, again for its page
+const pick = code => { if (code && code === picked) return openFund(code); picked = code; readout(); mark(); wake(0.3); };   // tap once for its numbers, again for its page
 
 // Below the glass: alerts, the next SIP, the next round figure, and what changed since the last look
 const strip = () => {
@@ -2657,19 +2663,19 @@ $('strip').addEventListener('click', e => { const b = e.target.closest('[data-ok
 const groups = () => ['All', ...new Set([...rows()].sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind)).map(r => r.kind)), 'In profit', 'In loss'];
 const setChips = () => { const G = groups(); if (!G.includes(group)) group = 'All'; $('chips').innerHTML = G.map(g => `<button type="button" aria-pressed="${g === group}">${g}</button>`).join(''); };
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; group = b.textContent; [...$('chips').children].forEach(c => c.setAttribute('aria-pressed', c === b)); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' }); arrange(); });
-const fillRows = () => { $('rows').innerHTML = rows().map(r => `<a class="row" data-code="${r.code}" href="#fund-${r.code}" style="${r.style}"><span class="who"><i class="bead"></i><span><b>${esc(r.name)}</b><small>${r.day ? `NAV ₹${r.nav.toFixed(2)}` : 'price not loaded yet'}</small></span></span>
-<span class="amt"><b>${money(r.value)}</b><small>${money(r.invested)}</small></span><span><b class="${tone(r.gain)}">${signed(r.gain, 2)}%</b><small class="${tone(r.d)}">${arrow(r.d)} ${Math.abs(r.d).toFixed(2)}%</small></span></a>`).join(''); };
+const fillRows = () => { $('rows').innerHTML = rows().map(r => `<a class="row" data-code="${r.code}" href="#fund-${r.code}" style="${r.style}"><span class="who"><i class="bead"></i><span><b>${esc(r.name)}</b><small>${r.day ? `NAV ₹${r.nav.toFixed(2)}, <span${late(r) ? ' class="old"' : ''}>${near(r.day)}</span>` : 'price not loaded yet'}</small></span></span>
+<span class="amt"><b>${money(r.value)}</b><small>${money(r.invested)}</small></span><span><b class="${tone(r.gain)}">${signed(r.gain, 2)}%</b>${late(r) ? '<small>not yet</small>' : `<small class="${tone(round(r.d, 2))}">${signed(r.d, 2)}%</small>`}</span></a>`).join(''); };
 const arrange = () => {
   const text = $('q').value.trim(), q = text.toLowerCase(), list = $('rows'), els = new Map([...list.children].map(e => [+e.dataset.code, e])), was = new Map([...els].map(([c, e]) => [c, e.hidden ? null : e.offsetTop])), R = rows();
   seen = R.filter(r => (group === 'All' || r.kind === group || (group === 'In profit' && r.gain > 0) || (group === 'In loss' && r.gain < 0)) && (!q || `${r.name} ${r.full} ${r.kind}`.toLowerCase().includes(q))).map(r => r.code);
-  const sorted = [...R].sort((a, b) => (order === 'name' ? a.name.localeCompare(b.name) : b[order] - a[order]) * (down ? 1 : -1)).map(r => r.code);
+  const sorted = [...R].sort((a, b) => (order === 'd' && late(a) - late(b)) || (order === 'name' ? a.name.localeCompare(b.name) : b[order] - a[order]) * (down ? 1 : -1)).map(r => r.code);
   for (const c of sorted) { const e = els.get(c); e.hidden = !seen.includes(c); list.append(e); }
   if (!calm) for (const c of sorted) { const e = els.get(c), y = was.get(c); if (e.hidden) continue; if (y == null) e.animate([{ opacity: 0 }, { opacity: 1 }], 300); else if (y !== e.offsetTop) e.animate([{ transform: `translateY(${y - e.offsetTop}px)` }, { transform: 'none' }], { duration: 420, easing: EASE }); }
   $('dir').classList.toggle('flip', !down); if (picked && !seen.includes(picked)) picked = null;
   const n = allFunds().length.toLocaleString('en-IN');
   $('ends').innerHTML = `${seen.length || !R.length ? '' : '<p class="soft" style="padding:22px 0">None of your funds match that.</p>'}<a class="line go one" href="#find" id="wider"><span>${text ? `Look for “${esc(text)}” in all ${n} funds` : `Look up any fund<small>${n} funds, and how much each repeats what you have</small>`}</span></a><a class="line go one" href="${GROWW}" target="_blank" rel="noopener"><span>Open Groww</span></a>`;
   $('wider').addEventListener('click', () => { findText = text; });
-  readout(); size(); mark(); if (!on) { settle(); draw(0); }
+  readout(); size(); wake(0.3); mark(); if (!on) { settle(); draw(0); }
 };
 $('q').addEventListener('input', arrange); $('q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 $('sort').addEventListener('change', e => { order = e.target.value; keep('sort', order); arrange(); });
@@ -2678,39 +2684,57 @@ $('dir').addEventListener('click', () => { down = !down; keep('dir', down ? 'dow
 // The glass: 1 orb for each fund, sized by value
 const makeOrbs = () => {
   const list = [...rows()].sort((a, b) => b.value - a.value).slice(0, NMAX), old = new Map(orbs.map(o => [o.code, o])); if (U && list.length === orbs.length && list.every(r => old.has(r.code))) return;
-  $('orbs').innerHTML = list.map(r => `<button type="button" class="orb" aria-pressed="false" aria-label="${esc(r.name)}" style="${r.style};opacity:0"><span>${r.orb}<small></small></span></button>`).join('');
-  orbs = list.map((r, i) => ({ x: innerWidth / 2 + Math.cos(i * 2.1) * (i ? 150 : 30), y: (TOP + FLOOR) / 2 + Math.sin(i * 2.1) * (i ? 110 : 0), vx: 0, vy: 0, r: 0, lit: 1, ...old.get(r.code), a: i * 2.4, w: 0.86 + (i % 5) * 0.11, code: r.code, g: r.g, el: $('orbs').children[i] }));
-  orbs.forEach(hold); if (gl && (!U || built !== orbs.length)) start(); else if (U && orbs.length) gl.uniform3fv(U.uTint, new Float32Array(orbs.flatMap(o => o.g)));
+  $('orbs').innerHTML = list.map(r => `<button type="button" class="orb" aria-pressed="false" aria-label="${esc(r.name)}" style="${r.style};opacity:0"><span></span></button>`).join('');
+  orbs = list.map((r, i) => ({ x: innerWidth / 2 + Math.cos(i * 2.1) * (i ? 150 : 30), y: (TOP + FLOOR) / 2 + Math.sin(i * 2.1) * (i ? 110 : 0), vx: 0, vy: 0, r: 0, lit: 1, ...old.get(r.code), a: i * 2.4, w: 0.86 + (i % 5) * 0.11, low: 0, side: 0, pad: 5, code: r.code, g: r.g, el: $('orbs').children[i] }));
+  orbs.forEach(hold); wake(0.35); if (gl && (!U || built !== orbs.length)) start(); else if (U && orbs.length) gl.uniform3fv(U.uTint, new Float32Array(orbs.flatMap(o => o.g)));
+};
+// Every orb has a name and a number. They stand inside when they fit in the round shape, and below it when they don't.
+let telling = keep('orb') || 'day'; const pen = document.createElement('canvas').getContext('2d'), wide_ = (text, px, serif) => { pen.font = `${px}px ${serif ? 'Newsreader, Georgia, serif' : '"Inter Tight", system-ui, sans-serif'}`; return pen.measureText(text).width; };
+const onOrb = (r, all) => !r ? ['', 'flat'] : telling === 'share' ? [`${(100 * r.value / all).toFixed(1)}%`, 'flat'] : telling === 'gain' ? [`${signed(r.gain, 2)}%`, tone(round(r.gain, 2))] : late(r) ? ['not yet', 'wait'] : r.day ? [`${signed(r.d, 2)}%`, tone(round(r.d, 2))] : ['', 'flat'];   // "not yet": the others already have a newer NAV
+const fitIn = (r, name, num) => {
+  const n = clamp(r * 0.17, 12, 15);
+  for (const m of [clamp(r * 0.3, 12, 27), 12]) for (const lines of [[name.replace('<br>', ' ')], name.split('<br>')]) {
+    const high = lines.length * n * 1.2 + (num ? m * 1.15 : 0), edge = Math.sqrt(Math.max(0, r * r - high * high / 4)) - 3; if (lines.every(l => wide_(l, n) / 2 <= edge) && wide_(num, m, m >= 16) / 2 <= edge) return { n, m, lines }; }
+  return null;
 };
 const size = () => {
-  W = innerWidth; const box = $('hero').getBoundingClientRect(), room = Math.min(W, 560) - 24, zone = FLOOR - TOP, V = new Map(rows().map(r => [r.code, r.value])); offset = box.left;
+  W = innerWidth; const box = $('hero').getBoundingClientRect(), room = Math.min(W, 560) - 24, zone = FLOOR - TOP, V = new Map(rows().map(r => [r.code, r.value])), all = sum([...V.values()]) || 1; offset = box.left;
   const live_ = orbs.filter(o => seen.includes(o.code)).map(o => V.get(o.code) || 0), total = sum(live_) || 1, most = Math.sqrt(Math.max(1, ...live_)), n = live_.length;
-  const k = Math.min(Math.sqrt(0.47 * room * zone / Math.PI / total), (zone / 2 - (n > 1 ? 34 : 22)) / most, room / 2 * (n > 2 ? 0.52 : n > 1 ? 0.48 : 0.8) / most);
-  for (const o of orbs) { const e = o.el; o.live = seen.includes(o.code); o.goal = o.live ? Math.max(11, k * Math.sqrt(V.get(o.code) || 0)) : 0; const out = o.live && o.goal < 26, s = Math.max(46, o.goal * 2); o.half = s / 2; e.disabled = !o.live;
-    e.style.width = e.style.height = s + 'px'; e.style.setProperty('--r', o.goal + 'px'); const f = clamp(o.goal * 0.2, 12.5, 17), r = rowOf(o.code), t = o.live && !out && r?.day ? `${arrow(r.d)} ${Math.abs(r.d).toFixed(2)}%` : '', s_ = Math.max(11.5, f * 0.78), low = (((r?.orb || '').match(/<br>/g) || []).length + 1) * f * 0.6 + s_ * 0.475;
-    e.style.fontSize = f + 'px'; e.classList.toggle('out', out); o.pad = out ? 19 : 5; e.querySelector('small').textContent = low < o.goal && t.length * s_ * 0.275 + 2 < Math.sqrt(o.goal ** 2 - low ** 2) ? t : ''; }   // the day's change, only where the round edge leaves room for it
+  const k = Math.min(Math.sqrt(0.47 * room * zone / Math.PI / total), (zone / 2 - (n > 1 ? 30 : 18)) / most, room / 2 * (n > 2 ? 0.52 : n > 1 ? 0.48 : 0.8) / most);
+  for (const o of orbs) {
+    const e = o.el, r = rowOf(o.code), name = r?.orb || ''; o.live = seen.includes(o.code); o.goal = o.live ? Math.max(11, k * Math.sqrt(V.get(o.code) || 0)) : 0;
+    const [num, mood] = o.live ? onOrb(r, all) : ['', 'flat'], fit = o.live && fitIn(o.goal, name, num), out = o.live && !fit, s = Math.max(46, o.goal * 2), flat = name.replace('<br>', ' ');
+    o.half = s / 2; e.disabled = !o.live; e.style.width = e.style.height = s + 'px'; e.style.setProperty('--r', o.goal + 'px'); e.style.fontSize = (fit ? fit.n : 13) + 'px'; e.classList.toggle('out', out); e.setAttribute('aria-label', `${r?.name || ''}${num ? `, ${num}` : ''}`);
+    e.firstElementChild.innerHTML = `${fit ? fit.lines.join('<br>') : flat}${num ? `<small class="${mood}${fit && fit.m >= 16 ? ' tall' : ''}" style="font-size:${fit ? fit.m : 12.5}px">${num}</small>` : ''}`;
+    o.pad = out ? LABEL / 2 : 5; o.low = out ? LABEL / 2 : 0; o.side = out ? Math.max(o.goal, wide_(flat, 13) / 2, wide_(num, 12.5) / 2) : 0;   // the label below counts as part of the orb, so nothing covers it
+  }
   if (gl) { dpr = Math.min(2, devicePixelRatio || 1); const w = Math.round(W * dpr), h = Math.round(SKY * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, canvas.width, canvas.height); }
 };
+segment($('tell'), [['day', '1 day'], ['gain', 'Profit'], ['share', 'Share']], telling, v => { telling = v; keep('orb', v); size(); wake(0.2); if (!on) { settle(); draw(0); } if (!calm) $('orbs').querySelectorAll('small').forEach(e => e.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE })); });
+document.fonts?.ready.then(() => { if (orbs.length) { size(); if (!on) draw(0); } });
+
+// They float up when the app opens and come to rest after about 3 seconds. A touch wakes them for a moment.
+const REST = 0.08; let stir = REST; const wake = v => { stir = Math.max(stir, v); };
 const held = { o: null, x: 0, y: 0, moved: false };
 const physics = t => {
-  const cx = W / 2, cy = (TOP + FLOOR) / 2, half = Math.min(W, 560) / 2 - 10;
+  const cx = W / 2, cy = (TOP + FLOOR) / 2, half = Math.min(W, 560) / 2 - 10; stir += (REST - stir) * 0.014;
   for (const o of orbs) {
     if (!(o.born > t)) o.r += (o.goal - o.r) * 0.1;
     if (held.o === o && held.moved) { o.vx = (held.x - o.x) * 0.25; o.vy = (held.y - o.y) * 0.25; }
-    else { const f = 0.021 + 0.42 / Math.max(14, o.r); o.vx += (cx - o.x) * 0.0011 + Math.sin(t * 0.00062 * o.w + o.a) * f; o.vy += (cy - o.y) * 0.0021 + Math.cos(t * 0.00074 * o.w + o.a * 1.7) * f; o.vx *= 0.93; o.vy *= 0.93; }   // the small ones float further
+    else { const f = (0.021 + 0.42 / Math.max(14, o.r)) * stir; o.vx += (cx - o.x) * 0.0011 + Math.sin(t * 0.00062 * o.w + o.a) * f; o.vy += (cy - o.y - o.low) * 0.0021 + Math.cos(t * 0.00074 * o.w + o.a * 1.7) * f; o.vx *= 0.93; o.vy *= 0.93; }   // the small ones float further
     o.x += o.vx; o.y += o.vy;
   }
   for (let n = 0; n < 4; n++) for (let i = 0; i < orbs.length; i++) {
     const a = orbs[i];
-    for (let j = i + 1; j < orbs.length; j++) { const b = orbs[j]; if (!a.live || !b.live) continue; const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, need = a.r + b.r + a.pad + b.pad - d;
+    for (let j = i + 1; j < orbs.length; j++) { const b = orbs[j]; if (!a.live || !b.live) continue; const dx = b.x - a.x, dy = b.y + b.low - a.y - a.low, d = Math.hypot(dx, dy) || 1, need = a.r + b.r + a.pad + b.pad - d;
       if (need > 0) { const ma = a.r * a.r, mb = b.r * b.r, u = dx / d, v = dy / d, sa = mb / (ma + mb) * need, sb = ma / (ma + mb) * need;
         a.x -= u * sa; a.y -= v * sa; b.x += u * sb; b.y += v * sb; a.vx -= u * sa * 0.12; a.vy -= v * sa * 0.12; b.vx += u * sb * 0.12; b.vy += v * sb * 0.12; } }
-    const side = a.pad > 5 ? 30 : a.r; a.x = clamp(a.x, cx - half + side, cx + half - side); const top_ = TOP + a.r; if (a.soft > t && a.y < top_) a.y += (top_ - a.y) * 0.03; else a.y = clamp(a.y, top_, FLOOR - a.r - (a.pad > 5 ? 16 : 0));
+    const side = a.side ? a.side + 2 : a.r; a.x = clamp(a.x, cx - half + side, cx + half - side); const top_ = TOP + a.r; if (a.soft > t && a.y < top_) a.y += (top_ - a.y) * 0.03; else a.y = clamp(a.y, top_, FLOOR - a.r - 2 * a.low);
   }
   for (const o of orbs) { const goal = !o.live ? 0 : !picked ? 1 : picked === o.code ? 1.35 : 0.35; o.lit += (goal - o.lit) * 0.1; }
 };
 const settle = () => { for (let k = 0; k < 500; k++) physics(k * 16); };
-const bloom = () => { const t = performance.now(); [...orbs].sort((a, b) => b.goal - a.goal).forEach((o, i) => { o.r = 0; o.born = t + 120 + i * 85; }); };   // when the app opens they grow in place, the biggest first
+const bloom = () => { const t = performance.now(); [...orbs].sort((a, b) => b.goal - a.goal).forEach((o, i) => { o.r = 0; o.y += 30; o.vy = 0; o.born = t + 120 + i * 85; }); stir = 1; };   // when the app opens they grow in place, the biggest first
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const isDark = () => getComputedStyle(document.body).backgroundColor === 'rgb(7, 8, 13)';
 const dress = (g, u) => { const [a, b, c, day] = isDark() ? ['#10172B', '#07080D', [0.155, 0.055, 0.095], 0] : ['#F6F5F3', '#E9E8E6', [-0.03, -0.055, -0.06], 1]; g.uniform1f(u.uDay, day); g.uniform3fv(u.uTop, rgb(a)); g.uniform3fv(u.uBase, rgb(b)); g.uniform3fv(u.uGlow, c); };
@@ -2732,7 +2756,7 @@ const GEM = 88, gem = { box: null, f: null, c: null, g: null, u: null,
 };
 const takeOff = code => { const o = orbs.find(x => x.code === code), y = o ? o.y - scrollY : 0; return o && o.live && o.r > 6 && y + o.r > 70 && y - o.r < innerHeight - 60 ? { x: o.x, y, r: o.r } : null; };
 const land = from_ => { const e = document.querySelector('#sub .gem'); if (!e || calm) return false; if (!from_) { e.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE }); return false; } const b = e.getBoundingClientRect(); e.animate([{ transform: `translate(${from_.x - b.left - GEM / 2}px,${from_.y - b.top - GEM / 2}px) scale(${from_.r / (GEM / 2)})` }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.35,.8,.2,1)' }); for (const x of $('sub').children) if (x !== e) x.animate([{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' }); return true; };
-const giveBack = (code, at_) => { const o = orbs.find(x => x.code === code); if (!o || calm || scrollY > 260) return; o.x = at_.x; o.y = at_.y + scrollY; o.r = GEM / 2; o.vx = o.vy = 0; o.born = 0; o.soft = performance.now() + 1600; };
+const giveBack = (code, at_) => { const o = orbs.find(x => x.code === code); if (!o || calm || scrollY > 260) return; o.x = at_.x; o.y = at_.y + scrollY; o.r = GEM / 2; o.vx = o.vy = 0; o.born = 0; o.soft = performance.now() + 1600; wake(0.35); };
 const draw = t => {
   for (const o of orbs) { o.el.style.transform = `translate(${o.x - offset - o.half}px,${o.y - o.half}px)`; o.el.style.opacity = !o.live ? 0 : (!picked || picked === o.code ? 1 : 0.5) * clamp(o.r / (o.goal || 1) * 2 - 1, 0, 1); }
   if (!U) return;
@@ -2740,12 +2764,12 @@ const draw = t => {
   gl.uniform4fv(U.uOrb, new Float32Array(orbs.length ? orbs.flatMap(o => [o.x, o.y, Math.max(0.01, o.r), o.r < 0.6 ? 0 : o.lit]) : [0, 0, 1, 0])); gl.drawArrays(gl.TRIANGLES, 0, 3);
 };
 let last = 0;
-const loop = t => { if (!on) return; requestAnimationFrame(loop); if (t - last < 15 || scrollY > SKY) return; last = t; physics(t); draw(t); };
+const loop = t => { if (!on) return; requestAnimationFrame(loop); const busy = stir > REST * 1.6 || held.o; if (t - last < (busy ? 15 : 46) || scrollY > SKY) return; const n = clamp(Math.round((t - last) / 16.7), 1, 4); last = t; for (let i = n; i--;) physics(t - i * 16.7); draw(t); };   // at rest it draws less often, which saves battery
 const run = yes => { if (yes === on) return; on = yes; if (on) requestAnimationFrame(loop); };
 const place = e => { const b = canvas.getBoundingClientRect(); held.x = e.clientX - b.left; held.y = e.clientY - b.top; };
 const hold = o => {
   let sx = 0, sy = 0, skip = false; const e = o.el;
-  e.addEventListener('pointerdown', v => { held.o = o; held.moved = false; skip = false; if (!o.live) return; sx = v.clientX; sy = v.clientY; place(v); e.setPointerCapture(v.pointerId); });
+  e.addEventListener('pointerdown', v => { held.o = o; held.moved = false; skip = false; if (!o.live) return; wake(0.5); sx = v.clientX; sy = v.clientY; place(v); e.setPointerCapture(v.pointerId); });
   e.addEventListener('pointermove', v => { if (held.o !== o) return; if (Math.hypot(v.clientX - sx, v.clientY - sy) > 8) held.moved = skip = true; place(v); });
   for (const n of ['pointerup', 'pointercancel']) e.addEventListener(n, () => { held.o = null; });
   e.addEventListener('click', () => { if (!skip) pick(o.code); skip = false; if (calm) { orbs.forEach(x => x.lit = !picked ? 1 : picked === x.code ? 1.35 : 0.35); draw(0); } });
@@ -2753,7 +2777,7 @@ const hold = o => {
 document.querySelector('main').addEventListener('click', e => { if (!picked || $('home').hidden || e.clientY > $('hero').getBoundingClientRect().bottom) return; if (e.target.id === 'full' || !e.target.closest('.orb, a, button, #strip, #list')) pick(null); });   // an empty spot, or "Show total", brings the total back
 addEventListener('resize', () => { if (innerWidth === W || $('home').hidden) return; const was = W; size(); orbs.forEach(o => o.x += (W - was) / 2); for (let k = 0; k < 60; k++) physics(k * 16); draw(0); });
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); U = null; }); canvas.addEventListener('webglcontextrestored', () => { start(); size(); draw(0); });
-const home = () => { const none = !hasBook(); for (const e of [...$('list').children].slice(0, 4)) e.hidden = none; setChips(); fillRows(); makeOrbs(); strip(); arrange(); };
+const home = () => { const none = !hasBook(); for (const e of [$('tell'), ...[...$('list').children].slice(0, 4)]) e.hidden = none; setChips(); fillRows(); makeOrbs(); strip(); arrange(); };
 
 // ---------- one fund ----------
 const PAGES = {}, GROWW = 'https://app.groww.in/v3cO/4a6424fe', nth = n => n + (n % 100 > 10 && n % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th');
@@ -2773,16 +2797,16 @@ const nameOf = code => INDEXES[code] ?? fundOf(code)?.name ?? '';
 PAGES.fund = (box, arg) => {
   const code = +arg, f = fundOf(code); if (!f) { box.innerHTML = backBar() + '<h1 class="name">No such fund</h1>'; return; }
   const h = H.get(code), r = rowOf(code), l = listed(code), fact = FACTS[code], x = splitOf(code), w = holds(code); box.classList.add('tint'); box.style.cssText = f.style;
-  const others = rows().filter(o => o.code !== code && o.value > 0).map(o => ({ o, v: overlap(code, o.code) })).filter(e => e.v != null).sort((a, b) => b.v - a.v), out = [backBar(), `<div class="gem" aria-hidden="true"></div><div class="top"><h1 class="name">${esc(f.name)}</h1><p class="soft">${!f.full || f.full === f.name ? f.kind : f.full.toLowerCase().includes(f.kind.toLowerCase()) ? esc(f.full) : `${f.kind}, ${esc(f.full)}`}</p></div>`];
+  const others = rows().filter(o => o.code !== code && o.value > 0).map(o => ({ o, v: overlap(code, o.code) })).filter(e => e.v != null).sort((a, b) => b.v - a.v), out = [backBar(), `<div class="gem" aria-hidden="true"></div><div class="top"><h1 class="name">${esc(f.name)}</h1><p class="soft">${!f.full || f.full === f.name ? f.kind : f.full.toLowerCase().includes(f.kind.toLowerCase()) ? esc(f.full) : `${f.kind}, ${esc(f.full)}`}</p>${h ? `<p class="lab" style="margin-top:2px">NAV ₹${h.n[h.n.length - 1].toFixed(2)} on ${near(lastDay(code))}</p>` : ''}</div>`];
   const long = h && h.d.length > 20, foe = versusOf.has(code) ? versusOf.get(code) : f.index, duel = foe && H.has(foe) && long ? versus(code, foe) : [], rk = ranks(code), three = duel[2] ? [2, '3 years'] : duel[1] ? [1, '1 year'] : null, place = rk && (rk.spans[1] ? [rk.spans[1], '3 years'] : rk.spans[0] ? [rk.spans[0], '1 year'] : null), pace = r?.old[2] ? yearly(r.nav, r.old[2], 3) : l?.old[1];
   // its index, or the fund picked under "Compare with", is the "foe"
   const quick = [r && r.value > 0 && [mine(money(r.value)), `yours now<br><span class="${tone(r.gain)}">${signed(r.gain, 2)}%</span>`], three ? [`<span class="${tone(round(gap(duel[three[0]]), 1))}">${signed(gap(duel[three[0]]))}%</span>`, `a year vs ${INDEXES[foe] ? 'index' : esc(fundOf(foe).tiny)}<br>over ${three[1]}`] : pace != null && [`${signed(pace)}%`, 'a year<br>over 3 years'], place && [`${nth(place[0].at)}<small> of ${place[0].of}</small>`, `${rk.kind.toLowerCase()} funds<br>over ${place[1]}`], (!place || !r) && fact && [`${fact.e}%`, 'cost a year<br>inside the NAV']].filter(Boolean).slice(0, 3);
   if (quick.length > 1) out.push(`<div class="quick">${quick.map(([a, b]) => `<div><p class="num">${a}</p><p class="lab">${b}</p></div>`).join('')}</div>`);
   if (long) out.push(`<div class="lead"><p class="huge" id="cv"></p><p class="soft" id="ct"></p></div><div class="keys" id="ck"></div><div id="cc"></div><div class="seg" id="cp" role="group" aria-label="Period"></div><label class="versus">Compare with<select id="cs"></select></label>`);
   else out.push(`<div class="lead"><p class="soft">${!LIVE ? `This preview has prices for your own funds only. In the installed app, the chart of ${esc(f.name)} loads here.` : fetching.has(code) ? 'Getting its prices…' : failed.has(code) ? `Its prices did not load. <button type="button" class="plain" id="retry">Try again</button>` : h ? `NAV ₹${h.n[h.n.length - 1].toFixed(2)} on ${near(lastDay(code))}. Older prices of this one are not available, so there is no chart.` : 'No prices yet.'}</p></div>${l?.old.some(v => v != null) ? `<section class="part"><h2>Past gain</h2>${l.old.map((v, i) => v == null ? '' : line(['1 year', '3 years', '5 years'][i], `<span class="${tone(v)}">${signed(v)}%${i ? ' a year' : ''}</span>`)).join('')}<p class="note">Up to ${sayYear(LIST_DAY)}.</p></section>` : ''}`);
-  if (r) out.push(`<section class="part"><h2>Your money</h2>${facts([['Worth now', mine(money(r.value)), `${(totals().value ? 100 * r.value / totals().value : 0).toFixed(1)}% of all your funds`], ['Profit', `<span class="${tone(round(r.rs, 0))}">${mine(plus(r.rs))}</span>`, `${signed(r.gain, 2)}% on ${mine(money(r.invested))}`], r.units && ['Units', mine(r.units.toLocaleString('en-IN', { maximumFractionDigits: 3 })), `bought at ₹${(r.invested / r.units).toFixed(2)} on average`], r.day && ['NAV', `₹${r.nav.toFixed(2)}`, `${near(r.day)}, <span class="${tone(r.d)}">${signed(r.d, 2)}%</span> that day`]])}${r.next ? `<p style="margin-top:20px">SIP of ${mine(money(r.next.amount))} a month<span class="soft">, next on ${sayWeek(r.next.due)}</span></p>` : ''}
+  if (r) out.push(`<section class="part"><h2>Your money</h2>${facts([['Worth now', mine(money(r.value)), `${(totals().value ? 100 * r.value / totals().value : 0).toFixed(1)}% of all your funds`], ['Profit', `<span class="${tone(round(r.rs, 0))}">${mine(plus(r.rs))}</span>`, `${signed(r.gain, 2)}% on ${mine(money(r.invested))}`], r.units && ['Units', mine(r.units.toLocaleString('en-IN', { maximumFractionDigits: 3 })), `bought at ₹${(r.invested / r.units).toFixed(2)} on average`], r.day && ['NAV', `₹${r.nav.toFixed(2)}`, `${near(r.day)}, <span class="${tone(r.d)}">${signed(r.d, 2)}%</span> that day`]])}${r.next ? `<p style="margin-top:20px">SIP of ${mine(money(r.next.amount))} a month<span class="soft">, next on ${sayWeek(r.next.due)}</span></p>` : ''}${late(r) ? `<p class="soft" style="margin-top:10px">Its NAV of ${near(newest())} is not out yet.</p>` : ''}
 <div class="btns"><a class="btn main" href="#add-${code}">Add money</a><a class="btn" href="#sell-${code}">Sell</a><a class="btn" href="#sip-${code}">${r.sip ? 'Change SIP' : 'Start SIP'}</a></div></section>`);
-  else { const same = already(code); out.push(`<section class="part"><h2>If you add it</h2>${same == null ? `<p class="soft">Its companies are not known, so the app can't tell how much it repeats.</p>` : `<p>Of every ₹100 you put in, about <b style="font-weight:500">₹${Math.round(same)}</b> would repeat what you already hold. The other ₹${100 - Math.round(same)} would be new.</p>`}<div class="btns"><a class="btn main" href="#add-${code}">Add to my funds</a><a class="btn" href="#sip-${code}">Start a SIP</a></div></section>`); }
+  else { const same = already(code); out.push(`<section class="part"><h2>If you add it</h2>${same == null ? `<p class="soft">${rows().some(o => o.value > 0) ? "Its companies are not known, so the app can't tell how much it repeats." : 'Add your funds first, then this shows how much it repeats them.'}</p>` : `<p>Of every ₹100 you put in, about <b style="font-weight:500">₹${Math.round(same)}</b> would repeat what you already hold. The other ₹${100 - Math.round(same)} would be new.</p>`}<div class="btns"><a class="btn main" href="#add-${code}">Add to my funds</a><a class="btn" href="#sip-${code}">Start a SIP</a></div></section>`); }
 
   if (duel.some(Boolean)) {
     const v = duel, n = wins(code, foe), idx = esc(nameOf(foe));
@@ -2846,7 +2870,7 @@ PAGES.find = box => findPage(box); PAGES.pick = findPage;
 
 // ---------- review ----------
 let part = 'report'; const R_ = {};
-const drawReview = () => { $('rbody').innerHTML = ''; R_[part]($('rbody')); };
+const drawReview = () => { $('rbody').innerHTML = ''; R_[part]($('rbody')); if (part !== 'inside' && hasBook()) $('rbody').insertAdjacentHTML('beforeend', `<p class="note" style="border-top:1px solid var(--edge);padding-top:14px">${navDays()}</p>`); };
 const byValue = () => [...rows()].filter(r => r.day).sort((a, b) => b.value - a.value);
 const empty = box => { box.innerHTML = `<div class="lead"><p class="soft">Add your funds first, then this fills in.</p></div><div class="btns"><a class="btn main" href="#backup">Paste a code</a><a class="btn" href="#find">Find a fund</a></div>`; };
 
@@ -2915,7 +2939,7 @@ R_.inside = box => {
 <section class="part"><h2>By business</h2><div class="thin">${I.sectors.slice(0, 11).map(([s, rs]) => railBar(s, `${I.share(rs).toFixed(1)}%`, 100 * rs / top[1])).join('')}</div></section>
 <section class="part"><h2>Biggest companies you own</h2><div class="find" style="grid-template-columns:1fr;margin-bottom:6px"><input type="search" id="cq" placeholder="Find a company, like Titan" aria-label="Find a company" autocomplete="off" autocorrect="off" enterkeyhint="search" value="${esc(firmText)}"></div><div id="firms"></div></section>
 ${pairs.length ? `<section class="part"><h2>Funds that repeat each other</h2>${pairs.slice(0, 6).map(p => railBar(`${esc(p.a.name)} and ${esc(p.b.name)}`, `${Math.round(p.v)}%`, p.v)).join('')}<p class="note">How much of the 2 funds is the same companies in the same measure. Above 60% they do nearly the same job.</p></section>` : ''}
-<p class="note" style="border-top:1px solid var(--edge);padding-top:14px">Company lists are from ${sayYear(LK_DAY)}, prices from ${near(totals().day)}.${behind.length ? ` ${behind.map(r => `${esc(r.name)} is still on its list of ${sayYear(listDay(r.code))}.`).join(' ')}` : ''}${LIVE && keep('lists') ? ' New lists come in by themselves each month.' : ' Funds change their lists every month.'}${stale()}${I.unnamed / I.total > 0.01 ? ` About ${I.share(I.unnamed).toFixed(1)}% sits in small companies that are not named.` : ''}</p>`;
+<p class="note" style="border-top:1px solid var(--edge);padding-top:14px">${navDays()} Company lists are from ${sayYear(LK_DAY)}.${behind.length ? ` ${behind.map(r => `${esc(r.name)} is still on its list of ${sayYear(listDay(r.code))}.`).join(' ')}` : ''}${LIVE && keep('lists') ? ' New lists come in by themselves each month.' : ' Funds change their lists every month.'}${stale()}${I.unnamed / I.total > 0.01 ? ` About ${I.share(I.unnamed).toFixed(1)}% sits in small companies that are not named.` : ''}</p>`;
   const draw_ = () => { const q = firmText.trim().toLowerCase(), hits = q ? I.firms.filter(f => CO[f.i].toLowerCase().includes(q)) : I.firms, list = hits.slice(0, q ? 30 : firmMany);
     $('firms').innerHTML = list.length ? list.map(f => `<details class="firm"><summary class="line"><span>${esc(CO[f.i])}<small>${sectorOf(f.i)}</small></span><span><b class="num" style="font-size:18px">${mine(money(f.rs))}</b><small>${I.share(f.rs).toFixed(2)}%</small></span></summary>${[...f.by].sort((a, b) => b[1] - a[1]).map(([c, rs, p]) => `<p class="via" style="${fundOf(c).style}"><i class="bead"></i><span>${esc(fundOf(c).name)}</span><span>${mine(money(rs))}</span></p>`).join('')}</details>`).join('') + (!q && hits.length > firmMany ? `<button type="button" class="plain" id="morefirms">Show more, ${hits.length} in all</button>` : '') : `<p class="soft" style="padding:16px 0">You don't own that one through your funds.</p>`;
     $('morefirms')?.addEventListener('click', () => { firmMany += 20; draw_(); }); };
@@ -3086,7 +3110,7 @@ const show = () => {
   const going = trail[trail.length - 1] === h ? 0 : trail[trail.length - 2] === h ? -1 : 1; if (going < 0) trail.pop(); else if (going) { if (tab) trail = [h]; else trail.push(h); }
   for (const t of TABS) $(t).hidden = t !== h; $('sub').hidden = tab; document.querySelector('nav').classList.toggle('away', !tab); $('tools').firstElementChild.style.visibility = h.startsWith('find') || h.startsWith('pick') ? 'hidden' : '';
   $('stick').classList.remove('on'); if (h === 'home' && was && was !== 'home') picked = null;   // Home always opens on the total
-  if (tab) { const n = TABS.indexOf(h), bar = document.querySelector('nav'); bar.style.setProperty('--at', n); bar.querySelectorAll('a').forEach(a => a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); if (h === 'home') home(); else paintTab(h); } else page(h);
+  if (tab) { const n = TABS.indexOf(h), bar = document.querySelector('nav'); if (!calm && was && TABS.includes(was) && was !== h) bar.firstElementChild.animate([{ scale: '1 1' }, { scale: '1.16 .9', offset: 0.35 }, { scale: '1 1' }], { duration: 480, easing: 'ease-out' }); bar.style.setProperty('--at', n); bar.querySelectorAll('a').forEach(a => a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); if (h === 'home') home(); else paintTab(h); } else page(h);
   scrollTo(0, going < 0 || (tab && was && !TABS.includes(was)) ? spots.get(h) || 0 : 0); run(h === 'home' && !calm);
   if (left && left.bottom > 0) giveBack(+was.split('-')[1], { x: left.left + GEM / 2, y: left.top + GEM / 2 });
   if (h.startsWith('fund-') && land(from_)) return;
