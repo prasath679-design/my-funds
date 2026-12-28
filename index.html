@@ -37,7 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 #tools{position:absolute;z-index:4;top:14px;right:5px;display:flex}
 #tools>*{width:44px;height:52px;display:grid;place-items:center;color:var(--ink)}
 #tools svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-#mode .fill{fill:currentColor;stroke:none}.isday #mode svg{transform:rotate(180deg)}#hide .slash{opacity:0;transition:opacity .25s}.veil #hide .slash{opacity:1}
+#mode .fill{fill:currentColor;stroke:none}.isday:not([data-mode]) #mode svg{transform:rotate(180deg)}#mode svg>*{display:none}:root:not([data-mode]) #mode .m0,[data-mode=light] #mode .m1,[data-mode=dark] #mode .m2{display:inline}#hide .slash{opacity:0;transition:opacity .25s}.veil #hide .slash{opacity:1}
 
 /* home */
 #sky{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);height:640px;display:block}
@@ -162,14 +162,14 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;
 .firm summary{list-style:none;cursor:pointer}.firm summary::-webkit-details-marker{display:none}.firm[open] summary{padding-bottom:8px}.via{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:5px 0 5px 14px;color:var(--soft);font-size:14px}.firm .via:last-child{padding-bottom:14px}.via.last{display:block;font-size:13px}.sizes .key span:last-child{min-width:calc(var(--n,7)*1ch)}.sizes .key{border-top:1px solid var(--edge);grid-template-columns:auto minmax(0,1fr) auto auto 7px}.sizes details:first-child .key{border-top:0}
 .firm>summary.line{grid-template-columns:minmax(0,1fr) auto 7px}.firm>summary.line::after,.sizes .key::after{content:"";align-self:center;justify-self:end;margin-inline-end:3px;width:6px;height:6px;margin-top:-3px;border:solid var(--soft);border-width:0 1.300px 1.300px 0;transform:rotate(45deg);transition:transform .25s}.firm[open]>summary.line::after,.sizes [open] .key::after{transform:translateY(3px) rotate(225deg)}
 </style>
-<script>try{const m=localStorage.getItem("mf-mode");if(m)document.documentElement.dataset.mode=m;if(localStorage.getItem("mf-hide")==="1")document.documentElement.classList.add("veil")}catch{}</script>
+<script>try{const m=localStorage.getItem("mf-look");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;if(localStorage.getItem("mf-hide")==="1")document.documentElement.classList.add("veil")}catch{}</script>
 </head>
 <body>
 <main>
 <div id="tools">
 <a href="#find" aria-label="Look up any fund"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6.500"/><path d="M15.500 15.500 20 20"/></svg></a>
 <button type="button" id="hide" aria-label="Hide my amounts" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.500 12S6 5.500 12 5.500 21.500 12 21.500 12 18 18.500 12 18.500 2.500 12 2.500 12z"/><circle cx="12" cy="12" r="2.800"/><path class="slash" d="M4.500 4.500l15 15"/></svg></button>
-<button type="button" id="mode" aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path class="fill" d="M12 3.500a8.500 8.500 0 0 1 0 17z"/></svg></button>
+<button type="button" id="mode" aria-label="Light or dark"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="m0"><circle cx="12" cy="12" r="8.500"/><path class="fill" d="M12 3.500a8.500 8.500 0 0 1 0 17z"/></g><g class="m1"><circle cx="12" cy="12" r="3.900"/><path d="M12 3v1.900M12 19.100V21M3 12h1.900M19.100 12H21M5.640 5.640l1.340 1.340M17.020 17.020l1.340 1.340M18.360 5.640l-1.340 1.340M6.980 17.020l-1.340 1.340"/></g><path class="m2" d="M20 14.300A8.300 8.300 0 0 1 9.700 4a8.300 8.300 0 1 0 10.300 10.300z"/></svg></button>
 </div>
 <section id="home">
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -3147,9 +3147,14 @@ const stick = () => { const e = $('stick'), on_ = !$('sub').hidden && scrollY > 
 // The tabs slide away while reading down, and come back on the way up, at the top and at the end of a page
 let lastY = 0; const tuck = () => { const n = document.querySelector('nav'), end = document.documentElement.scrollHeight - innerHeight, y = clamp(scrollY, 0, Math.max(0, end)); if (y < 40 || y > end - 24) { n.classList.remove('tuck'); lastY = y; return; } if (Math.abs(y - lastY) < 10) return; n.classList.toggle('tuck', y > lastY); lastY = y; };
 addEventListener('scroll', stick, { passive: true }); addEventListener('scroll', tuck, { passive: true }); addEventListener('hashchange', show); try { history.scrollRestoration = 'manual'; } catch {}
-$('mode').addEventListener('click', () => { const want = isDark() ? 'light' : 'dark'; document.documentElement.dataset.mode = want; keep('mode', want); paint(); draw(performance.now()); });
+// Light or dark. Auto follows the iPhone; the first tap gives the other look, the next one keeps the iPhone's look fixed, and the third is Auto again.
+const root = document.documentElement, lookOf = () => root.dataset.mode || 'auto', nameLook = () => $('mode').setAttribute('aria-label', `Light or dark. Now: ${lookOf()}`); keep('mode', null); nameLook();
+const repaint = () => { paint(); draw(performance.now()); };
+$('mode').addEventListener('click', () => {
+  const now = lookOf(), kept = root.dataset.mode; delete root.dataset.mode; const phone = isDark() ? 'dark' : 'light', other = phone === 'dark' ? 'light' : 'dark', want = now === 'auto' ? other : now === other ? phone : 'auto';
+  if (want !== 'auto') root.dataset.mode = want; keep('look', want === 'auto' ? null : want); nameLook(); if (want !== kept) repaint(); toast(want === 'auto' ? 'Auto, same as your iPhone' : `Always ${want}`); });
 const veil = v => { document.documentElement.classList.toggle('veil', v); $('hide').setAttribute('aria-pressed', v); }; $('hide').addEventListener('click', () => { const v = !document.documentElement.classList.contains('veil'); veil(v); keep('hide', v ? '1' : '0'); }); veil(keep('hide') === '1');
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { paint(); draw(0); }); new MutationObserver(() => { paint(); draw(0); }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change', repaint); new MutationObserver(repaint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 // Start
 openTail(); openBook(); edition++; order = [...$('sort').options].some(o => o.value === keep('sort')) ? keep('sort') : 'value'; down = keep('dir') !== 'up'; $('sort').value = order; W = innerWidth;
@@ -3158,7 +3163,7 @@ const remember = () => { const t = totals(); if (t.day && hasBook()) save('seen'
 home(); settle(); if (!U && !start()) document.body.classList.add('nogl'); size(); paint(); draw(0);
 show(); if (on) { bloom(); draw(performance.now()); } if (LIVE && hasBook() && keep('new') !== '2') location.hash = '#new';   // once, after the first version of this app
 live(); let shown_ = today();
-document.addEventListener('visibilitychange', () => { if (document.hidden) { remember(); run(false); return; } before = load('seen'); if (today() !== shown_) { shown_ = today(); edition++; redraw(); } run(route === 'home' && !calm); live(); }); addEventListener('pagehide', remember); addEventListener('online', () => live(true));
+document.addEventListener('visibilitychange', () => { if (document.hidden) { remember(); run(false); return; } repaint(); before = load('seen'); if (today() !== shown_) { shown_ = today(); edition++; redraw(); } run(route === 'home' && !calm); live(); }); addEventListener('pagehide', remember); addEventListener('online', () => live(true));
 navigator.storage?.persist?.().catch(() => {});
 
 }
