@@ -186,6 +186,8 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;
 .leave[hidden]{display:block!important;position:absolute;left:16px;right:16px;overflow-y:clip;pointer-events:none}.leave::before{display:none}
 /* Review turns sideways: up and down stays with the phone, sideways comes to the app */
 #review{touch-action:pan-y pinch-zoom}.side{position:absolute;left:16px;right:16px;overflow-y:clip;pointer-events:none}
+.segs.first,.seg.first{margin-top:14px}
+.first+.soft{margin:20px 0 0}
 </style>
 <script>try{const m=localStorage.getItem("mf-look");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;if(localStorage.getItem("mf-hide")==="1")document.documentElement.classList.add("veil")}catch{}</script>
 </head>
@@ -3008,15 +3010,16 @@ const cell = (v, text) => `<td class="${v == null ? 'flat' : tone(round(v, 1))}"
 // Returns: sorted bars for 1 period, and every period below
 R_.returns = box => {
   const list = rows().filter(r => r.day); if (!list.length) return empty(box); let when = +(keep('period') ?? 1), unit = keep('unit') || 'pct';
-  box.innerHTML = `<div class="lead"><p class="huge" id="bestv"></p><p class="soft" id="bestn"></p></div><div class="segs"><div class="seg" id="period" role="group" aria-label="Period"></div><div class="seg" id="unit" role="group" aria-label="Show as"></div></div>
+  box.innerHTML = `<div class="segs first"><div class="seg" id="period" role="group" aria-label="Period"></div><div class="seg" id="unit" role="group" aria-label="Show as"></div></div>
+<p class="soft" id="rline"></p>
 <div class="tubes" id="tubes" style="height:${list.length * 58}px">${list.map(r => `<div class="tube" style="${r.style}"><p><span>${esc(r.name)}</span><b class="num"></b></p><div class="rail"><i></i><u></u></div></div>`).join('')}</div><section class="part"><div id="all"></div><p class="note" id="rnote"></p></section>`;
   const tubes = [...$('tubes').children], gain = (r, i) => r.old[i] ? (i < 2 ? pct(r.nav, r.old[i]) : yearly(r.nav, r.old[i], i === 2 ? 3 : 5)) : null;
   const draw_ = () => {
     const rs = unit === 'rs', val = (r, i) => r.old[i] ? (rs ? Math.round(100 * r.nav / r.old[i]) : gain(r, i)) : null, text = v => v == null ? '—' : rs ? '₹' + v : signed(v) + '%';
     const s = list.map((r, k) => ({ r, k, v: val(r, when) })).sort((a, b) => (b.v ?? -1e9) - (a.v ?? -1e9)), vs = s.map(e => e.v).filter(v => v != null), hi = Math.max(1, ...vs), lo = Math.min(0, ...vs), at_ = v => 100 * (v - lo) / (hi - lo);
     s.forEach(({ k, v }, n) => { const t = tubes[k], a = at_(0), b = at_(v ?? 0), bar = t.querySelector('i'), m = t.querySelector('u'), out = t.querySelector('b'); t.style.transform = `translateY(${n * 58}px)`; out.textContent = text(v); out.className = 'num ' + (v == null ? 'flat' : tone(round(rs ? v - 100 : v, 1))); bar.style.left = Math.min(a, b, 99.2) + '%'; bar.style.width = Math.max(0.8, Math.abs(b - a)) + '%'; m.style.left = at_(rs ? 100 : 0) + '%'; m.hidden = !rs && lo === 0; });
-    const best = s[0], long_ = when === 1 ? 'year' : SPAN_NAMES[when]; big('bestv', text(best.v)); $('bestn').textContent = rs ? `is what ₹100 became in ${best.r.name}, your best fund over the past ${long_}` : `${best.r.name}, your best fund over the past ${long_}${when > 1 ? ', average for each year' : ''}`;
     table($('all'), rs ? '₹100 invested back then, now' : 'Past gain in %', 'Fund', byValue().map(r => ({ ...r, label: r.tiny })), val, (r, i) => { const v = val(r, i); return cell(v == null ? null : rs ? v - 100 : v, v == null ? '—' : rs ? '₹' + v : signed(v)); });
+    $('rline').textContent = rs ? `What ₹100 became in ${SPAN_NAMES[when]}` : when > 1 ? `Average growth each year, over ${SPAN_NAMES[when]}` : `Growth in ${SPAN_NAMES[when]}`;
     const f = byValue()[0]; $('rnote').textContent = rs ? `${f.tiny}: ₹100 invested 6 months ago is ₹${val(f, 0)} now` : '3 and 5 years: average for each year';
   };
   segment($('period'), [['0', '6M'], ['1', '1Y'], ['2', '3Y'], ['3', '5Y']], String(when), v => { when = +v; keep('period', v); draw_(); }); segment($('unit'), [['pct', 'In %'], ['rs', '₹100']], unit, v => { unit = v; keep('unit', v); draw_(); }); draw_();
@@ -3027,12 +3030,11 @@ const arc = r => { const x = Math.sin(Math.PI * 0.75) * r, y = -Math.cos(Math.PI
 R_.index = box => {
   const vs = byValue().filter(r => r.index).map(r => ({ r, s: versus(r.code, r.index), idx: INDEXES[r.index], label: r.tiny })).filter(v => v.s[2] || v.s[1]); if (!vs.length) return empty(box); let years = +(keep('span') ?? 3);
   const odd = vs.filter(v => ALT.has(v.r.code)).map(v => esc(v.r.name)), most = Math.max(1, ...vs.flatMap(v => v.s.slice(2).flatMap(s => s ? [s.f, s.i] : [])));
-  box.innerHTML = `<div class="lead"><p class="huge" id="beat"></p><p class="soft" id="beatn"></p></div><div class="seg" id="span" role="group" aria-label="Years"></div>
+  box.innerHTML = `<div class="seg first" id="span" role="group" aria-label="Years"></div><p class="soft" id="beatn"></p>
 <div class="dials">${vs.map(v => `<div class="dial" style="${v.r.style}"><h3>${esc(v.r.name)}</h3><p class="soft">vs ${v.idx}</p><svg viewBox="0 0 140 128" role="img"><path d="${arc(62)}"/><path d="${arc(54)}"/><path class="a" pathLength="100" d="${arc(62)}" style="stroke:var(--c);stroke-width:3.5"/><path class="b" pathLength="100" d="${arc(54)}" style="stroke:var(--soft);stroke-width:1.5"/><text x="70" y="80"></text></svg><p class="soft"></p></div>`).join('')}</div>
 <section class="part"><div id="gaps"></div></section><section class="part"><h2>₹10,000 after 5 years</h2><p class="soft" style="margin-bottom:12px">In the fund, and in its index</p>${vs.map(v => `<div class="grow"><span>${esc(v.label)}</span><b class="num">${v.s[3] ? money(v.s[3].gf) : '—'}</b><span class="soft">${v.s[3] ? money(v.s[3].gi) : '—'}</span></div>`).join('')}<p class="note">Each index is measured through an index fund that follows it.${odd.length ? ` ${odd.join(' and ')} officially ${odd.length > 1 ? 'compare' : 'compares'} with the BSE 250 SmallCap. No index fund has followed that one for 5 years, so this uses the Smallcap 250.` : ''}</p></section>`;
   const dials = [...box.querySelectorAll('.dial')], draw_ = () => { const k = years, ok = vs.filter(v => v.s[k]), won = ok.filter(v => gap(v.s[k]) > 0).length;
-    const top = [...ok].sort((a, b) => gap(b.s[k]) - gap(a.s[k]))[0], lead_ = top && gap(top.s[k]);
-    $('beat').textContent = top ? signed(lead_) + '%' : '—'; $('beatn').textContent = !top ? `No fund is ${k === 2 ? 3 : 5} years old yet.` : `${lead_ > 0 ? `a year ahead of its index: ${top.r.name}, your widest lead` : `a year next to its index: ${top.r.name}, the closest`} over ${k === 2 ? 3 : 5} years. ${won} of ${ok.length} ${ok.length > 1 ? 'funds are' : 'fund is'} ahead.`;
+    $('beatn').textContent = !ok.length ? `No fund is ${k === 2 ? 3 : 5} years old yet.` : `${won} of ${ok.length} ${ok.length > 1 ? 'funds are ahead of their index' : 'fund is ahead of its index'} over ${k === 2 ? 3 : 5} years.`;
     dials.forEach((d, n) => { const s = vs[n].s[k], g = gap(s), t = d.querySelector('text'), fill = v => `${Math.max(0.1, 100 * v / most)} 200`; d.querySelector('.a').style.strokeDasharray = fill(s?.f || 0); d.querySelector('.b').style.strokeDasharray = fill(s?.i || 0); t.textContent = g == null ? '—' : signed(g) + '%'; t.setAttribute('class', g == null ? 'flat' : tone(round(g, 1))); d.lastElementChild.textContent = s ? `${s.f.toFixed(1)}% vs ${s.i.toFixed(1)}%` : 'too new'; d.querySelector('svg').setAttribute('aria-label', s ? `Fund ${s.f.toFixed(1)}%, index ${s.i.toFixed(1)}%` : 'too new'); }); };
   segment($('span'), [['2', '3 years'], ['3', '5 years']], String(years), v => { years = +v; keep('span', v); draw_(); }); draw_();
   table($('gaps'), 'Fund vs Index', 'Gap in %', vs, (v, i) => gap(v.s[i]), (v, i) => cell(gap(v.s[i]), signed(gap(v.s[i]))));
