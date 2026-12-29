@@ -188,6 +188,13 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;
 #review{touch-action:pan-y pinch-zoom}.side{position:absolute;left:16px;right:16px;overflow-y:clip;pointer-events:none}
 .segs.first,.seg.first{margin-top:14px}
 .first+.soft{margin:20px 0 0}
+#zero{position:absolute;bottom:0;transform:translateX(-50%);font-size:13px;line-height:16px;color:var(--soft)}
+/* Mix: 2 lines in each row, and the same 4 columns in every row, so that everything lines up whatever the letters are */
+.mixed .key{gap:0 12px;border-top:1px solid var(--edge)}.mixed .num{font-size:17px}.mixed .num,.mixed .num+span,.mixed .amt{text-align:end;white-space:nowrap}.mixed .num+span{min-width:62px;color:var(--soft)}
+.mixed small{grid-row:2;grid-column:2}.mixed .amt{grid-column:3;color:var(--ink)}.mixed .amt+.amt{grid-column:4;color:var(--soft)}
+@supports(grid-template-columns:subgrid){.mixed{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:12px}.mixed .key{grid-column:1/-1;grid-template-columns:subgrid}}
+/* short words like 1Y and All: a wider place to tap, nothing to see */
+.chips button,thead button{position:relative}.chips button::before,thead button::after{content:"";position:absolute;inset:0 -11px}thead button::after{inset:0 -14px}
 </style>
 <script>try{const m=localStorage.getItem("mf-look");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;if(localStorage.getItem("mf-hide")==="1")document.documentElement.classList.add("veil")}catch{}</script>
 </head>
@@ -2327,7 +2334,7 @@ const A64 = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz-_', 
 const holdStore = new Map(), holds = code => { if (!holdStore.has(code)) { const s = LK.f[code]; holdStore.set(code, s ? Array.from({ length: s.length / 4 }, (_, i) => [two(s, i * 4), two(s, i * 4 + 2) / 100]) : null); } return holdStore.get(code); };
 const SPLIT = ['Large companies', 'Mid-size companies', 'Small companies', 'Foreign', 'Gold and silver', 'Other funds', 'Cash and bonds'];
 const RANK = ['1\u00a0to\u00a0100', '101\u00a0to\u00a0250', '251\u00a0onwards'], RANK_LONG = [`the biggest, ${RANK[0]}`, `the next, ${RANK[1]}`, `the rest, ${RANK[2]}`];   // India's companies by size
-const BUYS = { 'Large cap': `buy mostly from the biggest ${RANK[0]}`, 'Mid cap': `buy mostly from ${RANK[1]}`, 'Small cap': `buy mostly from ${RANK[2]}`, 'Flexi cap': 'buy companies of any size', 'Multi asset': 'buy shares, bonds and gold' };   // a type of fund is not the same as the size of the companies in it
+const BUYS = { 'Large cap': `buy mostly from ${RANK[0]}`, 'Mid cap': `buy mostly from ${RANK[1]}`, 'Small cap': `buy mostly from ${RANK[2]}`, 'Flexi cap': 'buy companies of any size', 'Multi asset': 'buy shares, bonds and gold' };   // a type of fund is not the same as the size of the companies in it
 // The lists that came with this file, or newer ones that a small job on GitHub makes twice a month
 const goodLists = j => j && j.v === 2 && typeof j.n === 'string' && typeof j.made === 'string' && dayOf(j.at) > 0 && dayOf(j.back) > 0 && Object.keys(j.f || {}).length > 500 && j.n.split('|').length === j.k?.length && j.k.length === j.t?.length && Array.isArray(j.S);
 const useLists = j => { LK = j; CO = j.n.split('|'); LK_DAY = dayOf(j.at); LIST_DAY = dayOf(j.back); holdStore.clear(); every = null; META.clear(); edition++; };
@@ -2413,8 +2420,8 @@ const rows = () => memo(rowStore, 'rows', () => {
     const h = H.get(code), f = fundOf(code); if (!f) continue;
     const L = ledger(code), next = nextSip(code), sip = next?.amount || 0, mine_ = L.units > 0.0005 || sip > 0 || L.wait.length || book.tx.some(x => x.code === code && x.plan);
     if (!mine_ && h) continue;
-    const k = h ? h.d.length - 1 : -1, nav = k < 0 ? 0 : h.n[k], prev = k > 0 ? h.n[k - 1] : nav, value = L.units * nav;
-    out.push({ ...f, day: k < 0 ? null : h.d[k], nav, prev, d: prev ? round(pct(nav, prev), 2) : 0, dRs: L.units * (nav - prev), units: L.units, invested: L.invested, value, gain: L.invested > 0 ? round(pct(value, L.invested), 2) : 0, rs: value - L.invested, sip, next, old: k < 0 ? [] : [6, 12, 36, 60].map(m => navOn(code, back(h.d[k], m))) });
+    const k = h ? h.d.length - 1 : -1, nav = k < 0 ? 0 : h.n[k], prev = k > 0 ? h.n[k - 1] : nav, value = L.units * nav, held = L.units - sum(L.moves.filter(m => m.nav && m.day === h.d[k]), m => m.units);   // held: what I had through that whole day. Units bought at its NAV did not take part in its change, units sold at it did.
+    out.push({ ...f, day: k < 0 ? null : h.d[k], nav, prev, d: prev ? round(pct(nav, prev), 2) : 0, dRs: held * (nav - prev), was: held * prev, units: L.units, invested: L.invested, value, gain: L.invested > 0 ? round(pct(value, L.invested), 2) : 0, rs: value - L.invested, sip, next, old: k < 0 ? [] : [6, 12, 36, 60].map(m => navOn(code, back(h.d[k], m))) });
   }
   return out;
 });
@@ -2424,7 +2431,7 @@ const rowOf = code => rows().find(r => r.code === code);
 // Fund houses publish at different times, so a fund can be a day behind the others for some hours
 const newest = () => memo(rowStore, 'newest', () => Math.max(0, ...rows().filter(r => r.day && r.units > 0).map(r => r.day))), late = r => !!r?.day && r.day < newest();
 const navDays = () => { const m = new Map(); for (const r of rows()) if (r.day && r.units > 0) m.set(r.day, (m.get(r.day) || 0) + 1); const d = [...m].sort((a, b) => b[0] - a[0]); return !d.length ? '' : d.length === 1 ? `Uses the NAV of ${near(d[0][0])} for every fund.` : `Uses the newest NAV of each fund: ${d.map(([day, n]) => `${near(day)} for ${n}`).join(', ')}.`; };
-const totals = (list = rows()) => { const own = list.filter(r => r.day && r.units > 0), day = Math.max(0, ...own.map(r => r.day)), now = own.filter(r => r.day === day); return { value: sum(list, r => r.value), invested: sum(list, r => r.invested), dRs: sum(now, r => r.dRs), day, now: now.length, of: own.length }; };
+const totals = (list = rows()) => { const own = list.filter(r => r.day && r.units > 0), day = Math.max(0, ...own.map(r => r.day)), now = own.filter(r => r.day === day); return { value: sum(list, r => r.value), invested: sum(list, r => r.invested), dRs: sum(now, r => r.dRs), was: sum(own, r => r.day === day ? r.was : r.value), day, now: now.length, of: own.length }; };
 
 // Next SIP: the first date that has not gone by, with every fund that is due on it
 const nextSips = () => { const all = rows().filter(r => r.next); if (!all.length) return null; const due = Math.min(...all.map(r => r.next.due)), list = all.filter(r => r.next.due === due); return { due, list, amount: sum(list, r => r.next.amount) }; };
@@ -2507,8 +2514,8 @@ const lookBack = months => once('b' + months, () => {
   const end = Math.min(...list.map(r => lastDay(r.code)), lastDay(NIFTY)), begin = back(end, months), units = new Map(), out = [], fit = list.filter(r => H.get(r.code).d[0] <= begin + 10); let idx = 0, put = 0;
   if (!fit.length) return null;
   const worth = day => sum(fit, r => (units.get(r.code) || 0) * navMid(H.get(r.code), day));
-  for (let mi = monthOf(begin) + 1; ; mi++) {
-    const due = inMonth(mi, 4); if (due > end) break; let day = due;
+  for (let mi = monthOf(begin); ; mi++) {
+    const due = inMonth(mi, 4); if (due <= begin) continue; if (due > end) break; let day = due;
     for (const r of fit) { const h = H.get(r.code), k = from(h, due); if (k < 0) continue; units.set(r.code, (units.get(r.code) || 0) + r.sip * AFTER_DUTY / h.n[k]); put += r.sip; day = Math.max(day, h.d[k]); const g = H.get(NIFTY), q = from(g, due); idx += r.sip * AFTER_DUTY / g.n[q]; }
     out.push({ day, v: worth(day), idx: idx * navMid(H.get(NIFTY), day), put });
   }
@@ -2626,7 +2633,7 @@ ${o.end === false ? '' : `<circle r="3.5" cx="${X(first[first.length - 1][0])}" 
 const resized = new Map(); let wide = innerWidth; addEventListener('resize', () => { if (innerWidth === wide) return; wide = innerWidth; for (const [b, d] of resized) if (b.isConnected) d(); else resized.delete(b); });
 
 // ₹100 in several funds from the same day
-const hundred = (codes, begin) => codes.map(code => { const h = H.get(code), k = at(h, begin), i0 = k < 0 ? 0 : k, base = h.n[i0], last = h.d.length - 1, step = Math.max(1, Math.round((last - i0) / 250)), pts = []; for (let i = i0; i <= last; i++) if (i === i0 || (last - i) % step === 0) pts.push([i === i0 ? Math.max(begin, h.d[i]) : h.d[i], 100 * h.n[i] / base]); return pts; });
+const hundred = (codes, begin, end) => codes.map(code => { const h = H.get(code), k = at(h, begin), i0 = k < 0 ? 0 : k, base = h.n[i0], last = at(h, end), step = Math.max(1, Math.round((last - i0) / 250)), pts = []; for (let i = i0; i <= last; i++) if (i === i0 || (last - i) % step === 0) pts.push([i === i0 ? Math.max(begin, h.d[i]) : h.d[i], 100 * h.n[i] / base]); return pts; });
 
 // Small line: a fund next to its index. Up means it is pulling ahead.
 const spark = (a, b, months, style) => {
@@ -2658,7 +2665,7 @@ const some = () => rows().filter(r => seen.includes(r.code));
 const freshness = () => { const e = $('fresh'); if (!e) return; const t = totals(), when = checked && dayAt(...(d => [d.getFullYear(), d.getMonth() + 1, d.getDate()])(new Date(checked))) === today() ? new Date(checked).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : checked ? say(Math.floor(checked / DAY)) : '';
   e.innerHTML = !LIVE ? `Preview, prices stay at ${say(t.day)}` : busy ? 'Checking for new prices…' : offline ? 'No internet. <button type="button" id="again">Try again</button>' : when ? `Checked ${when} <button type="button" id="again">Refresh</button>` : ''; $('again')?.addEventListener('click', () => live(true)); };
 const figure = (label, rs, p, text) => `<div><p class="lab">${label}</p><p class="${tone(round(p, 2))}"><b>${mine(plus(rs))}</b> ${text}%</p></div>`;
-const dayPart = r => r.value - r.dRs > 0 ? 100 * r.dRs / (r.value - r.dRs) : 0;
+const dayPart = r => r.was > 0 ? 100 * r.dRs / r.was : 0;
 // How many funds went up and down that day. Only those whose newest NAV is in, the same ones as in the amount above it.
 const tally = list => { const own = list.filter(r => r.day && r.units > 0), day = Math.max(0, ...own.map(r => r.day)), now = own.filter(r => r.day === day), n = k => now.filter(r => Math.sign(round(r.d, 2)) === k).length, up = n(1), down = n(-1), same = n(0); if (own.length < 2) return '';
   const say_ = (k, w) => `<span class="${w}">${k === own.length ? own.length === 2 ? 'Both' : `All ${k}` : k} ${w}</span>`; return [up && say_(up, 'up'), down && say_(down, 'down')].filter(Boolean).join(', ') + (same ? `<span class="same">${up || down ? ', ' : ''}${same} same</span>` : ''); };
@@ -2920,7 +2927,7 @@ ${y.length > 1 ? `<div class="head2"><h3>Year by year</h3><p class="lab" id="yt"
   let fresh = quietly ? term : null;
   const show_ = t => {
     term = t; keep('term', t); const T = TERMS.find(e => e[0] === t), two_ = now && H.has(now) ? now : null; let begin = t === '0' ? h.d[0] : back(end, +t); if (two_) begin = Math.max(begin, H.get(two_).d[0]);
-    const codes = two_ ? [code, two_] : [code], pts = hundred(codes, begin), cs = ['var(--c)', 'var(--soft)'], span = (end - begin) / 365.25, whole = t !== '0' && begin === back(end, +t);
+    const codes = two_ ? [code, two_] : [code], pts = hundred(codes, begin, end), cs = ['var(--c)', 'var(--soft)'], whole = t !== '0' && begin === back(end, +t), span = whole ? +t / 12 : (end - begin) / 365.25;   // exactly 3 or 5 years, so that the yearly gain is the same as in the tables
     const val = (p, day) => { let a = 0, b = p.length - 1; while (a < b) { const m = (a + b + 1) >> 1; if (p[m][0] <= day) a = m; else b = m - 1; } return p[a][1]; };
     const tell_ = day => { const v = pts.map(p => day == null ? p[p.length - 1][1] : val(p, day)); big('cv', '₹' + (v[0] < 1000 ? v[0].toFixed(span < 0.6 ? 1 : 0) : Math.round(v[0]).toLocaleString('en-IN'))); $('ct').textContent = day == null ? `is what ₹100 became ${whole ? `in ${T[2]}` : `since ${sayYear(begin)}`}${span > 1.4 ? `, ${signed(yearly(v[0], 100, span))}% a year` : `, ${signed(v[0] - 100)}%`}` : `on ${sayYear(day)}, from ₹100 on ${sayYear(begin)}`;
       $('ck').innerHTML = codes.map((c, i) => `<span><i style="--k:${cs[i]}"></i>${esc(nameOf(c) || f.name)} ₹${v[i].toFixed(v[i] < 1000 && span < 0.6 ? 1 : 0)}</span>`).join(''); return `${sayYear(day ?? end)}: ${codes.map((c, i) => `${nameOf(c)} ₹${v[i].toFixed(0)}`).join(', ')}`; };
@@ -3012,12 +3019,13 @@ R_.returns = box => {
   const list = rows().filter(r => r.day); if (!list.length) return empty(box); let when = +(keep('period') ?? 1), unit = keep('unit') || 'pct';
   box.innerHTML = `<div class="segs first"><div class="seg" id="period" role="group" aria-label="Period"></div><div class="seg" id="unit" role="group" aria-label="Show as"></div></div>
 <p class="soft" id="rline"></p>
-<div class="tubes" id="tubes" style="height:${list.length * 58}px">${list.map(r => `<div class="tube" style="${r.style}"><p><span>${esc(r.name)}</span><b class="num"></b></p><div class="rail"><i></i><u></u></div></div>`).join('')}</div><section class="part"><div id="all"></div><p class="note" id="rnote"></p></section>`;
+<div class="tubes" id="tubes" style="height:${list.length * 58}px">${list.map(r => `<div class="tube" style="${r.style}"><p><span>${esc(r.name)}</span><b class="num"></b></p><div class="rail"><i></i><u></u></div></div>`).join('')}<small class="num" id="zero" aria-hidden="true"></small></div><section class="part"><div id="all"></div><p class="note" id="rnote"></p></section>`;
   const tubes = [...$('tubes').children], gain = (r, i) => r.old[i] ? (i < 2 ? pct(r.nav, r.old[i]) : yearly(r.nav, r.old[i], i === 2 ? 3 : 5)) : null;
   const draw_ = () => {
     const rs = unit === 'rs', val = (r, i) => r.old[i] ? (rs ? Math.round(100 * r.nav / r.old[i]) : gain(r, i)) : null, text = v => v == null ? '—' : rs ? '₹' + v : signed(v) + '%';
-    const s = list.map((r, k) => ({ r, k, v: val(r, when) })).sort((a, b) => (b.v ?? -1e9) - (a.v ?? -1e9)), vs = s.map(e => e.v).filter(v => v != null), hi = Math.max(1, ...vs), lo = Math.min(0, ...vs), at_ = v => 100 * (v - lo) / (hi - lo);
+    const s = list.map((r, k) => ({ r, k, v: val(r, when) })).sort((a, b) => (b.v ?? -1e9) - (a.v ?? -1e9)), vs = s.map(e => e.v).filter(v => v != null), hi = Math.max(rs ? 100 : 1, ...vs), lo = Math.min(0, ...vs), at_ = v => 100 * (v - lo) / (hi - lo);
     s.forEach(({ k, v }, n) => { const t = tubes[k], a = at_(0), b = at_(v ?? 0), bar = t.querySelector('i'), m = t.querySelector('u'), out = t.querySelector('b'); t.style.transform = `translateY(${n * 58}px)`; out.textContent = text(v); out.className = 'num ' + (v == null ? 'flat' : tone(round(rs ? v - 100 : v, 1))); bar.style.left = Math.min(a, b, 99.2) + '%'; bar.style.width = Math.max(0.8, Math.abs(b - a)) + '%'; m.style.left = at_(rs ? 100 : 0) + '%'; m.hidden = !rs && lo === 0; });
+    const z = $('zero'); z.textContent = rs ? '₹100' : '0%'; z.style.left = `clamp(${rs ? 18 : 13}px,${at_(rs ? 100 : 0)}%,100% - ${rs ? 18 : 13}px)`; z.hidden = !rs && lo === 0;   // what the mark on every bar stands for
     table($('all'), rs ? '₹100 invested back then, now' : 'Past gain in %', 'Fund', byValue().map(r => ({ ...r, label: r.tiny })), val, (r, i) => { const v = val(r, i); return cell(v == null ? null : rs ? v - 100 : v, v == null ? '—' : rs ? '₹' + v : signed(v)); });
     $('rline').textContent = rs ? `What ₹100 became in ${SPAN_NAMES[when]}` : when > 1 ? `Average growth each year, over ${SPAN_NAMES[when]}` : `Growth in ${SPAN_NAMES[when]}`;
     const f = byValue()[0]; $('rnote').textContent = rs ? `${f.tiny}: ₹100 invested 6 months ago is ₹${val(f, 0)} now` : '3 and 5 years: average for each year';
@@ -3124,13 +3132,14 @@ const KIND_C = { 'Large cap': 0, 'Mid cap': 1, 'Small cap': 2, 'Flexi cap': 3, '
 P_.mix = box => {
   const list = rows().filter(r => r.value > 0 || r.sip > 0); if (!list.length) return empty(box); let how = keep('mix') || 'kind', n = +(keep('mixn') ?? 12);
   box.innerHTML = `<div class="lead"><p class="huge" id="xv"></p><p class="soft" id="xt"></p></div><div class="seg" id="xs" role="group" aria-label="Split by"></div><p class="note" id="xh" style="margin:14px 0 4px"></p>${slider('xn', 'After', 0, 36, 1, n)}<div id="xb"></div><p class="note">Counts your SIPs as they are set now, and leaves prices where they are today.</p>`;
-  const add = (r, months) => { let v = r.value, mi = monthOf(today()); for (let k = 0; months && k < months + 1; k++, mi++) { const s = sipAt(r.code, mi), due = inMonth(mi, s.day); if (due < today()) continue; if (months-- <= 0) break; v += s.amount; } return v; };
+  // What a fund holds after some more SIPs. One that has left the bank but has no NAV yet comes on top, and today's is counted once: in the value if its NAV is here, else as the next one.
+  const add = (r, months) => { let v = r.value, left = months; if (left) v += sum(ledger(r.code).wait.filter(w => w.t === 'sip' && w.due < today()), w => w.amount); for (let mi = monthOf(today()); left > 0; mi++) { const s = sipAt(r.code, mi), due = inMonth(mi, s.day); if (due < today() || (due === today() && lastDay(r.code) >= due)) continue; v += s.amount; left--; } return v; };
   const split = months => { const v = new Map(); for (const r of list) { const w = add(r, months); if (how === 'kind') v.set(r.kind, (v.get(r.kind) || 0) + w); else { const x = splitOf(r.code); if (x) x.forEach((p, i) => v.set(SPLIT[i], (v.get(SPLIT[i]) || 0) + w * p / 100)); } } return v; };
   const colour = k => how === 'kind' ? `var(--s${KIND_C[k] ?? 5})` : `var(--s${SPLIT.indexOf(k)})`, sortBy = k => how === 'kind' ? ['Large cap', 'Mid cap', 'Small cap', 'Flexi cap', 'Multi asset'].indexOf(k) + (k in KIND_C ? 0 : 99) : SPLIT.indexOf(k);
   const draw_ = () => { keep('mixn', N()); const a = split(0), b = split(N()), ta = sum([...a.values()]) || 1, tb = sum([...b.values()]) || 1, K = [...new Set([...a.keys(), ...b.keys()])].filter(k => a.get(k) / ta > 0.002 || b.get(k) / tb > 0.002).sort((x, y) => sortBy(x) - sortBy(y)), big = K[0], p = k => 100 * (b.get(k) || 0) / tb, q = k => 100 * (a.get(k) || 0) / ta;
     $('xh').textContent = how === 'kind' ? 'Goes by the name on the fund. A flexi cap fund counts as flexi cap, whatever it buys.' : 'Opens every fund and counts the companies inside. A flexi cap fund buys mostly large companies, so they add up here.';
     $('xv').textContent = Math.round(p(big)) + '%'; $('xt').textContent = `${how === 'kind' ? `in ${big.toLowerCase()} funds` : `in ${big.toLowerCase()}, through all your funds,`} ${N() ? `after ${many(N(), 'more month')} of SIPs. Today it is ${Math.round(q(big))}%.` : 'today. Slide to see what your SIPs do to it.'}`;
-    const bar = f => splitBar(K.map(k => ({ v: f(k), c: colour(k) }))); $('xb').innerHTML = `<p class="soft" style="margin-top:14px">Today</p>${bar(q)}<p class="soft" style="margin-top:14px">${N() ? `In ${sayMonth(inMonth(monthOf(today()) + N(), 1))}` : 'Slide to look ahead'}</p>${bar(p)}<div style="height:10px"></div>${K.map(k => keyLine(colour(k), how === 'kind' ? k + ' funds' : k, p(k).toFixed(0) + '%', `was ${q(k).toFixed(0)}%`, how === 'kind' ? BUYS[k] : RANK_LONG[SPLIT.indexOf(k)])).join('')}`; };
+    const bar = f => splitBar(K.map(k => ({ v: f(k), c: colour(k) }))); $('xb').innerHTML = `<p class="soft" style="margin-top:14px">Today</p>${bar(q)}<p class="soft" style="margin-top:14px">${N() ? `In ${sayMonth(inMonth(monthOf(today()) + N(), 1))}` : 'Slide to look ahead'}</p>${bar(p)}<div style="height:10px"></div><div class="mixed">${K.map(k => { const what = how === 'kind' ? BUYS[k] : RANK_LONG[SPLIT.indexOf(k)]; return `<div class="key"><i style="--k:${colour(k)}"></i><span>${how === 'kind' ? k + ' funds' : k}</span><b class="num">${p(k).toFixed(0)}%</b><span>was ${q(k).toFixed(0)}%</span>${what ? `<small>${what}</small>` : ''}<small class="amt">${short(b.get(k) || 0)}</small><small class="amt">${short(a.get(k) || 0)}</small></div>`; }).join('')}</div>`; };
   const N = slid('xn', v => many(v, 'month'), () => draw_()); segment($('xs'), [['kind', 'By type of fund'], ['size', 'By companies inside']], how, v => { how = v; keep('mix', v); draw_(); }); draw_();
 };
 
