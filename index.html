@@ -138,8 +138,8 @@ textarea{display:block;width:100%;min-height:84px;margin:10px 0 0;padding:12px;f
 input[type=range]{appearance:none;-webkit-appearance:none;display:block;width:100%;height:42px;margin:0;background:none;touch-action:pan-y}
 input[type=range]::-webkit-slider-runnable-track{height:3px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--edge) 0)}
 input[type=range]::-moz-range-track{height:3px;background:linear-gradient(90deg,var(--ink) var(--p,50%),var(--edge) 0)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;border:0;background:radial-gradient(circle at 36% 27%,#fffd,#fff0 30%),radial-gradient(circle at 66% 80%,#8fa8ee,#2b469c 62%,#1a2a66);box-shadow:0 3px 9px #0005}
-input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:0;background:radial-gradient(circle at 36% 27%,#fffd,#fff0 30%),radial-gradient(circle at 66% 80%,#8fa8ee,#2b469c 62%,#1a2a66);box-shadow:0 3px 9px #0005}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;border:0;background:radial-gradient(circle at 36% 27%,#fffd,#fff0 30%),radial-gradient(circle at 66% 80%,#8fa8ee,#2b469c 62%,#1a2a66);box-shadow:0 3px 8px light-dark(#3a468438,#0008)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border-radius:50%;border:0;background:radial-gradient(circle at 36% 27%,#fffd,#fff0 30%),radial-gradient(circle at 66% 80%,#8fa8ee,#2b469c 62%,#1a2a66);box-shadow:0 3px 8px light-dark(#3a468438,#0008)}
 #bad,.bad{color:var(--down);margin-top:12px}.ask{display:flex;gap:18px;align-items:center;padding:6px 0}.plain{color:var(--ink);text-decoration:underline;text-underline-offset:4px;min-height:44px;text-align:start}
 .told{border-top:1px solid var(--edge);padding:13px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}.told::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--down)}.told a{text-decoration:none}.told button{color:var(--soft);min-height:44px;margin:-10px 0;padding:0 2px}
 
@@ -2783,7 +2783,7 @@ const bloom = () => { const t = performance.now(); [...orbs].sort((a, b) => b.go
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const isDark = () => getComputedStyle(document.body).backgroundColor === 'rgb(7, 8, 13)';
 const dress = (g, u) => { const [a, b, c, day] = isDark() ? ['#10172B', '#07080D', [0.155, 0.055, 0.095], 0] : ['#F6F5F3', '#E9E8E6', [-0.03, -0.055, -0.06], 1]; g.uniform1f(u.uDay, day); g.uniform3fv(u.uTop, rgb(a)); g.uniform3fv(u.uBase, rgb(b)); g.uniform3fv(u.uGlow, c); };
-const paint = () => { const dark = isDark(); document.documentElement.classList.toggle('isday', !dark); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#10172B' : '#F6F5F3'); if (U) dress(gl, U); gem.redo(); };
+const paint = () => { const dark = isDark(); document.documentElement.classList.toggle('isday', !dark); document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#10172B' : '#F6F5F3'); if (U) dress(gl, U); gem.redo(); if (knobbed != null) knob(); };
 // The glass itself: the same small program draws the home screen and the single orb on a fund's page
 const glass = (g, n) => {
   const make = (type, src) => { const s = g.createShader(type); g.shaderSource(s, src); g.compileShader(s); return s; };
@@ -2796,10 +2796,17 @@ const glass = (g, n) => {
 const start = () => { if (!gl) return false; U = glass(gl, Math.max(1, orbs.length)); if (!U) return false; if (orbs.length) gl.uniform3fv(U.uTint, new Float32Array(orbs.flatMap(o => o.g))); built = orbs.length; paint(); return true; };
 // The orb on a fund's page. It is drawn once, and travels there from the home screen and back.
 const GEM = 88, gem = { box: null, f: null, c: null, g: null, u: null,
-  put(box, f) { if (!gl) { box.classList.add('flat'); return; } if (!this.c) { this.c = document.createElement('canvas'); this.c.width = this.c.height = 360; this.g = this.c.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true }); this.u = this.g && glass(this.g, 1); } if (!this.u) { box.classList.add('flat'); return; } this.f = f; box.append(this.c); this.redo(); },
+  open() { if (gl && !this.c) { this.c = document.createElement('canvas'); this.c.width = this.c.height = 360; this.g = this.c.getContext('webgl', { alpha: false, antialias: false, preserveDrawingBuffer: true }); this.u = this.g && glass(this.g, 1); } return this.u; },
+  put(box, f) { if (!this.open()) { box.classList.add('flat'); return; } this.f = f; box.append(this.c); this.redo(); },
   redo() { const { g, u, f } = this; if (!u || !f || !this.c.isConnected) return; dress(g, u); g.viewport(0, 0, 360, 360); g.uniform2f(u.uSize, GEM, GEM); g.uniform1f(u.uDpr, 360 / GEM); g.uniform1f(u.uTime, 2); g.uniform4fv(u.uOrb, new Float32Array([GEM / 2, GEM / 2, GEM / 2 + 0.4, 1])); g.uniform3fv(u.uTint, new Float32Array(f.g)); g.drawArrays(g.TRIANGLES, 0, 3); },
 };
 const takeOff = code => { const o = orbs.find(x => x.code === code), y = o ? o.y - scrollY : 0; return o && o.live && o.r > 6 && y + o.r > 70 && y - o.r < innerHeight - 60 ? { x: o.x, y, r: o.r } : null; };
+// The round handles on the Plan sliders are the same glass, in the blue of the chart line above them. Drawn once for each look, a little brighter in the dark, so that a handle is easy to find.
+let knobbed = null; const ring = document.head.appendChild(document.createElement('style')), knob = () => { const dark = isDark(); if (knobbed === dark || !gem.open()) return; knobbed = dark;
+  const { g, u } = gem; dress(g, u); g.viewport(0, 0, 104, 104); g.uniform2f(u.uSize, 26, 26); g.uniform1f(u.uDpr, 4); g.uniform1f(u.uTime, 2); g.uniform4fv(u.uOrb, new Float32Array([13, 13, 13.2, dark ? 1.7 : 1])); g.uniform3fv(u.uTint, new Float32Array(fundOf(NIFTY).g.map(v => dark ? Math.min(1, 0.9 * v + 0.22) : v))); g.drawArrays(g.TRIANGLES, 0, 3);
+  const c = document.createElement('canvas'); c.width = c.height = 104; c.getContext('2d').drawImage(gem.c, 0, 256, 104, 104, 0, 0, 104, 104); const look = `{background:url(${c.toDataURL()}) center/100%}`;
+  ring.textContent = `input[type=range]::-webkit-slider-thumb${look}\ninput[type=range]::-moz-range-thumb${look}`; gem.redo(); };
+setTimeout(knob, 3500);   // ready before Plan is opened, while Home is at rest
 const land = from_ => { const e = document.querySelector('#sub .gem'); if (!e || calm) return false; if (!from_) { e.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE }); return false; } const b = e.getBoundingClientRect(); e.animate([{ transform: `translate(${from_.x - b.left - GEM / 2}px,${from_.y - b.top - GEM / 2}px) scale(${from_.r / (GEM / 2)})` }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.35,.8,.2,1)' }); for (const x of $('sub').children) if (x !== e) x.animate([{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' }); return true; };
 const giveBack = (code, at_) => { const o = orbs.find(x => x.code === code); if (!o || calm || scrollY > 260) return; o.x = at_.x; o.y = at_.y + scrollY; o.r = GEM / 2; o.vx = o.vy = 0; o.born = 0; o.soft = performance.now() + 1600; wake(0.35); };
 const draw = t => {
@@ -3047,7 +3054,7 @@ const setPart = segment($('rtab'), [['report', 'Report'], ['returns', 'Returns']
 
 // ---------- plan ----------
 let ahead_ = 'ahead'; const P_ = {};
-const drawPlan = () => { $('pbody').innerHTML = ''; P_[ahead_]($('pbody')); };
+const drawPlan = () => { knob(); $('pbody').innerHTML = ''; P_[ahead_]($('pbody')); };
 const slider = (id, name, min, max, step, v) => `<label class="slide"><p><span>${name}</span><b class="num" id="${id}v"></b></p><input type="range" id="${id}" min="${min}" max="${max}" step="${step}" value="${v}"></label>`;
 const slid = (id, text, then) => { const e = $(id), show_ = () => { e.style.setProperty('--p', 100 * (e.value - e.min) / (e.max - e.min || 1) + '%'); $(id + 'v').innerHTML = text(+e.value); e.setAttribute('aria-valuetext', $(id + 'v').textContent); }; e.addEventListener('input', () => { show_(); then(); }); show_(); return () => +e.value; };
 const STOPS = [5e5, 1e6, 2.5e6, 5e6, 1e7, 2e7, 5e7, 1e8, 2.5e8, 5e8];
