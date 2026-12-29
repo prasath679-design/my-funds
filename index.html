@@ -42,12 +42,12 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 /* home */
 #sky{position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);height:640px;display:block}
 .nogl #sky{background:linear-gradient(var(--hi),var(--bg))}
-.hero{position:relative;height:620px;padding-top:18px}#tell{position:absolute;inset:573px 0 auto;justify-content:center;border:0}
+.hero{position:relative;height:620px;padding-top:18px}#tell{position:absolute;inset:573px 0 auto;justify-content:center;border:0;font-variant-numeric:proportional-nums}#tell button{padding-inline:clamp(6px,2.9vw,12px)}#tell button::after{inset-inline:clamp(6px,2.9vw,12px)}#tell button:first-child{margin-inline-start:0}#tell button:last-child{margin-inline-end:0}
 .hero h1,.page>h1{min-height:44px;display:flex;align-items:center;padding-inline-end:136px}
 .read{position:relative;margin-top:18px}.read .huge{font-size:clamp(56px,16.8vw,74px);margin:4px 0 12px -2px}
 #who{color:var(--soft)}#more{color:var(--soft);min-height:70px}.two{display:grid;grid-template-columns:auto 1fr;gap:4px 30px;margin-bottom:5px}.two p:last-child{font-size:14px;white-space:nowrap}.two b{font-size:17px;font-weight:450;margin-inline-end:4px}#more a{display:inline-block;color:var(--ink);text-underline-offset:4px;padding:11px 14px 11px 0;margin:-11px 0}
 #more button{color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:11px 8px;margin:-11px -4px}
-@media (max-width:600px){main{overflow-x:clip}}
+@media (max-width:600px){main{overflow-x:clip}}@media (min-width:601px){html{overflow-x:clip}}
 .orb{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;font-weight:400;letter-spacing:.01em;color:light-dark(#1A1C22,#F4F2EE);text-align:center;line-height:1.2;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .3s;will-change:transform}
 .orb span{pointer-events:none}.orb span{white-space:nowrap}.orb small{display:block;line-height:1.15;color:inherit;text-shadow:0 1px 6px light-dark(#0000,#0008)}.orb small.wait{opacity:.66}.orb small.up{color:light-dark(#17593F,#C3F6DA)}.orb small.down{color:light-dark(#93302A,#FFCABF)}.orb .tall{font-family:var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums}
 .orb.out span{position:absolute;top:calc(50% + var(--r) + 3px);color:var(--soft)}.orb.out small{text-shadow:none;color:var(--ink)}.orb.out small.up{color:var(--up)}.orb.out small.down{color:var(--down)}
@@ -59,6 +59,7 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .row b{display:block;font-weight:450;font-size:16px;white-space:nowrap}.row small{display:block;font-size:13px;margin-top:1px;color:var(--soft);white-space:nowrap}
 .row b,.row small,.cut{overflow:hidden;text-overflow:ellipsis}.cut{white-space:nowrap;display:block}
 .row .old{color:var(--ink)}.row small.up{color:var(--up)}.row small.down{color:var(--down)}
+.row .nm{display:flex;align-items:baseline;gap:7px}.nm span{overflow:hidden;text-overflow:ellipsis}.nm em{flex:none;font-style:normal;font-weight:400;font-size:13px;color:var(--soft)}
 .row .who{display:flex;gap:12px;align-items:center}.row>span:nth-child(n+2){text-align:end}
 .find{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;border-bottom:1px solid var(--edge)}
 .find input,.find select{appearance:none;-webkit-appearance:none;font-size:16px;color:var(--ink);background:none;border:0;border-radius:0;height:48px;margin:0;padding:0;outline-offset:-2px;width:100%}
@@ -84,7 +85,7 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .back{height:44px;display:inline-flex;align-items:center;gap:10px;color:var(--soft);padding-inline-end:24px}.back::before{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 0 1.300px 1.300px;transform:rotate(45deg);margin-inline-start:3px}
 .page .name{margin-top:14px;padding:0;font-size:30px;overflow-wrap:anywhere}
 .top{min-height:88px;padding-inline-end:104px}.gem{position:absolute;z-index:2;top:74px;right:16px;width:88px;height:88px;pointer-events:none}.gem canvas,.gem.flat{display:block;width:88px;height:88px;border-radius:50%}.gem canvas{animation:sway 7s ease-in-out infinite;box-shadow:0 20px 34px -10px color-mix(in oklab,var(--c) 60%,transparent)}.gem.flat{background:radial-gradient(circle at 34% 24%,#ffffff47,transparent 32%),radial-gradient(circle at 68% 80%,color-mix(in oklab,var(--c),transparent 40%),transparent 64%),color-mix(in oklab,var(--c),light-dark(#fff,#0b0e22) 74%)}@keyframes sway{50%{transform:translateY(6px)}}
-.seg+div>.lead{margin-top:30px}.lead{margin:22px 0 20px}.lead .huge{font-size:clamp(58px,17.4vw,80px);margin:0 0 10px -2px}.lead .soft{text-wrap:balance}.note,.page>.soft,.line small{text-wrap:pretty}.lead .huge.long{font-size:clamp(44px,13.4vw,62px)}
+.seg+div>.lead,#rbody>.lead,.side>.lead{margin-top:30px}.lead{margin:22px 0 20px}.lead .huge{font-size:clamp(58px,17.4vw,80px);margin:0 0 10px -2px}.lead .soft{text-wrap:balance}.note,.page>.soft,.line small{text-wrap:pretty}.lead .huge.long{font-size:clamp(44px,13.4vw,62px)}
 .seg{display:flex;border-bottom:1px solid var(--edge)}
 .segs{display:flex;justify-content:space-between;border-bottom:1px solid var(--edge)}.segs .seg{border:0}
 .seg button{position:relative;height:46px;padding:0 12px;color:var(--soft);white-space:nowrap;transition:color .25s}.seg button:first-child{margin-inline-start:-12px}.seg button:last-child{margin-inline-end:-12px}.seg button::after{content:"";position:absolute;inset:auto 12px -1px;border-bottom:1.500px solid var(--ink);transform:scaleX(0);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.seg button[aria-pressed=true]{color:var(--ink)}.seg button[aria-pressed=true]::after{transform:none}
@@ -158,6 +159,7 @@ nav,nav a{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;
 nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linecap:round;stroke-linejoin:round}
 @media (prefers-reduced-transparency:reduce){nav{background:light-dark(#f4f4f5,#26272c);backdrop-filter:none;-webkit-backdrop-filter:none}}
 #toast{position:fixed;z-index:6;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);max-width:calc(100vw - 48px);padding:11px 18px;border-radius:24px;background:var(--ink);color:var(--bg);opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;text-align:center}#toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:389px){.row{grid-template-columns:minmax(0,1fr) 84px 72px;gap:6px}.row .who{gap:8px}.row .nm{gap:6px}}
 @media (max-width:350px){.btn{padding:0 6px;font-size:14px;white-space:nowrap}.row{grid-template-columns:minmax(0,1fr) 72px 58px;gap:6px}.row b{font-size:14px}.row small{font-size:12px}.row .who{gap:8px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .firm summary{list-style:none;cursor:pointer}.firm summary::-webkit-details-marker{display:none}.firm[open] summary{padding-bottom:8px}.via{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:5px 0 5px 14px;color:var(--soft);font-size:14px}.firm .via:last-child{padding-bottom:14px}.via.last{display:block;font-size:13px}.sizes .key span:last-child{min-width:calc(var(--n,7)*1ch)}.sizes .key{border-top:1px solid var(--edge);grid-template-columns:auto minmax(0,1fr) auto auto 7px}.sizes details:first-child .key{border-top:0}
@@ -182,6 +184,8 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;
 .cos{padding-bottom:12px}.co{display:grid;grid-template-columns:minmax(0,1fr) auto 50px;gap:0 12px;align-items:baseline;padding:5px 21px 5px 14px;font-size:14px;color:var(--soft)}.biz .co{grid-template-columns:minmax(0,1fr) 50px}.co b{font-weight:400;color:var(--ink);text-align:end}.co i{font-style:normal;text-align:end}.cos .plain{padding-inline-start:14px;font-size:14px}
 /* The page that is leaving when the tab changes */
 .leave[hidden]{display:block!important;position:absolute;left:16px;right:16px;overflow-y:clip;pointer-events:none}.leave::before{display:none}
+/* Review turns sideways: up and down stays with the phone, sideways comes to the app */
+#review{touch-action:pan-y pinch-zoom}.side{position:absolute;left:16px;right:16px;overflow-y:clip;pointer-events:none}
 </style>
 <script>try{const m=localStorage.getItem("mf-look");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;if(localStorage.getItem("mf-hide")==="1")document.documentElement.classList.add("veil")}catch{}</script>
 </head>
@@ -201,7 +205,7 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;
 <div id="list">
 <div class="find"><input type="search" id="q" placeholder="Search" aria-label="Search my funds" autocomplete="off" autocorrect="off" enterkeyhint="search"><select id="sort" aria-label="Sort by"><option value="value">By value</option><option value="gain">By profit %</option><option value="rs">By profit ₹</option><option value="d">By 1 day</option><option value="name">By name</option></select><button type="button" id="dir" aria-label="Reverse the order"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14M4 12h10M4 17h6"/></svg></button></div>
 <div class="chips" id="chips" role="group" aria-label="Filter"></div>
-<div class="row head"><span>Fund</span><span>Now / invested</span><span>Profit / 1 day</span></div><div id="rows"></div>
+<div class="row head"><span>Fund / share</span><span>Now / invested</span><span>Profit / 1 day</span></div><div id="rows"></div>
 <div class="links" id="ends"></div></div>
 </section>
 <section id="review" class="page" hidden><h1>Review</h1><div class="seg" id="rtab" role="group" aria-label="Review"></div><div id="rbody"></div></section>
@@ -2681,7 +2685,8 @@ $('strip').addEventListener('click', e => { const b = e.target.closest('[data-ok
 const groups = () => ['All', ...new Set([...rows()].sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind)).map(r => r.kind)), 'In profit', 'In loss'];
 const setChips = () => { const G = groups(); if (!G.includes(group)) group = 'All'; $('chips').innerHTML = G.map(g => `<button type="button" aria-pressed="${g === group}">${g}</button>`).join(''); };
 $('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; group = b.textContent; [...$('chips').children].forEach(c => c.setAttribute('aria-pressed', c === b)); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' }); arrange(); });
-const fillRows = () => { $('rows').innerHTML = rows().map(r => `<a class="row" data-code="${r.code}" href="#fund-${r.code}" style="${r.style}"><span class="who"><i class="bead"></i><span><b>${esc(r.name)}</b><small>${r.day ? `NAV ₹${r.nav.toFixed(2)}, <span${late(r) ? ' class="old"' : ''}>${near(r.day)}</span>` : 'price not loaded yet'}</small></span></span>
+const shareOf = (r, all) => { const p = 100 * r.value / all; return !(r.value > 0) ? '' : p < 0.05 ? '&lt;0.1%' : `${p.toFixed(1)}%`; };   // its part of all the money in funds
+const fillRows = () => { const all = totals().value; $('rows').innerHTML = rows().map(r => `<a class="row" data-code="${r.code}" href="#fund-${r.code}" style="${r.style}"><span class="who"><i class="bead"></i><span><b class="nm"><span>${esc(r.name)}</span><em>${shareOf(r, all)}</em></b><small>${r.day ? `NAV ₹${r.nav.toFixed(2)}, <span${late(r) ? ' class="old"' : ''}>${near(r.day)}</span>` : 'price not loaded yet'}</small></span></span>
 <span class="amt"><b>${money(r.value)}</b><small>${money(r.invested)}</small></span><span><b class="${tone(r.gain)}">${signed(r.gain, 2)}%</b>${late(r) ? '<small>not yet</small>' : `<small class="${tone(round(r.d, 2))}">${signed(r.d, 2)}%</small>`}</span></a>`).join(''); };
 const arrange = () => {
   const text = $('q').value.trim(), q = text.toLowerCase(), list = $('rows'), els = new Map([...list.children].map(e => [+e.dataset.code, e])), was = new Map([...els].map(([c, e]) => [c, e.hidden ? null : e.offsetTop])), R = rows();
@@ -2707,8 +2712,10 @@ const makeOrbs = () => {
   orbs.forEach(hold); wake(0.35); if (gl && (!U || built !== orbs.length)) start(); else if (U && orbs.length) gl.uniform3fv(U.uTint, new Float32Array(orbs.flatMap(o => o.g)));
 };
 // Every orb has a name and a number. They stand inside a large one, and below a small one. Which it is depends only on the size, so nothing jumps when the numbers change.
-let telling = keep('orb') || 'day'; const pen = document.createElement('canvas').getContext('2d'), wide_ = (text, px, serif) => { pen.font = `${px}px ${serif ? 'Newsreader, Georgia, serif' : '"Inter Tight", system-ui, sans-serif'}`; return pen.measureText(text).width; };
-const onOrb = (r, all) => !r ? ['', 'flat'] : telling === 'share' ? [`${(100 * r.value / all).toFixed(1)}%`, 'flat'] : telling === 'gain' ? [`${signed(r.gain, 2)}%`, tone(round(r.gain, 2))] : late(r) ? ['not yet', 'wait'] : r.day ? [`${signed(r.d, 2)}%`, tone(round(r.d, 2))] : ['', 'flat'];   // "not yet": the others already have a newer NAV
+const TELL = [['day', '1 day'], ['m1', '1 month'], ['m6', '6 months'], ['m12', '1 year'], ['gain', 'Profit']]; let telling = TELL.some(t => t[0] === keep('orb')) ? keep('orb') : 'day'; const pen = document.createElement('canvas').getContext('2d'), wide_ = (text, px, serif) => { pen.font = `${px}px ${serif ? 'Newsreader, Georgia, serif' : '"Inter Tight", system-ui, sans-serif'}`; return pen.measureText(text).width; };
+// How much the fund itself grew over the last 1, 6 or 12 months, from the same day as the chart on its page
+const grew = (code, months) => { const h = H.get(code); if (!h) return ['', 'flat']; const then = navOn(code, back(lastDay(code), months)); if (!then) return ['too new', 'wait']; const v = 100 * (h.n[h.n.length - 1] / then - 1); return [`${signed(v, 1)}%`, tone(round(v, 1))]; };
+const onOrb = r => !r ? ['', 'flat'] : telling[0] === 'm' ? grew(r.code, +telling.slice(1)) : telling === 'gain' ? [`${signed(r.gain, 2)}%`, tone(round(r.gain, 2))] : late(r) ? ['not yet', 'wait'] : r.day ? [`${signed(r.d, 2)}%`, tone(round(r.d, 2))] : ['', 'flat'];   // "not yet": the others already have a newer NAV
 const fitIn = (r, name, num) => {
   const n = clamp(r * 0.17, 12, 15);
   for (const m of [clamp(r * 0.3, 12, 27), 12]) for (const lines of [[name.replace('<br>', ' ')], name.split('<br>')]) {
@@ -2737,11 +2744,11 @@ const spread = L => {
   return gap;
 };
 const size = () => {
-  W = innerWidth; const box = $('hero').getBoundingClientRect(), room = Math.min(W, 560) - 24, zone = FLOOR - TOP, V = new Map(rows().map(r => [r.code, r.value])), all = sum([...V.values()]) || 1, worth = o => V.get(o.code) || 0; offset = box.left;
+  W = innerWidth; const box = $('hero').getBoundingClientRect(), room = Math.min(W, 560) - 24, zone = FLOOR - TOP, V = new Map(rows().map(r => [r.code, r.value])), worth = o => V.get(o.code) || 0; offset = box.left;
   const L = orbs.filter(o => o.live = seen.includes(o.code)).sort((a, b) => worth(b) - worth(a)), n = L.length, total = sum(L.map(worth)) || 1, most = Math.sqrt(Math.max(1, ...L.map(worth)));
   let k = 0.9 * Math.min(Math.sqrt(0.47 * room * zone / Math.PI / total), (zone / 2 - (n > 1 ? 30 : 18)) / most, room / 2 * (n > 2 ? 0.52 : n > 1 ? 0.48 : 0.8) / most);
   for (let tries = 0; tries < 10; tries++, k *= 0.96) {   // the area is the value; all of them shrink together until nothing is closer than 13
-    for (const o of L) { const r = rowOf(o.code), name = r.orb || ''; o.goal = Math.max(9, k * Math.sqrt(worth(o))); o.tell = onOrb(r, all); o.fit = o.goal >= 40 && fitIn(o.goal, name, o.tell[0]); o.words = o.fit ? 0 : Math.max(24, wide_(name.replace('<br>', ' '), 13) / 2); }
+    for (const o of L) { const r = rowOf(o.code), name = r.orb || ''; o.goal = Math.max(9, k * Math.sqrt(worth(o))); o.tell = onOrb(r); o.fit = o.goal >= 40 && fitIn(o.goal, name, o.tell[0]); o.words = o.fit ? 0 : Math.max(24, wide_(name.replace('<br>', ' '), 13) / 2); }
     if (spread(L) >= 13) break;
   }
   for (const o of orbs) {
@@ -2752,7 +2759,7 @@ const size = () => {
   }
   if (gl) { dpr = Math.min(2, devicePixelRatio || 1); const w = Math.round(W * dpr), h = Math.round(SKY * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, canvas.width, canvas.height); }
 };
-segment($('tell'), [['day', '1 day'], ['gain', 'Profit'], ['share', 'Share']], telling, v => { telling = v; keep('orb', v); size(); wake(0.2); if (!on) { settle(); draw(0); } if (!calm) $('orbs').querySelectorAll('small').forEach(e => e.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE })); });
+segment($('tell'), TELL, telling, v => { telling = v; keep('orb', v); size(); wake(0.2); if (!on) { settle(); draw(0); } if (!calm) $('orbs').querySelectorAll('small').forEach(e => e.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE })); });
 document.fonts?.ready.then(() => { if (orbs.length) { size(); if (!on) draw(0); } });
 
 // They float up when the app opens and come to rest after about 3 seconds. A touch wakes them for a moment.
@@ -2968,7 +2975,9 @@ PAGES.twin = (box, arg) => {
 
 // ---------- review ----------
 let part = 'report'; const R_ = {};
-const drawReview = () => { $('rbody').innerHTML = ''; R_[part]($('rbody')); if (part !== 'inside' && hasBook()) $('rbody').insertAdjacentHTML('beforeend', `<p class="note" style="border-top:1px solid var(--edge);padding-top:14px">${navDays()}</p>`); };
+const PARTS = [['report', 'Report'], ['returns', 'Returns'], ['index', 'Vs index'], ['inside', 'Inside']], kept = new Map(); let beside = null;   // the parts already seen, each at its place, and the one that a swipe is bringing in
+const fillPart = (name, box) => { box.innerHTML = ''; R_[name](box); if (name !== 'inside' && hasBook()) box.insertAdjacentHTML('beforeend', `<p class="note" style="border-top:1px solid var(--edge);padding-top:14px">${navDays()}</p>`); };
+const drawReview = () => { kept.clear(); if (beside) { beside.el.remove(); beside = null; } fillPart(part, $('rbody')); };
 const byValue = () => [...rows()].filter(r => r.day).sort((a, b) => b.value - a.value);
 const empty = box => { box.innerHTML = `<div class="lead"><p class="soft">Add your funds first, then this fills in.</p></div><div class="btns"><a class="btn main" href="#backup">Paste a code</a><a class="btn" href="#find">Find a fund</a></div>`; };
 
@@ -3050,7 +3059,33 @@ ${pairs.length ? `<section class="part"><h2>Funds that repeat each other</h2>${p
     $('morefirms')?.addEventListener('click', () => { firmMany += 20; draw_(); }); };
   $('cq').addEventListener('input', e => { firmText = e.target.value; draw_(); }); $('cq').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); }); draw_();
 };
-const setPart = segment($('rtab'), [['report', 'Report'], ['returns', 'Returns'], ['index', 'Vs index'], ['inside', 'Inside']], part, v => { part = v; drawReview(); });
+const setPart = segment($('rtab'), PARTS, part, v => { part = v; drawReview(); });
+
+// A sideways swipe turns to the part beside it. Both stay under the finger, and one of them settles when it lifts. Every part keeps its place, so that a swipe by mistake loses nothing.
+{ const sec = $('review'), top_ = $('rtab'), ID = 'turn'; let s = null, finish = null, swiped = -1e4;
+  const own = e => { for (let x = e.target; x && x !== sec; x = x.parentElement) if (x.matches('input,select,.chart,.cols,[role=slider]') || (x.scrollWidth > x.clientWidth + 1 && /auto|scroll/.test(getComputedStyle(x).overflowX))) return true; return false; };   // these use a sideways finger themselves
+  const wide_ = () => (innerWidth + sec.parentNode.clientWidth) / 2, put = (el, x) => { el.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`; }, bare = el => { el.getAnimations().forEach(a => a.cancel()); el.removeAttribute('style'); el.className = ''; }, lift = el => { el.getAnimations().forEach(a => a.cancel()); el.remove(); bare(el); };
+  const lay = (el, y) => { const from_ = top_.getBoundingClientRect().bottom + scrollY - y; el.className = 'side'; el.style.top = `${from_ + scrollY - (sec.parentNode.getBoundingClientRect().top + scrollY)}px`; el.style.height = `${Math.max(0, innerHeight - from_)}px`; };   // drawn as it looks when the page is scrolled to y
+  const stow = b => { kept.set(b.name, { el: b.el, y: b.y }); lift(b.el); b.el.id = ''; };
+  const bring = dir => { if (beside?.dir === dir) return; if (beside) stow(beside); beside = null; const name = PARTS[PARTS.findIndex(p => p[0] === part) + dir]?.[0]; if (!name) return; const k = kept.get(name), el = k ? k.el : document.createElement('div'); beside = { dir, name, el, y: k ? k.y : 0 }; el.id = 'rnext'; el.className = 'side'; top_.after(el); if (!k) fillPart(name, el); lay(el, beside.y); el.style.willChange = 'transform'; };
+  const draw_ = () => { if (!s?.on) return; const k = clamp((performance.now() - s.since) / 130, 0, 1), dir = s.dx < 0 ? 1 : -1; if (s.dx) bring(dir); s.at = (beside ? s.dx : s.dx * 0.22) + s.gap * (1 - k) ** 3; put($('rbody'), s.at); if (beside) put(beside.el, s.at + beside.dir * wide_()); if (k < 1 && s.gap) { cancelAnimationFrame(s.due); s.due = requestAnimationFrame(draw_); } };
+  const slip = (el, a, b, ms, then) => { const m = el.animate([{ transform: `translate3d(${a}px,0,0)` }, { transform: `translate3d(${b}px,0,0)` }], { id: ID, duration: calm ? 0 : ms, easing: EASE, fill: 'both' }); m.onfinish = then; };
+  const let_ = (e, turn) => { const t = s; s = null; if (!t?.on) return; cancelAnimationFrame(t.due); swiped = performance.now(); const box = $('rbody'), b = beside, D = wide_(), y = scrollY; beside = null; let over = false;
+    if (!b || !turn) { finish = () => { if (over) return; over = true; finish = null; bare(box); if (b) stow(b); }; slip(box, t.at, 0, 260, () => finish?.()); if (b) slip(b.el, t.at + b.dir * D, b.dir * D, 260); return; }
+    kept.set(part, { el: box, y }); kept.delete(b.name); box.id = ''; box.className = 'side'; bare(b.el); b.el.id = 'rbody'; part = b.name; setPart(part, true); lay(box, y); const ms = clamp((D - Math.abs(t.at)) / Math.max(1.2, Math.abs(t.v)), 200, 320);
+    const from_ = top_.getBoundingClientRect().bottom; scrollTo(0, b.y); if (y > 40 && scrollY < from_ + y && !calm) for (const k of [sec.firstElementChild, top_, $('tools')]) k.animate([{ opacity: 0 }, { opacity: 1 }], { id: ID, duration: 220, easing: 'ease-out' });
+    if (scrollY !== y && !calm) { const down = `translate(-50%,${scrollY - y}px)`; sec.animate(scrollY < y ? [{ opacity: clamp(1 - y / 560, 0, 1) }, { opacity: 1 }] : [{ opacity: 1, transform: down }, { opacity: 0, transform: down }], { id: ID, duration: 260, easing: 'ease-out', pseudoElement: '::before' }); }   // the glow comes and goes softly
+    lay(box, y); box.style.willChange = b.el.style.willChange = 'transform';
+    finish = () => { if (over) return; over = true; finish = null; lift(box); bare(b.el); }; slip(box, t.at, -b.dir * D, ms, () => finish?.()); slip(b.el, t.at + b.dir * D, 0, ms); };
+  sec.addEventListener('pointerdown', e => { if (s) { let_(e, false); return; } if (e.pointerType === 'mouse' || !e.isPrimary || e.clientX < 20 || own(e)) return; s = { id: e.pointerId, x0: e.clientX, y0: e.clientY, on: false, path: [] }; });
+  sec.addEventListener('pointermove', e => { if (s?.id !== e.pointerId) return; const a = e.clientX - s.x0, b = e.clientY - s.y0;
+    if (!s.on) { if (Math.abs(b) > 10 && Math.abs(b) >= Math.abs(a)) { s = null; return; } if (Math.abs(a) < 10 || Math.abs(a) < 1.2 * Math.abs(b)) return;
+      const box = $('rbody'), gap = finish ? new DOMMatrixReadOnly(getComputedStyle(box).transform).m41 : 0; finish?.(); Object.assign(s, { on: true, x: e.clientX, dx: 0, at: 0, gap, since: performance.now(), due: 0 }); box.style.willChange = 'transform'; try { sec.setPointerCapture(e.pointerId); } catch { } }
+    s.dx = e.clientX - s.x; s.path.push([e.timeStamp, e.clientX]); while (s.path.length > 2 && e.timeStamp - s.path[0][0] > 90) s.path.shift(); draw_(); });
+  sec.addEventListener('pointerup', e => { if (s?.id !== e.pointerId) return; if (s.on) { const [t0, x0] = s.path[0]; s.v = (e.clientX - x0) / Math.max(8, e.timeStamp - t0); const way = Math.sign(s.dx), fast = s.v * way; let_(e, fast > -0.15 && (Math.abs(s.dx) > 0.22 * sec.parentNode.clientWidth || (fast > 0.3 && Math.abs(s.dx) > 18))); } else s = null; });
+  sec.addEventListener('pointercancel', e => { if (s?.id === e.pointerId) let_(e, false); });
+  sec.addEventListener('click', e => { if (e.isTrusted && performance.now() - swiped < 250) { e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('hashchange', () => { if (location.hash.slice(1) === 'review' && trail[trail.length - 2] !== 'review') kept.clear(); }); }
 
 // ---------- plan ----------
 let ahead_ = 'ahead'; const P_ = {};
