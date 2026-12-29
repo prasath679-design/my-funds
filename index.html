@@ -96,6 +96,7 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 26px;margin:14px 0 4px}.legend p{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:baseline}.legend i{width:9px;height:9px;border-radius:3px;background:var(--k)}.legend b{font-weight:450}
 .head2{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin:26px 0 4px}h3{font-size:15px;font-weight:450;margin:0;white-space:nowrap}.head2 .lab{text-align:end}
 .stop{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:12px;padding:12px 0;border-top:1px solid var(--edge)}.stop:first-child{border-top:0;padding-top:4px}.stop>:last-child{min-width:74px;text-align:end}
+#rline.ends{display:flex;justify-content:space-between;align-items:end;gap:8px}
 .tubes{position:relative;margin:26px 0 30px}
 .tube{position:absolute;inset:0 0 auto;height:58px;transition:transform .55s cubic-bezier(.2,.9,.25,1)}.tube p,.bar p{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .bar{padding:9px 0}.thin .bar{padding:7px 0}.thin .rail{height:2px;margin-top:6px}.thin .rail i{opacity:.8}
@@ -3022,7 +3023,7 @@ R_.returns = box => {
     s.forEach(({ k, v }, n) => { const t = tubes[k], a = at_(0), b = at_(v ?? 0), bar = t.querySelector('i'), m = t.querySelector('u'), out = t.querySelector('b'); t.style.transform = `translateY(${n * 58}px)`; out.textContent = text(v); out.className = 'num ' + (v == null ? 'flat' : tone(round(rs ? v - 100 : v, 1))); bar.style.left = Math.min(a, b, 99.2) + '%'; bar.style.width = Math.max(0.8, Math.abs(b - a)) + '%'; m.style.left = at_(rs ? 100 : 0) + '%'; m.hidden = !rs && lo === 0; });
     const z = $('zero'); z.textContent = rs ? '₹100' : '0%'; z.style.left = `clamp(${rs ? 18 : 13}px,${at_(rs ? 100 : 0)}%,100% - ${rs ? 18 : 13}px)`; z.hidden = !rs && lo === 0;   // what the mark on every bar stands for
     table($('all'), rs ? '₹100 invested back then, now' : 'Past gain in %', 'Fund', byValue().map(r => ({ ...r, label: r.tiny })), val, (r, i) => { const v = val(r, i); return cell(v == null ? null : rs ? v - 100 : v, v == null ? '—' : rs ? '₹' + v : signed(v)); });
-    $('rline').textContent = rs ? `What ₹100 became in ${SPAN_NAMES[when]}` : when > 1 ? `Average growth each year, over ${SPAN_NAMES[when]}` : `Growth in ${SPAN_NAMES[when]}`;
+    $('rline').classList.toggle('ends', rs); $('rline').innerHTML = rs ? `<span>₹100 invested ${SPAN_NAMES[when]} ago would become</span><span>Today</span>` : when > 1 ? `Average growth each year, over ${SPAN_NAMES[when]}` : `Growth in ${SPAN_NAMES[when]}`;
     const f = byValue()[0]; $('rnote').textContent = rs ? `${f.tiny}: ₹100 invested 6 months ago is ₹${val(f, 0)} now` : '3 and 5 years: average for each year';
   };
   segment($('period'), [['0', '6M'], ['1', '1Y'], ['2', '3Y'], ['3', '5Y']], String(when), v => { when = +v; keep('period', v); draw_(); }); segment($('unit'), [['pct', 'In %'], ['rs', '₹100']], unit, v => { unit = v; keep('unit', v); draw_(); }); draw_();
