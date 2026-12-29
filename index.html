@@ -195,6 +195,24 @@ nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.700;
 @supports(grid-template-columns:subgrid){.mixed{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:12px}.mixed .key{grid-column:1/-1;grid-template-columns:subgrid}}
 /* short words like 1Y and All: a wider place to tap, nothing to see */
 .chips button,thead button{position:relative}.chips button::before,thead button::after{content:"";position:absolute;inset:0 -11px}thead button::after{inset:0 -14px}
+/* Try other SIPs. The unseen sentences keep the first one at the same height, so a slider never pushes the page. */
+.then{margin-top:18px;padding:14px 0 12px}#tr{padding-top:18px}#tr .soft{margin-top:14px}#tr .soft:first-child{margin-top:0}#tr .mixed{margin-top:20px}#tt{display:grid}#tt>span{grid-area:1/1}#tt>span+span{visibility:hidden}
+.headrow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}.headrow h2{margin:0}.headrow .reset{margin-block:-10px}.headrow .soft{grid-column:1/-1;margin-top:2px;font-size:13px}body:has(#stick.on) .headrow .reset{visibility:hidden}
+.reset{display:grid;place-items:center;width:44px;height:44px;margin-inline-end:-11px;color:var(--ink)}.reset svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.sipsum{margin-top:18px}.sipsum p:first-child{display:flex;justify-content:space-between;align-items:baseline}.sipsum .num{font-size:21px;white-space:nowrap}#sub .sipsum .soft{margin-top:4px}.sipsum .soft,.fundsip .soft{font-size:13px}.sipsum .rs,.fundsip .rs{letter-spacing:0}
+/* bar and sliders take one screen (--screen, less the 48 px above them); each slider gets the same share of what is left */
+main:has(#sub:not([hidden]) .oneview){padding-bottom:0}body:has(#sub:not([hidden]) .oneview) nav{display:none}.oneview{display:flex;flex-direction:column;min-height:calc(var(--screen,100dvh) - 48px);padding:0 0 14px}
+.fundsip{flex:1 1 70px;max-height:150px;display:grid;grid-template-rows:5fr auto 1fr auto 1fr auto 5fr;border-top:1px solid var(--edge)}.fundsip>:nth-child(1){grid-row:2}.fundsip>:nth-child(2){grid-row:4}.fundsip>:nth-child(3){grid-row:6}.fundsip p{display:flex;justify-content:space-between;align-items:baseline;gap:12px;pointer-events:none}.fundsip p:first-child>span{display:flex;align-items:center;gap:10px}.fundsip .num{font-size:21px;line-height:1.1;white-space:nowrap}.fundsip .soft{white-space:nowrap}.fundsip input{--ink:var(--c);margin:-7px 0 -8px}
+@media(max-width:350px){.long_{display:none}}
+/* the title of the sliders and the mix share one place. It stops under the bar at the top, and there the title turns into the mix: one goes, then the other comes, on a solid ground, so nothing overlaps or shines through.
+   A number or name that does not fit in its piece falls to a second line, which is cut away. */
+#stick .tryhead{flex:1;display:flex;justify-content:space-between;align-items:center}#stick .tryhead .num{font-size:20px}.tryhead .reset{height:50px;margin-block:-13px;margin-inline-start:2px}.tryhead small{margin-inline-start:auto;font-size:14px;color:var(--soft);font-weight:400}
+#trymix{flex:none;position:sticky;top:50px;z-index:3;display:grid;margin:0 -16px -1px}#trymix::before{content:"";position:absolute;z-index:-1;inset:0 calc(50% - 50vw);background:var(--bg) padding-box;border-bottom:1px solid transparent;transition:background-color .22s,border-color .22s}
+#trymix>*{grid-area:1/1}#trymix>.headrow{padding:0 16px;align-self:center;transition:opacity .16s .1s}#trymix>span{display:flex;gap:2px;padding:10px 16px 11px;opacity:0;pointer-events:none;transition:opacity .1s}
+#stick.joined{border-bottom-color:transparent}body:has(#stick.joined) #trymix::before{background:light-dark(#f1f0ee,#0a0d18);border-color:var(--edge)}body:has(#stick.withmix) .oneview{border-top-color:transparent}body:has(#stick.withmix) #trymix>.headrow{opacity:0;transition:opacity .1s}body:has(#stick.withmix) #trymix>span{opacity:1;transition:opacity .16s .1s}
+#trymix>span>span{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:3px}
+#trymix i,#trymix small{display:flex;flex-wrap:wrap;justify-content:center;overflow:hidden;white-space:nowrap;font-size:12px}#trymix i::before,#trymix small::before{content:"";height:100%}#trymix i>span{padding:0 2px}#trymix small>span{padding:0 1px}
+#trymix i{height:24px;line-height:24px;border-radius:4px;background:var(--k);color:#fff;font-style:normal;font-weight:500;font-variant-numeric:tabular-nums}#trymix small{height:14.4px;line-height:1.2;color:var(--soft);font-weight:400}#trymix .trydiff{color:var(--ink);margin-top:-2px}#trymix .k2{color:#12141a}#trymix .k1,#trymix .k4,#trymix .k6{color:light-dark(#fff,#12141a)}
 </style>
 <script>try{const m=localStorage.getItem("mf-look");if(m==="light"||m==="dark")document.documentElement.dataset.mode=m;if(localStorage.getItem("mf-hide")==="1")document.documentElement.classList.add("veil")}catch{}</script>
 </head>
@@ -3136,14 +3154,15 @@ P_.ahead = box => {
   let S = () => 0, Rr = S, Y = S, G = S; S = slid('as', v => mine(money(v)), () => draw_()); Rr = slid('ar', v => v + '%', () => draw_()); Y = slid('ay', v => many(v, 'year'), () => draw_()); G = slid('ag', v => trim(v, 1) + '%', () => draw_()); draw_();
 };
 
+// What a fund holds after some more SIPs. One that has left the bank but has no NAV yet comes on top, and today's is counted once: in the value if its NAV is here, else as the next one. "other" is an amount to try in place of the real SIP.
+const later = (r, months, other) => { let v = r.value, left = months; if (left) v += sum(ledger(r.code).wait.filter(w => w.t === 'sip' && w.due < today()), w => w.amount); for (let mi = monthOf(today()); left > 0; mi++) { const s = sipAt(r.code, mi), due = inMonth(mi, s.day); if (due < today() || (due === today() && lastDay(r.code) >= due)) continue; v += other ?? s.amount; left--; } return v; };
+
 // Mix: how the SIPs change what I hold, if prices stay where they are
 const KIND_C = { 'Large cap': 0, 'Mid cap': 1, 'Small cap': 2, 'Flexi cap': 3, 'Multi asset': 4 };
 P_.mix = box => {
   const list = rows().filter(r => r.value > 0 || r.sip > 0); if (!list.length) return empty(box); let how = keep('mix') || 'kind', n = +(keep('mixn') ?? 12);
-  box.innerHTML = `<div class="lead"><p class="huge" id="xv"></p><p class="soft" id="xt"></p></div><div class="seg" id="xs" role="group" aria-label="Split by"></div><p class="note" id="xh" style="margin:14px 0 4px"></p>${slider('xn', 'After', 0, 36, 1, n)}<div id="xb"></div><p class="note">Counts your SIPs as they are set now, and leaves prices where they are today.</p>`;
-  // What a fund holds after some more SIPs. One that has left the bank but has no NAV yet comes on top, and today's is counted once: in the value if its NAV is here, else as the next one.
-  const add = (r, months) => { let v = r.value, left = months; if (left) v += sum(ledger(r.code).wait.filter(w => w.t === 'sip' && w.due < today()), w => w.amount); for (let mi = monthOf(today()); left > 0; mi++) { const s = sipAt(r.code, mi), due = inMonth(mi, s.day); if (due < today() || (due === today() && lastDay(r.code) >= due)) continue; v += s.amount; left--; } return v; };
-  const split = months => { const v = new Map(); for (const r of list) { const w = add(r, months); if (how === 'kind') v.set(r.kind, (v.get(r.kind) || 0) + w); else { const x = splitOf(r.code); if (x) x.forEach((p, i) => v.set(SPLIT[i], (v.get(SPLIT[i]) || 0) + w * p / 100)); } } return v; };
+  box.innerHTML = `<div class="lead"><p class="huge" id="xv"></p><p class="soft" id="xt"></p></div><div class="seg" id="xs" role="group" aria-label="Split by"></div><p class="note" id="xh" style="margin:14px 0 4px"></p>${slider('xn', 'After', 0, 36, 1, n)}<div id="xb"></div>${more('#try', 'Try other SIP amounts', '', 'See how your mix would change')}<p class="note">Counts your SIPs as they are set now, and leaves prices where they are today.</p>`;
+  const split = months => { const v = new Map(); for (const r of list) { const w = later(r, months); if (how === 'kind') v.set(r.kind, (v.get(r.kind) || 0) + w); else { const x = splitOf(r.code); if (x) x.forEach((p, i) => v.set(SPLIT[i], (v.get(SPLIT[i]) || 0) + w * p / 100)); } } return v; };
   const colour = k => how === 'kind' ? `var(--s${KIND_C[k] ?? 5})` : `var(--s${SPLIT.indexOf(k)})`, sortBy = k => how === 'kind' ? ['Large cap', 'Mid cap', 'Small cap', 'Flexi cap', 'Multi asset'].indexOf(k) + (k in KIND_C ? 0 : 99) : SPLIT.indexOf(k);
   const draw_ = () => { keep('mixn', N()); const a = split(0), b = split(N()), ta = sum([...a.values()]) || 1, tb = sum([...b.values()]) || 1, K = [...new Set([...a.keys(), ...b.keys()])].filter(k => a.get(k) / ta > 0.002 || b.get(k) / tb > 0.002).sort((x, y) => sortBy(x) - sortBy(y)), big = K[0], p = k => 100 * (b.get(k) || 0) / tb, q = k => 100 * (a.get(k) || 0) / ta;
     $('xh').textContent = how === 'kind' ? 'Goes by the name on the fund. A flexi cap fund counts as flexi cap, whatever it buys.' : 'Opens every fund and counts the companies inside. A flexi cap fund buys mostly large companies, so they add up here.';
@@ -3163,6 +3182,48 @@ P_.back = box => {
     const d = e.v - e.idx; $('bx').innerHTML = `${line('Money put in', mine(money(e.put)))}${line('Your funds', mine(money(e.v)), `every ₹100 became ₹${Math.round(100 * e.v / e.put)}`)}${line('Nifty 50 fund only', mine(money(e.idx)), `every ₹100 became ₹${Math.round(100 * e.idx / e.put)}`)}${line('Difference', `<span class="${tone(Math.round(d))}">${mine(plus(d))}</span>`)}${L.left.length ? `<p class="note">Left out, too new: ${L.left.map(r => esc(r.name)).join(', ')}.</p>` : ''}`;
   };
   segment($('bs'), [['12', '1 year'], ['36', '3 years'], ['60', '5 years']], span, v => { span = v; keep('back', v); draw_(); }); draw_();
+};
+// A finger that only scrolls past a slider must not move it. The slider follows once the finger clearly goes sideways, or after a plain tap on its line.
+const steady = e => { let h = null;
+  e.addEventListener('pointerdown', v => { h = v.pointerType === 'mouse' ? null : { x: v.clientX, y: v.clientY, was: e.value, go: false, tap: null }; });
+  e.addEventListener('pointermove', v => { if (!h || h.go) return; const a = Math.abs(v.clientX - h.x), b = Math.abs(v.clientY - h.y); if (a > 7 && a > b) h.go = true; else if (b > 7) h.tap = null; });
+  e.addEventListener('input', v => { if (!h || h.go) return; h.tap = e.value; e.value = h.was; v.stopImmediatePropagation(); });
+  e.addEventListener('pointerup', () => { const k = h; h = null; if (k && !k.go && k.tap != null) { e.value = k.tap; e.dispatchEvent(new Event('input', { bubbles: true })); } });
+  e.addEventListener('pointercancel', () => { if (h && !h.go) { h.tap = null; e.value = h.was; } }); };
+
+// Try other SIPs: the same sums as in Mix with other amounts, next to my own. Only to look at: nothing of it is saved, and it is forgotten when the app closes.
+const trySip = new Map(); let tryAfter = 12, tryHow = 'kind', tryBar = null;   // tryBar: puts the total and the new SIPs in the bar at the top, once the title of the sliders has reached it
+const brief = k => /^(Multi cap|Large and|Fund of)/.test(k) ? k : k.split(/[ -]/)[0];   // Large companies: Large. Only names that stay different from each other are cut.
+// The sliders and the mix above them take exactly one screen, and the page ends there: then no slider can stop half under the bar. The height is measured, because phones do not agree on what 100vh is.
+const oneView = () => { if (route !== 'try') return; const p = document.createElement('i'); p.style.cssText = 'position:fixed;inset:0;visibility:hidden;pointer-events:none'; document.body.append(p); document.documentElement.style.setProperty('--screen', p.offsetHeight + 'px'); p.remove(); };
+addEventListener('resize', oneView);
+const tryReset = x => `<button type="button" class="reset" ${x} aria-label="Back to my own SIPs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5L4.5 8.700M4.500 4.200v4.500H9"/></svg></button>`;
+$('stick').addEventListener('click', e => { if (e.target.closest('[data-mine]')) $('tz')?.click(); });   // it stays at the right end of the bar; the one on the page shows only while there is no bar, so there is always exactly one
+PAGES.try = box => {
+  const list = byValue().filter(r => r.value > 0 || r.sip > 0); if (!list.length) { box.innerHTML = `${backBar()}<h1 class="name">Try other SIPs</h1><p class="soft" style="margin-top:14px">Add your funds first. Then you can try other amounts here.</p>`; return; }
+  knob(); const at_ = r => trySip.get(r.code) ?? r.sip, mineAll = sum(list, r => r.sip), kinds = Object.keys(KIND_C), order_ = () => tryHow === 'kind' ? [...new Set([...kinds, ...list.map(r => r.kind)])] : SPLIT.map((_, i) => i), colour = k => `var(--s${tryHow === 'kind' ? KIND_C[k] ?? 5 : k})`;
+  box.innerHTML = `${backBar()}<h1 class="name">Try other SIPs</h1><div class="lead"><p class="huge long amt" id="tv"></p><p class="soft" id="tt"></p></div>${slider('tm', 'After', 0, 36, 1, tryAfter)}<div class="sipsum"><p><span>SIP every month</span><b class="num amt" id="ts"></b></p><p class="soft" id="tu"></p></div>
+<section class="part then"><h2>Your mix then</h2><div class="seg" id="th" role="group" aria-label="Split by"></div><div id="tr"></div></section>
+<section class="part oneview"><div id="trymix"><div class="headrow"><h2>SIP for each fund</h2>${tryReset('id="tz"')}<p class="soft">Only a try, at today’s prices. Your real SIPs don’t change.</p></div><span aria-hidden="true"></span></div>${list.map(r => `<div class="fundsip" style="${r.style}"><p><span><i class="bead"></i>${esc(r.name)}</span><b class="num amt" id="b${r.code}"></b></p><input type="range" id="y${r.code}" min="0" max="${Math.max(20000, Math.ceil(r.sip * 2 / 5000) * 5000)}" step="500" value="${at_(r)}" aria-label="${esc(r.name)}, SIP every month"><p class="soft"><span id="d${r.code}"></span><span id="e${r.code}"></span></p></div>`).join('')}</section>`; oneView();
+  const after = new Map(), own = new Map();   // what each fund holds then: with the amounts tried here, and with my real SIPs
+  const split = w => { const v = new Map(); for (const r of list) { if (tryHow === 'kind') v.set(r.kind, (v.get(r.kind) || 0) + w.get(r.code)); else splitOf(r.code)?.forEach((p, i) => v.set(i, (v.get(i) || 0) + w.get(r.code) * p / 100)); } return v; };
+  const shares = v => { const t = sum([...v.values()]) || 1; return order_().map(k => ({ k, v: 100 * (v.get(k) || 0) / t, c: colour(k) })); }, diff = d => Math.abs(d) < 0.5 ? 'same money' : `${mine(money(Math.abs(d)))} ${d > 0 ? 'more' : 'less'}`;
+  tryBar = () => { $('stick').lastElementChild.innerHTML = `<span class="tryhead"><b class="num">${mine(short(sum([...after.values()])))}</b><small>${mine(money(sum(list, at_)))} a month</small>${tryReset('data-mine')}</span>`; };
+  const mixBar = () => { const was = new Map(shares(split(own)).map(p => [p.k, +p.v.toFixed(0)])), step = p => { const d = +p.v.toFixed(0) - was.get(p.k); return d ? `${d > 0 ? '+' : '−'}${Math.abs(d)}%` : '0%'; };   // how far each share is from mine, in the numbers shown
+    $('trymix').lastElementChild.innerHTML = shares(split(after)).filter(p => p.v > 0.2).map(p => `<span style="flex:${p.v.toFixed(2)} 1 0${p.v >= 5 ? ';min-width:34px' : ''}"><i class="k${tryHow === 'kind' ? KIND_C[p.k] ?? 5 : p.k}" style="--k:${p.c}"><span>${p.v.toFixed(0)}%</span></i><small><span>${brief(tryHow === 'kind' ? p.k : SPLIT[p.k])}</span></small><small class="trydiff"><span>${step(p)}</span></small></span>`).join(''); };
+  const draw_ = () => {
+    for (const r of list) { after.set(r.code, later(r, tryAfter, trySip.get(r.code))); own.set(r.code, later(r, tryAfter)); }
+    const a = split(after), b = split(own), A = shares(a), B = shares(b), T = sum([...after.values()]), all = sum(list, at_), tried = trySip.size > 0, when = `after ${many(tryAfter, 'month')}`;
+    big('tv', short(T)); const say = on => !tryAfter ? `today. Slide the months to look ahead${on ? ' with these SIPs.' : ', and the SIPs below to try other amounts.'}` : on ? `${when}. With your own SIPs it would be ${mine(short(sum([...own.values()])))}.` : `${when}, with your own SIPs. Slide the SIPs below to try other amounts.`;
+    $('tt').innerHTML = `<span>${say(tried)}</span><span aria-hidden="true">${say(false)}</span><span aria-hidden="true">${say(true)}</span>`;   // the unseen ones keep the height the same, so nothing below moves
+    big('ts', money(all)); $('tu').innerHTML = all === mineAll ? (tried ? 'same total as yours' : 'your own SIPs') : `${diff(all - mineAll)} than your ${mine(money(mineAll))}`;
+    $('tr').innerHTML = `<p class="soft">With my SIPs</p>${splitBar(B)}<p class="soft">With these SIPs</p>${splitBar(A)}<div class="mixed">${A.map((p, i) => { const q = B[i], v = a.get(p.k) || 0, w = b.get(p.k) || 0; return q.v > 0.2 || list.some(r => tryHow === 'kind' ? r.kind === p.k : (splitOf(r.code)?.[p.k] || 0) >= 1) ? `<div class="key"><i style="--k:${p.c}"></i><span>${tryHow === 'kind' ? p.k + ' funds' : SPLIT[p.k]}</span><b class="num">${p.v.toFixed(0)}%</b><span>yours ${q.v.toFixed(0)}%</span><small>${diff(v - w)}</small><small class="amt">${short(v)}</small><small class="amt">${short(w)}</small></div>` : ''; }).join('')}</div>`;
+    for (const r of list) { const v = at_(r), w = after.get(r.code), e = $('y' + r.code); big('b' + r.code, money(v)); if (+e.value !== v) e.value = v; e.style.setProperty('--p', 100 * v / e.max + '%'); e.setAttribute('aria-valuetext', money(v)); $('d' + r.code).innerHTML = `${mine(short(w))} ${tryAfter ? 'by then' : 'now'}, ${(T ? 100 * w / T : 0).toFixed(0)}%<span class="long_"> of your money</span>`; const y = $('e' + r.code); y.innerHTML = `yours ${mine(money(r.sip))}`; y.style.visibility = v === r.sip ? 'hidden' : ''; }
+    mixBar(); if ($('stick').classList.contains('withmix')) tryBar();
+  };
+  for (const r of list) { const e = $('y' + r.code); steady(e); e.addEventListener('input', () => { const v = +e.value; if (v === r.sip) trySip.delete(r.code); else trySip.set(r.code, v); draw_(); }); }
+  $('tz').addEventListener('click', () => { trySip.clear(); draw_(); });
+  segment($('th'), [['kind', 'By type of fund'], ['size', 'By companies inside']], tryHow, v => { tryHow = v; draw_(); }); steady($('tm')); const M = slid('tm', v => many(v, 'month'), () => { tryAfter = M(); draw_(); }); draw_();
 };
 const setPlan = segment($('ptab'), [['ahead', 'Ahead'], ['mix', 'Mix'], ['back', 'Look back']], ahead_, v => { ahead_ = v; drawPlan(); });
 
@@ -3282,7 +3343,7 @@ const show = () => {
   let h = location.hash.slice(1) || 'home'; h = OLD[h] || h; if (!TABS.includes(h) && !PAGES[h.split('-')[0]]) h = 'home'; const tab = TABS.includes(h), was = route; if (was) spots.set(was, scrollY); route = h; const code = +(h.split('-')[1] || 0), left = was && was.startsWith('fund-') && h === 'home' ? document.querySelector('#sub .gem')?.getBoundingClientRect() : null, from_ = was === 'home' && h.startsWith('fund-') ? takeOff(code) : null;
   const going = trail[trail.length - 1] === h ? 0 : trail[trail.length - 2] === h ? -1 : 1; if (going < 0) trail.pop(); else if (going) { if (tab) trail = [h]; else trail.push(h); }
   gone(); for (const t of TABS) $(t).hidden = t !== h; $('sub').hidden = tab; document.querySelector('nav').classList.toggle('away', !tab); $('tools').firstElementChild.style.visibility = h.startsWith('find') || h.startsWith('pick') ? 'hidden' : '';
-  $('stick').classList.remove('on'); if (h === 'home' && was && was !== 'home') picked = null;   // Home always opens on the total
+  $('stick').classList.remove('on', 'withmix', 'joined'); if (h === 'home' && was && was !== 'home') picked = null;   // Home always opens on the total
   if (tab) { const n = TABS.indexOf(h), bar = document.querySelector('nav'); if (!calm && was && TABS.includes(was) && was !== h) bar.firstElementChild.animate([{ scale: '1 1' }, { scale: '1.16 .9', offset: 0.35 }, { scale: '1 1' }], { duration: 240, easing: 'ease-out' }); bar.style.setProperty('--at', n); bar.querySelectorAll('a').forEach(a => a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); if (h === 'home') home(); else paintTab(h); } else page(h);
   scrollTo(0, going < 0 || (tab && was && !TABS.includes(was)) ? spots.get(h) || 0 : 0); lastY = scrollY; document.querySelector('nav').classList.remove('tuck'); run(h === 'home' && !calm);
   if (left && left.bottom > 0) giveBack(+was.split('-')[1], { x: left.left + GEM / 2, y: left.top + GEM / 2 });
@@ -3291,8 +3352,17 @@ const show = () => {
 };
 const redraw = force => { const name = route.split('-')[0]; if (FORMS.includes(name) && !force) return; if (!force && document.activeElement?.matches('#sub textarea, #sub input')) return; const y = scrollY; if (route === 'home') home(); else if (TABS.includes(route)) paintTab(route); else { quietly = true; page(route); quietly = false; } if (scrollY !== y) scrollTo(0, y); };
 document.addEventListener('click', e => { if (e.target.closest('[data-back]')) leave(); const a = e.target.closest('nav a'); if (a && a.hash === '#' + route) { e.preventDefault(); scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } });
-// On a long page, Back and the name stay at the top once its title has scrolled away
-const stick = () => { const e = $('stick'), on_ = !$('sub').hidden && scrollY > 118; if (e.classList.contains('on') === on_) return; if (on_) { const t = document.querySelector('#sub .name'), r = route.startsWith('fund-') ? rowOf(+route.slice(5)) : null; e.lastElementChild.innerHTML = `<span class="cut">${esc(t?.textContent || '')}</span>${r?.value ? `<b class="num">${mine(money(r.value))}</b>` : ''}`; } e.classList.toggle('on', on_); };
+// Where the sliders of Try other SIPs need more than one screen (a very small phone, a phone on its side, many funds), a slider can stop half under the bar. Then, once the page rests and no finger is on it, it moves the few pixels to the nearest whole slider.
+let finger = false, resting = 0;
+const wholeRow = () => { clearTimeout(resting); resting = setTimeout(() => { const m = $('trymix'); if (finger || route !== 'try' || !m || !$('stick').classList.contains('joined')) return; const at = m.getBoundingClientRect().bottom - 1;
+  for (const r of document.querySelectorAll('.fundsip')) { const { top, bottom } = r.getBoundingClientRect(), up = top - at, down = bottom - at; if (up < -5 && down > 5) return scrollBy({ top: down < -up && down <= document.documentElement.scrollHeight - innerHeight - scrollY ? down : up, behavior: calm ? 'auto' : 'smooth' }); } }, 140); };
+for (const n of ['touchstart', 'touchend', 'touchcancel']) addEventListener(n, e => { finger = e.touches.length > 0; if (!finger && route === 'try') wholeRow(); }, { passive: true });
+// On a long page, Back and the name stay at the top once its title has scrolled away. On Try other SIPs, once the table is gone, the total takes the place of the name and the title of the sliders turns into the mix.
+const stick = () => { const e = $('stick'), on_ = !$('sub').hidden && scrollY > 118, m = on_ && route === 'try' ? $('trymix') : null, was = e.classList.contains('on'), had = e.classList.contains('withmix'), mix = !!m && $('tr').getBoundingClientRect().bottom <= (had ? 64 : 50);   // it comes when the table is gone, and goes before any text of it is back; the 14 px between keep it from flickering
+  e.classList.toggle('joined', mix && m.getBoundingClientRect().top <= 50.5); if (m) wholeRow(); if (was === on_ && had === mix) return;
+  if (mix) tryBar(); else if (on_) { const t = document.querySelector('#sub .name'), r = route.startsWith('fund-') ? rowOf(+route.slice(5)) : null, name = `<span class="cut">${esc(t?.textContent || '')}</span>`; e.lastElementChild.innerHTML = route === 'try' ? `<span class="tryhead">${name}${tryReset('data-mine')}</span>` : `${name}${r?.value ? `<b class="num">${mine(money(r.value))}</b>` : ''}`; }
+  if (was && on_ && !calm) for (const k of e.lastElementChild.querySelectorAll('.cut,.num,small')) k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: 'ease-out' });   // the reset symbol keeps its place and does not blink
+  e.classList.toggle('on', on_); e.classList.toggle('withmix', mix); };
 // The menu answers the moment a finger touches it, and opens the page itself when the finger lifts. It does not wait for the phone to call the touch a tap:
 // a phone drops the tap when the finger slides a little, or lands while the page is still moving.
 // A finger can also slide along the menu. The bubble follows it, and the tab it ends on opens. Lifted away from the menu, or back on the tab that is already open, it opens nothing.
@@ -3315,7 +3385,7 @@ const stick = () => { const e = $('stick'), on_ = !$('sub').hidden && scrollY > 
   bar.addEventListener('pointermove', e => { if (held?.id === e.pointerId && e.pointerType !== 'mouse' && !follow(held, e)) off(); });
   bar.addEventListener('pointerup', e => { const h = held; if (h?.id !== e.pointerId) return; held = null; const mouse = e.pointerType === 'mouse'; if (!mouse && !follow(h, e)) return off();
     lit(h.i); const slid = !!since; free(); wait_ = setTimeout(off, slid ? 320 : 200); if (mouse) return; own = performance.now(); if (h.far && tabs[h.i].hash === '#' + route) return;
-    if (slid) requestAnimationFrame(() => requestAnimationFrame(() => tabs[h.i].click())); else tabs[h.i].click(); });   // after a slide the bubble starts to settle first, then the page opens
+    if (slid) requestAnimationFrame(() => requestAnimationFrame(() => tabs[h.i].click())); else tabs[h.i].click(); });   // after a slide the bubble starts to wholeRow first, then the page opens
   bar.addEventListener('pointercancel', e => { if (held?.id !== e.pointerId) return; held = null; off(); });
   bar.addEventListener('click', e => { if (e.isTrusted && performance.now() - own < 700) { e.preventDefault(); e.stopPropagation(); } }, true);   // the phone's own tap, after the page has already opened
   bar.addEventListener('contextmenu', e => e.preventDefault()); }
@@ -3335,7 +3405,7 @@ matchMedia('(prefers-color-scheme:dark)').addEventListener('change', repaint); n
 openTail(); openBook(); edition++; order = [...$('sort').options].some(o => o.value === keep('sort')) ? keep('sort') : 'value'; down = keep('dir') !== 'up'; $('sort').value = order; W = innerWidth;
 before = load('seen');
 const remember = () => { const t = totals(); if (t.day && hasBook()) save('seen', { day: t.day, value: t.value, invested: t.invested }); };
-home(); settle(); if (!U && !start()) document.body.classList.add('nogl'); size(); paint(); draw(0);
+home(); wholeRow(); if (!U && !start()) document.body.classList.add('nogl'); size(); paint(); draw(0);
 show(); if (on) { bloom(); draw(performance.now()); } if (LIVE && hasBook() && keep('new') !== '2') location.hash = '#new';   // once, after the first version of this app
 live(); let shown_ = today();
 document.addEventListener('visibilitychange', () => { if (document.hidden) { remember(); run(false); return; } repaint(); before = load('seen'); if (today() !== shown_) { shown_ = today(); edition++; redraw(); } run(route === 'home' && !calm); live(); }); addEventListener('pagehide', remember); addEventListener('online', () => live(true));
