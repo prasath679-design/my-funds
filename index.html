@@ -45,8 +45,9 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .hero{position:relative;height:620px;padding-top:18px}#tell{position:absolute;inset:573px 0 auto;justify-content:center;border:0;font-variant-numeric:proportional-nums}#tell button{padding-inline:clamp(6px,2.9vw,12px)}#tell button::after{inset-inline:clamp(6px,2.9vw,12px)}#tell button:first-child{margin-inline-start:0}#tell button:last-child{margin-inline-end:0}
 .hero h1,.page>h1{min-height:44px;display:flex;align-items:center;padding-inline-end:136px}
 .read{position:relative;margin-top:18px}.read .huge{font-size:clamp(56px,16.8vw,74px);margin:4px 0 12px -2px}
-#who{color:var(--soft)}#more{color:var(--soft);min-height:70px}.two{display:grid;grid-template-columns:186px 1fr;gap:4px 22px;margin-bottom:5px}.foot{display:grid;grid-template-columns:186px 1fr;gap:22px;align-items:baseline;white-space:nowrap}.updown{font-weight:450}@media (max-width:389px){.two{grid-template-columns:auto 1fr;column-gap:30px}.foot{display:flex;justify-content:space-between;gap:12px}}@media (max-width:374px){.updown .same{display:none}}.two p:last-child{font-size:14px;white-space:nowrap}.two b{font-size:17px;font-weight:450;margin-inline-end:4px}#more a{display:inline-block;color:var(--ink);text-underline-offset:4px;padding:11px 14px 11px 0;margin:-11px 0}
+#who{color:var(--soft)}#more{color:var(--soft);min-height:70px}.two{display:grid;grid-template-columns:186px 1fr;gap:4px 22px;margin-bottom:5px}.foot{display:grid;grid-template-columns:186px 1fr;gap:22px;align-items:baseline;white-space:nowrap}.foot>*{flex:none}.updown{font-weight:450;width:max-content}@media (max-width:389px){.two{grid-template-columns:auto 1fr;column-gap:30px}.foot{display:flex;justify-content:space-between;gap:12px}}.two p:last-child{font-size:14px;white-space:nowrap}.two b{font-size:17px;font-weight:450;margin-inline-end:4px}#more a{display:inline-block;color:var(--ink);text-underline-offset:4px;padding:11px 14px 11px 0;margin:-11px 0}
 #more button{color:var(--soft);text-decoration:underline;text-underline-offset:4px;padding:11px 8px;margin:-11px -4px}
+#more .updown button{position:relative;letter-spacing:inherit;font-weight:450;text-decoration:none;padding:11px 4px;margin:-11px -4px}#more .updown button:first-child{padding-left:14px;margin-left:-14px}#more .updown button:last-child{padding-right:14px;margin-right:-14px}#more .updown .up{color:var(--up)}#more .updown .down{color:var(--down)}#more .updown :is(.flat,.wait,span){font-weight:400}#more .updown button[aria-pressed=true]{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px}@media (max-width:389px){#more .updown button:first-child{padding-left:4px;margin-left:-4px}}
 @media (max-width:600px){main{overflow-x:clip}}@media (min-width:601px){html{overflow-x:clip}}
 .orb{position:absolute;left:0;top:0;border-radius:50%;display:grid;place-items:center;font-weight:400;letter-spacing:.01em;color:light-dark(#1A1C22,#F4F2EE);text-align:center;line-height:1.2;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:opacity .3s;will-change:transform}
 .orb span{pointer-events:none}.orb span{white-space:nowrap}.orb small{display:block;line-height:1.15;color:inherit;text-shadow:0 1px 6px light-dark(#0000,#0008)}.orb small.wait{opacity:.66}.orb small.up{color:light-dark(#17593F,#C3F6DA)}.orb small.down{color:light-dark(#93302A,#FFCABF)}.orb .tall{font-family:var(--serif);letter-spacing:-.01em;font-variant-numeric:lining-nums}
@@ -67,7 +68,7 @@ button,input,select,textarea{font:inherit;color:inherit}a,button,select,summary{
 .find select{padding:0 18px 0 12px;text-align:end;text-align-last:end;font-size:15px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%238A8E9B' stroke-width='1.300' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 1px center/12px}option,optgroup{color:#16181d;background:#fff}
 .find button{height:48px;display:grid;place-items:center}.find svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:1.300;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s}.find .flip svg{transform:scaleY(-1)}
 .chips{display:flex;gap:22px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:4px 16px;-webkit-mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,transparent,#000 16px,#000 calc(100% - 28px),transparent)}.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;height:44px;color:var(--soft);white-space:nowrap;transition:color .25s}.chips button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.500px;text-underline-offset:7px}
+.chips button{flex:none;height:44px;color:var(--soft);white-space:nowrap;transition:color .25s}.chips button[aria-pressed=true]{color:var(--ink);text-decoration:underline;text-decoration-thickness:1.500px;text-underline-offset:7px}.chips .up[aria-pressed]{color:var(--up)}.chips .down[aria-pressed]{color:var(--down)}
 
 /* rows that say 1 thing, and open something */
 .line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:baseline;width:100%;padding:14px 0;border-top:1px solid var(--edge);text-align:start;color:inherit;text-decoration:none}
@@ -2206,7 +2207,7 @@ void main(){
   // each ball leaves a wide, soft shadow below it, with a breath of its own colour
   for (int i = 0; i < COUNT; i++) {
     vec4 o = uOrb[i]; if (o.w <= 0.0) continue;
-    vec2 d = p - o.xy, s = (d - vec2(0.18, 0.44) * o.z) / o.z; float on = min(o.w, 1.0) * fade;
+    vec2 d = p - o.xy, s = (d - vec2(0.18, 0.44) * o.z) / o.z; float on = min(o.w, 1.0) * fade * (1.0 - uDay * 0.70 * (1.0 - smoothstep(0.35, 1.0, o.w)));
     col *= mix(vec3(1.0), mix(uTint[i], vec3(0.60), 0.60) + 0.08, exp(-max(length(s) - 0.62, 0.0) * 3.0) * on * 0.45);
     col += uTint[i] * exp(-dot(s, s) * 2.2) * on * 0.06;
     if (length(d) < o.z) { c = o.xy; r = o.z; tint = uTint[i]; lit = o.w; }
@@ -2236,7 +2237,7 @@ void main(){
     }
     float dim = clamp((lit - 0.35) / 0.65, 0.0, 1.0), grey = dot(body, vec3(0.3, 0.55, 0.15));
     body = mix(mix(vec3(grey), body, 0.45) * mix(0.55, 0.97, uDay), body, dim) * (1.0 + max(0.0, lit - 1.0) * mix(0.45, 0.10, uDay));
-    col = mix(col, body, smoothstep(0.0, 1.5 / r, 1.0 - len));
+    col = mix(col, body, smoothstep(0.0, 1.5 / r, 1.0 - len) * (1.0 - uDay * 0.80 * (1.0 - dim)));   // on the light page grey is too close to the pale colours, so there a ball that steps back turns almost clear
   }
   col += (noise(gl_FragCoord.xy + fract(uTime) * 7.0) - 0.5) / 80.0 * mix(1.0, 0.6, uDay);
   gl_FragColor = vec4(col, 1.0);
@@ -2674,23 +2675,33 @@ let orbs = [], picked = null, seen = [], group = 'All', order = 'value', down = 
 const some = () => rows().filter(r => seen.includes(r.code));
 
 const freshness = () => { const e = $('fresh'); if (!e) return; const t = totals(), when = checked && dayAt(...(d => [d.getFullYear(), d.getMonth() + 1, d.getDate()])(new Date(checked))) === today() ? new Date(checked).toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' }) : checked ? say(Math.floor(checked / DAY)) : '';
-  e.innerHTML = !LIVE ? `Preview, prices stay at ${say(t.day)}` : busy ? 'Checking for new prices…' : offline ? 'No internet. <button type="button" id="again">Try again</button>' : when ? `Checked ${when} <button type="button" id="again">Refresh</button>` : ''; $('again')?.addEventListener('click', () => live(true)); };
+  e.innerHTML = !LIVE ? `Preview, prices stay at ${say(t.day)}` : busy ? 'Checking for new prices…' : offline ? 'No internet. <button type="button" id="again">Try again</button>' : when ? `Checked ${when} <button type="button" id="again">Refresh</button>` : ''; $('again')?.addEventListener('click', () => live(true)); count(); };
 const figure = (label, rs, p, text) => `<div><p class="lab">${label}</p><p class="${tone(round(p, 2))}"><b>${mine(plus(rs))}</b> ${text}%</p></div>`;
 const dayPart = r => r.was > 0 ? 100 * r.dRs / r.was : 0;
-// How many funds went up and down that day. Only those whose newest NAV is in, the same ones as in the amount above it.
-const tally = list => { const own = list.filter(r => r.day && r.units > 0), day = Math.max(0, ...own.map(r => r.day)), now = own.filter(r => r.day === day), n = k => now.filter(r => Math.sign(round(r.d, 2)) === k).length, up = n(1), down = n(-1), same = n(0); if (own.length < 2) return '';
-  const say_ = (k, w) => `<span class="${w}">${k === own.length ? own.length === 2 ? 'Both' : `All ${k}` : k} ${w}</span>`; return [up && say_(up, 'up'), down && say_(down, 'down')].filter(Boolean).join(', ') + (same ? `<span class="same">${up || down ? ', ' : ''}${same} same</span>` : ''); };
+// Which way a fund went over the time chosen under the bubbles, as its own bubble says it: up, down, flat (no change) or wait (no number yet)
+const way = r => { if (!r?.day || !(r.units > 0)) return ''; const [num, mood] = onOrb(r); return num && mood; };
+// How many funds went each way. Each word can be tapped: then only its bubbles stay bright and only its funds are in the table
+let only_ = null;
+const owned = () => some().filter(r => r.day && r.units > 0);
+const word = (k, own, brief) => { const n = own.filter(r => way(r) === k).length, gain = telling === 'gain' && !brief; return !n ? '' : `<button type="button" class="${k}" data-way="${k}" aria-pressed="${only_ === k}">${n < own.length ? n : n === 2 ? 'Both' : `All ${n}`} ${{ up: gain ? 'in profit' : 'up', down: gain ? 'in loss' : 'down', flat: 'same', wait: telling === 'day' ? 'not yet' : 'too new' }[k]}</button>`; };
+const tally = (skip = '') => {
+  const own = owned(), brief = skip.includes('time'), say_ = k => skip.includes(k) ? '' : word(k, own, brief), moved = ['up', 'down', 'flat'].map(say_).filter(Boolean).join(', '), time = telling[0] === 'm' && !brief ? ` <span>in ${TELL.find(t => t[0] === telling)[1]}</span>` : '';
+  return own.length < 2 ? '' : [moved && moved + time, say_('wait')].filter(Boolean).join(', '); };
+// It has 1 line, beside "Checked …". When it is a little too long its letters move closer. When it is much too long, words go that can be read below: first the time, then the smallest counts.
+const count = () => { const e = document.querySelector('.updown'); if (!e) return; const over = () => e.getBoundingClientRect().right - e.parentNode.getBoundingClientRect().right; e.style.letterSpacing = '';
+  for (const skip of ['', 'time', 'time flat', 'time flat wait']) { e.innerHTML = tally(skip); if (over() < 7) break; } const o = over(); if (o > 0) e.style.letterSpacing = `${-(o + 0.3) / e.textContent.length}px`; };
+$('more').addEventListener('click', e => { const b = e.target.closest('[data-way]'); if (!b) return; only_ = only_ === b.dataset.way ? null : b.dataset.way; sift(); count(); wake(0.3); if (!on) { settle(); draw(0); } });
 const readout = () => {
   const r = picked && rowOf(picked), list = some(), t = r ? { ...r } : totals(list), all = list.length === rows().length, goal = t.value, from_ = shown, t0 = performance.now(), profit = t.value - t.invested, p = t.invested > 0 ? 100 * profit / t.invested : 0;
   $('who').textContent = r ? r.name : all ? 'Total value' : `${$('q').value.trim() ? 'Search' : group}, ${many(list.length, 'fund')}`;
-  $('more').innerHTML = !hasBook() ? '<p>Nothing here yet. Paste your backup or setup code, or start with a fund.</p><p><a href="#backup">Paste a code</a><a href="#find">Find a fund</a></p>' : `<div class="two">${figure(`Profit on ${mine(money(t.invested))}`, profit, p, signed(p, 2))}${t.day ? figure(t.now < t.of ? `NAV ${near(t.day)}, ${t.now} of ${t.of} so far` : `1 day, NAV ${near(t.day)}`, t.dRs, dayPart(t), signed(dayPart(t), 2)) : ''}</div>${r ? `<p><a href="#fund-${r.code}">See ${esc(r.name)}</a><button type="button" id="full">Show total</button></p>` : `<p class="foot"><span id="fresh"></span><span class="updown">${tally(list)}</span></p>`}`;
+  $('more').innerHTML = !hasBook() ? '<p>Nothing here yet. Paste your backup or setup code, or start with a fund.</p><p><a href="#backup">Paste a code</a><a href="#find">Find a fund</a></p>' : `<div class="two">${figure(`Profit on ${mine(money(t.invested))}`, profit, p, signed(p, 2))}${t.day ? figure(`1 day, NAV ${near(t.day)}`, t.dRs, dayPart(t), signed(dayPart(t), 2)) : ''}</div>${r ? `<p><a href="#fund-${r.code}">See ${esc(r.name)}</a><button type="button" id="full">Show total</button></p>` : `<p class="foot"><span id="fresh"></span><span class="updown"></span></p>`}`;
   freshness(); cancelAnimationFrame(tween);
   const step = now => { const k = calm || document.hidden ? 1 : clamp((now - t0) / 500, 0, 1), e = 1 - (1 - k) ** 3; shown = from_ + (goal - from_) * e; big('big', money(shown)); if (k < 1) tween = requestAnimationFrame(step); };
   if (from_) step(t0); else { shown = goal; big('big', money(goal)); }
 };
 const openFund = code => { location.hash = '#fund-' + code; };
 const mark = () => orbs.forEach(o => o.el.setAttribute('aria-pressed', o.code === picked));
-const pick = code => { if (code && code === picked) return openFund(code); picked = code; readout(); mark(); wake(0.3); };   // tap once for its numbers, again for its page
+const pick = code => { if (code && code === picked) return openFund(code); picked = code; if (only_) { only_ = null; sift(); } readout(); mark(); wake(0.3); };   // tap once for its numbers, again for its page
 
 // Below the glass: alerts, the next SIP, the next round figure, and what changed since the last look
 const strip = () => {
@@ -2707,22 +2718,30 @@ $('strip').addEventListener('click', e => { const b = e.target.closest('[data-ok
 
 const groups = () => ['All', ...new Set([...rows()].sort((a, b) => KINDS.indexOf(a.kind) - KINDS.indexOf(b.kind)).map(r => r.kind)), 'In profit', 'In loss'];
 const setChips = () => { const G = groups(); if (!G.includes(group)) group = 'All'; $('chips').innerHTML = G.map(g => `<button type="button" aria-pressed="${g === group}">${g}</button>`).join(''); };
-$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; group = b.textContent; [...$('chips').children].forEach(c => c.setAttribute('aria-pressed', c === b)); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' }); arrange(); });
+$('chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; only_ = null; if (b.dataset.way) return arrange(); group = b.textContent; arrange(); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm ? 'auto' : 'smooth' }); });
+// The word tapped above stands first in the filter row too, so a short table explains itself. A tap on it, or on "All", brings every fund back.
+const setWord = () => { const box = $('chips'), old = box.querySelector('[data-way]'); if (!only_) old?.remove(); else if (old) old.outerHTML = word(only_, owned()); else { box.insertAdjacentHTML('afterbegin', word(only_, owned())); box.scrollLeft = 0; }
+  for (const b of box.children) if (!b.dataset.way) b.setAttribute('aria-pressed', b.textContent === group && !(only_ && group === 'All')); };
 const shareOf = (r, all) => { const p = 100 * r.value / all; return !(r.value > 0) ? '' : p < 0.05 ? '&lt;0.1%' : `${p.toFixed(1)}%`; };   // its part of all the money in funds
-const fillRows = () => { const all = totals().value; $('rows').innerHTML = rows().map(r => `<a class="row" data-code="${r.code}" href="#fund-${r.code}" style="${r.style}"><span class="who"><i class="bead"></i><span><b class="nm"><span>${esc(r.name)}</span><em>${shareOf(r, all)}</em></b><small>${r.day ? `NAV ₹${r.nav.toFixed(2)}, <span${late(r) ? ' class="old"' : ''}>${near(r.day)}</span>` : 'price not loaded yet'}</small></span></span>
-<span class="amt"><b>${money(r.value)}</b><small>${money(r.invested)}</small></span><span><b class="${tone(r.gain)}">${signed(r.gain, 2)}%</b>${late(r) ? '<small>not yet</small>' : `<small class="${tone(round(r.d, 2))}">${signed(r.d, 2)}%</small>`}</span></a>`).join(''); };
-const arrange = () => {
+// The small number of the last column belongs to the same time as the bubbles. On Profit it stays the 1 day, because the profit is already the large number.
+const lastNum = r => telling[0] === 'm' ? grown(r.code, +telling.slice(1)) : r.d, behind = r => telling[0] === 'm' ? lastNum(r) == null : late(r);
+const lastOne = r => { const [num, mood] = telling[0] === 'm' ? grew(r.code, +telling.slice(1)) : late(r) ? ['not yet', ''] : [`${signed(r.d, 2)}%`, tone(round(r.d, 2))]; return `<small${mood ? ` class="${mood}"` : ''}>${num || '—'}</small>`; };
+const titles = () => { const long = telling[0] === 'm' ? TELL.find(t => t[0] === telling)[1] : '1 day'; $('rows').previousElementSibling.lastElementChild.textContent = `Profit / ${{ m1: '1M', m6: '6M', m12: '1Y' }[telling] || long}`; $('sort').querySelector('[value=d]').textContent = `By ${long}`; };   // "1 month" has no room above the column
+const refill = () => { titles(); for (const e of $('rows').children) e.lastElementChild.lastElementChild.outerHTML = lastOne(rowOf(+e.dataset.code)); };
+const fillRows = () => { titles(); const all = totals().value; $('rows').innerHTML = rows().map(r => `<a class="row" data-code="${r.code}" href="#fund-${r.code}" style="${r.style}"><span class="who"><i class="bead"></i><span><b class="nm"><span>${esc(r.name)}</span><em>${shareOf(r, all)}</em></b><small>${r.day ? `NAV ₹${r.nav.toFixed(2)}, <span${late(r) ? ' class="old"' : ''}>${near(r.day)}</span>` : 'price not loaded yet'}</small></span></span>
+<span class="amt"><b>${money(r.value)}</b><small>${money(r.invested)}</small></span><span><b class="${tone(r.gain)}">${signed(r.gain, 2)}%</b>${lastOne(r)}</span></a>`).join(''); };
+const sift = () => {
   const text = $('q').value.trim(), q = text.toLowerCase(), list = $('rows'), els = new Map([...list.children].map(e => [+e.dataset.code, e])), was = new Map([...els].map(([c, e]) => [c, e.hidden ? null : e.offsetTop])), R = rows();
-  seen = R.filter(r => (group === 'All' || r.kind === group || (group === 'In profit' && r.gain > 0) || (group === 'In loss' && r.gain < 0)) && (!q || `${r.name} ${r.full} ${r.kind}`.toLowerCase().includes(q))).map(r => r.code);
-  const sorted = [...R].sort((a, b) => (order === 'd' && late(a) - late(b)) || (order === 'name' ? a.name.localeCompare(b.name) : b[order] - a[order]) * (down ? 1 : -1)).map(r => r.code);
-  for (const c of sorted) { const e = els.get(c); e.hidden = !seen.includes(c); list.append(e); }
+  seen = R.filter(r => (group === 'All' || r.kind === group || (group === 'In profit' && r.gain > 0) || (group === 'In loss' && r.gain < 0)) && (!q || `${r.name} ${r.full} ${r.kind}`.toLowerCase().includes(q))).map(r => r.code); if (only_ && (owned().length < 2 || !owned().some(r => way(r) === only_))) only_ = null;
+  const sorted = [...R].sort((a, b) => (order === 'd' && behind(a) - behind(b)) || (order === 'name' ? a.name.localeCompare(b.name) : order === 'd' ? lastNum(b) - lastNum(a) : b[order] - a[order]) * (down ? 1 : -1)).map(r => r.code);
+  for (const c of sorted) { const e = els.get(c); e.hidden = !seen.includes(c) || (!!only_ && way(rowOf(c)) !== only_); list.append(e); }
   if (!calm) for (const c of sorted) { const e = els.get(c), y = was.get(c); if (e.hidden) continue; if (y == null) e.animate([{ opacity: 0 }, { opacity: 1 }], 300); else if (y !== e.offsetTop) e.animate([{ transform: `translateY(${y - e.offsetTop}px)` }, { transform: 'none' }], { duration: 420, easing: EASE }); }
   $('dir').classList.toggle('flip', !down); if (picked && !seen.includes(picked)) picked = null;
   const n = allFunds().length.toLocaleString('en-IN');
   $('ends').innerHTML = `${seen.length || !R.length ? '' : '<p class="soft" style="padding:22px 0">None of your funds match that.</p>'}<a class="line go one" href="#find" id="wider"><span>${text ? `Look for “${esc(text)}” in all ${n} funds` : `Look up any fund<small>${n} funds, and how much each repeats what you have</small>`}</span></a><a class="line go one" href="${GROWW}" target="_blank" rel="noopener"><span>Open Groww</span></a>`;
-  $('wider').addEventListener('click', () => { findText = text; });
-  readout(); size(); wake(0.3); mark(); if (!on) { settle(); draw(0); }
+  $('wider').addEventListener('click', () => { findText = text; }); setWord();
 };
+const arrange = () => { sift(); readout(); size(); wake(0.3); mark(); if (!on) { settle(); draw(0); } };
 $('q').addEventListener('input', arrange); $('q').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 $('sort').addEventListener('change', e => { order = e.target.value; keep('sort', order); arrange(); });
 $('dir').addEventListener('click', () => { down = !down; keep('dir', down ? 'down' : 'up'); arrange(); });
@@ -2737,7 +2756,8 @@ const makeOrbs = () => {
 // Every orb has a name and a number. They stand inside a large one, and below a small one. Which it is depends only on the size, so nothing jumps when the numbers change.
 const TELL = [['day', '1 day'], ['m1', '1 month'], ['m6', '6 months'], ['m12', '1 year'], ['gain', 'Profit']]; let telling = TELL.some(t => t[0] === keep('orb')) ? keep('orb') : 'day'; const pen = document.createElement('canvas').getContext('2d'), wide_ = (text, px, serif) => { pen.font = `${px}px ${serif ? 'Newsreader, Georgia, serif' : '"Inter Tight", system-ui, sans-serif'}`; return pen.measureText(text).width; };
 // How much the fund itself grew over the last 1, 6 or 12 months, from the same day as the chart on its page
-const grew = (code, months) => { const h = H.get(code); if (!h) return ['', 'flat']; const then = navOn(code, back(lastDay(code), months)); if (!then) return ['too new', 'wait']; const v = 100 * (h.n[h.n.length - 1] / then - 1); return [`${signed(v, 1)}%`, tone(round(v, 1))]; };
+const grown = (code, months) => { const h = H.get(code), then = h && navOn(code, back(lastDay(code), months)); return then ? 100 * (h.n[h.n.length - 1] / then - 1) : null; };
+const grew = (code, months) => { const v = grown(code, months); return v != null ? [`${signed(v, 1)}%`, tone(round(v, 1))] : H.get(code) ? ['too new', 'wait'] : ['', 'flat']; };
 const onOrb = r => !r ? ['', 'flat'] : telling[0] === 'm' ? grew(r.code, +telling.slice(1)) : telling === 'gain' ? [`${signed(r.gain, 2)}%`, tone(round(r.gain, 2))] : late(r) ? ['not yet', 'wait'] : r.day ? [`${signed(r.d, 2)}%`, tone(round(r.d, 2))] : ['', 'flat'];   // "not yet": the others already have a newer NAV
 const fitIn = (r, name, num) => {
   const n = clamp(r * 0.17, 12, 15);
@@ -2776,19 +2796,20 @@ const size = () => {
   }
   for (const o of orbs) {
     if (!o.live) { o.goal = 0; o.words = 0; o.tell = ['', 'flat']; o.fit = null; }
-    const e = o.el, r = rowOf(o.code), name = r?.orb || '', { fit, tell: [num, mood] } = o, s = Math.max(46, o.goal * 2);
+    const e = o.el, r = rowOf(o.code), name = r?.orb || '', { fit, tell: [num, mood] } = o, s = Math.max(46, o.goal * 2); o.side = way(r);
     o.half = s / 2; e.disabled = !o.live; e.style.width = e.style.height = s + 'px'; e.style.setProperty('--r', o.goal + 'px'); e.style.fontSize = (fit ? fit.n : 13) + 'px'; e.classList.toggle('out', !!o.words); e.setAttribute('aria-label', `${r?.name || ''}${num ? `, ${num}` : ''}`);
     e.firstElementChild.innerHTML = `${fit ? fit.lines.join('<br>') : name.replace('<br>', ' ')}${num ? `<small class="${mood}${fit && fit.m >= 15 ? ' tall' : ''}" style="font-size:${fit ? fit.m : 12.5}px">${num}</small>` : ''}`;
   }
   if (gl) { dpr = Math.min(2, devicePixelRatio || 1); const w = Math.round(W * dpr), h = Math.round(SKY * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; } gl.viewport(0, 0, canvas.width, canvas.height); }
 };
-segment($('tell'), TELL, telling, v => { telling = v; keep('orb', v); size(); wake(0.2); if (!on) { settle(); draw(0); } if (!calm) $('orbs').querySelectorAll('small').forEach(e => e.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE })); });
-document.fonts?.ready.then(() => { if (orbs.length) { size(); if (!on) draw(0); } });
+segment($('tell'), TELL, telling, v => { telling = v; keep('orb', v); only_ = null; refill(); sift(); count(); size(); wake(0.2); if (!on) { settle(); draw(0); } if (!calm) [...$('orbs').querySelectorAll('small'), ...$('more').querySelectorAll('.updown')].forEach(e => e.animate([{ opacity: 0, transform: 'translateY(5px)' }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE })); });
+document.fonts?.ready.then(() => { if (orbs.length) { count(); size(); if (!on) draw(0); } });
 
 // They float up when the app opens and come to rest after about 3 seconds. A touch wakes them for a moment.
 const REST = 0.08; let stir = REST; const wake = v => { stir = Math.max(stir, v); };
 const held = { o: null, x: 0, y: 0, moved: false };
 const home_ = o => clamp((60 - Math.hypot(o.hx - o.x, o.hy - o.y)) / 35, 0, 1);   // 1 at its place, 0 when far from it
+const light = o => !o.live ? 0 : picked ? (picked === o.code ? 1.35 : 0.35) : only_ && o.side !== only_ ? 0.35 : 1;   // the chosen ones shine, the others step back
 const physics = t => {
   stir += (REST - stir) * 0.014;
   for (const o of orbs) {
@@ -2806,9 +2827,9 @@ const physics = t => {
         a.x -= u * sa; a.y -= v * sa; b.x += u * sb; b.y += v * sb; a.vx -= u * sa * 0.12; a.vy -= v * sa * 0.12; b.vx += u * sb * 0.12; b.vy += v * sb * 0.12; } }
     if (!a.box || !a.live) continue; const [x0, x1, y0, y1] = a.box; if (a.soft > t) { a.y += (clamp(a.y, y0, y1) - a.y) * 0.03; a.x += (clamp(a.x, x0, x1) - a.x) * 0.03; } else { a.x = clamp(a.x, x0, x1); a.y = clamp(a.y, y0, y1); }
   }
-  for (const o of orbs) { const goal = !o.live ? 0 : !picked ? 1 : picked === o.code ? 1.35 : 0.35; o.lit += (goal - o.lit) * 0.1; }
+  for (const o of orbs) o.lit += (light(o) - o.lit) * 0.1;
 };
-const settle = () => { for (const o of orbs) { o.x = o.hx ?? o.x; o.y = o.hy ?? o.y; o.vx = o.vy = 0; o.r = o.goal; o.lit = !o.live ? 0 : !picked ? 1 : picked === o.code ? 1.35 : 0.35; } };
+const settle = () => { for (const o of orbs) { o.x = o.hx ?? o.x; o.y = o.hy ?? o.y; o.vx = o.vy = 0; o.r = o.goal; o.lit = light(o); } };
 const bloom = () => { const t = performance.now(); [...orbs].sort((a, b) => b.goal - a.goal).forEach((o, i) => { o.r = 0; o.y += 30; o.vy = 0; o.born = t + 120 + i * 85; }); stir = 1; };   // when the app opens they grow in place, the biggest first
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 const isDark = () => getComputedStyle(document.body).backgroundColor === 'rgb(7, 8, 13)';
@@ -2840,7 +2861,7 @@ setTimeout(knob, 3500);   // ready before Plan is opened, while Home is at rest
 const land = from_ => { const e = document.querySelector('#sub .gem'); if (!e || calm) return false; if (!from_) { e.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'none' }], { duration: 420, easing: EASE }); return false; } const b = e.getBoundingClientRect(); e.animate([{ transform: `translate(${from_.x - b.left - GEM / 2}px,${from_.y - b.top - GEM / 2}px) scale(${from_.r / (GEM / 2)})` }, { transform: 'none' }], { duration: 620, easing: 'cubic-bezier(.35,.8,.2,1)' }); for (const x of $('sub').children) if (x !== e) x.animate([{ opacity: 0 }, { opacity: 0, offset: 0.25 }, { opacity: 1 }], { duration: 520, easing: 'ease-out' }); return true; };
 const giveBack = (code, at_) => { const o = orbs.find(x => x.code === code); if (!o || calm || scrollY > 260) return; o.x = at_.x; o.y = at_.y + scrollY; o.r = GEM / 2; o.vx = o.vy = 0; o.born = 0; o.soft = performance.now() + 1600; wake(0.35); };
 const draw = t => {
-  for (const o of orbs) { o.el.style.transform = `translate(${o.x - offset - o.half}px,${o.y - o.half}px)`; o.el.style.opacity = !o.live ? 0 : (!picked || picked === o.code ? 1 : 0.5) * clamp(o.r / (o.goal || 1) * 2 - 1, 0, 1); }
+  for (const o of orbs) { o.el.style.transform = `translate(${o.x - offset - o.half}px,${o.y - o.half}px)`; o.el.style.opacity = !o.live ? 0 : (picked ? (picked === o.code ? 1 : 0.5) : only_ && o.side !== only_ ? 0.35 : 1) * clamp(o.r / (o.goal || 1) * 2 - 1, 0, 1); }
   if (!U) return;
   gl.uniform2f(U.uSize, W, SKY); gl.uniform1f(U.uDpr, dpr); gl.uniform1f(U.uTime, t / 1000);
   gl.uniform4fv(U.uOrb, new Float32Array(orbs.length ? orbs.flatMap(o => [o.x, o.y, Math.max(0.01, o.r), o.r < 0.6 ? 0 : o.lit]) : [0, 0, 1, 0])); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -2854,10 +2875,10 @@ const hold = o => {
   e.addEventListener('pointerdown', v => { held.o = o; held.moved = false; skip = false; if (!o.live) return; wake(0.5); sx = v.clientX; sy = v.clientY; place(v); e.setPointerCapture(v.pointerId); });
   e.addEventListener('pointermove', v => { if (held.o !== o) return; if (Math.hypot(v.clientX - sx, v.clientY - sy) > 8) held.moved = skip = true; place(v); });
   for (const n of ['pointerup', 'pointercancel']) e.addEventListener(n, () => { held.o = null; });
-  e.addEventListener('click', () => { if (!skip) pick(o.code); skip = false; if (calm) { orbs.forEach(x => x.lit = !picked ? 1 : picked === x.code ? 1.35 : 0.35); draw(0); } });
+  e.addEventListener('click', () => { if (!skip) pick(o.code); skip = false; if (calm) { orbs.forEach(x => x.lit = light(x)); draw(0); } });
 };
 document.querySelector('main').addEventListener('click', e => { if (!picked || $('home').hidden || e.clientY > $('hero').getBoundingClientRect().bottom) return; if (e.target.id === 'full' || !e.target.closest('.orb, a, button, #strip, #list')) pick(null); });   // an empty spot, or "Show total", brings the total back
-addEventListener('resize', () => { if (innerWidth === W || $('home').hidden) return; const was = W; size(); orbs.forEach(o => o.x += (W - was) / 2); for (let k = 0; k < 60; k++) physics(k * 16); draw(0); });
+addEventListener('resize', () => { if (innerWidth === W || $('home').hidden) return; const was = W; count(); size(); orbs.forEach(o => o.x += (W - was) / 2); for (let k = 0; k < 60; k++) physics(k * 16); draw(0); });
 canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); U = null; }); canvas.addEventListener('webglcontextrestored', () => { start(); size(); draw(0); });
 const home = () => { const none = !hasBook(); for (const e of [$('tell'), ...[...$('list').children].slice(0, 4)]) e.hidden = none; setChips(); fillRows(); makeOrbs(); strip(); arrange(); };
 
@@ -3325,7 +3346,7 @@ const show = () => {
   let h = location.hash.slice(1) || 'home'; h = OLD[h] || h; if (!TABS.includes(h) && !PAGES[h.split('-')[0]]) h = 'home'; const tab = TABS.includes(h), was = route; if (was) spots.set(was, scrollY); route = h; const code = +(h.split('-')[1] || 0), left = was && was.startsWith('fund-') && h === 'home' ? document.querySelector('#sub .gem')?.getBoundingClientRect() : null, from_ = was === 'home' && h.startsWith('fund-') ? takeOff(code) : null;
   const going = trail[trail.length - 1] === h ? 0 : trail[trail.length - 2] === h ? -1 : 1; if (going < 0) trail.pop(); else if (going) { if (tab) trail = [h]; else trail.push(h); }
   gone(); for (const t of TABS) $(t).hidden = t !== h; $('sub').hidden = tab; document.querySelector('nav').classList.toggle('away', !tab); $('tools').firstElementChild.style.visibility = h.startsWith('find') || h.startsWith('pick') ? 'hidden' : '';
-  $('stick').classList.remove('on', 'withmix', 'joined'); if (h === 'home' && was && was !== 'home') picked = null;   // Home always opens on the total
+  $('stick').classList.remove('on', 'withmix', 'joined'); if (h === 'home' && was && was !== 'home') picked = only_ = null;   // Home always opens on the total
   if (tab) { const n = TABS.indexOf(h), bar = document.querySelector('nav'); if (!calm && was && TABS.includes(was) && was !== h) bar.firstElementChild.animate([{ scale: '1 1' }, { scale: '1.16 .9', offset: 0.35 }, { scale: '1 1' }], { duration: 240, easing: 'ease-out' }); bar.style.setProperty('--at', n); bar.querySelectorAll('a').forEach(a => a.hash === '#' + h ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current')); if (h === 'home') home(); else paintTab(h); } else page(h);
   scrollTo(0, going < 0 || (tab && was && !TABS.includes(was)) ? spots.get(h) || 0 : 0); lastY = scrollY; document.querySelector('nav').classList.remove('tuck'); run(h === 'home' && !calm);
   if (left && left.bottom > 0) giveBack(+was.split('-')[1], { x: left.left + GEM / 2, y: left.top + GEM / 2 });
